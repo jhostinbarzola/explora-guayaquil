@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Explora Guayaquil</title>
+<meta name="theme-color" content="#1673D6">
+<meta name="description" content="Explora Guayaquil: guía turística con rutas GPS, audioguías y logros, con Mundi como guía.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Explora GYE">
+<style>
+@media (max-width: 600px){
+  .eg-stage{padding:0 !important;background:#F1F9FE !important;}
+  .eg-phone{width:100vw !important;height:100vh !important;height:100dvh !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;}
+  .eg-notch,.eg-status{display:none !important;}
+}
+</style>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased;}
+::-webkit-scrollbar{display:none;}
+button{font-family:inherit;}
+.eg-input{border:none;outline:none;background:transparent;flex:1;min-width:0;font-family:'Quicksand',system-ui,sans-serif;font-weight:700;font-size:14px;color:#24303C;}
+.eg-input::placeholder{color:#5F6B78;}
+.eg-search:focus-within{border-color:#1673D6 !important;box-shadow:0 3px 0 #0F57A8 !important;}
+@keyframes sheetUp{from{transform:translateY(115%);}to{transform:translateY(0);}}
+@keyframes ping{0%{transform:scale(1);opacity:.6;}70%,100%{transform:scale(2.6);opacity:0;}}
+@keyframes bounceY{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+@keyframes toastIn{from{transform:translate(-50%,-14px);opacity:0;}to{transform:translate(-50%,0);opacity:1;}}
+@keyframes popIn{0%{transform:scale(.6);opacity:0;}70%{transform:scale(1.06);opacity:1;}100%{transform:scale(1);}}
+@keyframes floatStar{0%{transform:translateY(0) rotate(0);opacity:0;}20%{opacity:1;}100%{transform:translateY(-60px) rotate(40deg);opacity:0;}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
+</style>
+<template id="__bundler_thumbnail" data-bg-color="#1673D6">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#1673D6"/>
+    <circle cx="600" cy="400" r="200" fill="#F1F9FE"/>
+    <path d="M470 330c60-40 120 10 170-20s90 10 110 60c-50 10-80 60-140 40s-90 30-150-10z" fill="#FFC200"/>
+    <circle cx="545" cy="420" r="26" fill="#24303C"/>
+    <circle cx="655" cy="420" r="26" fill="#24303C"/>
+    <path d="M560 480q40 34 80 0" stroke="#24303C" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <circle cx="880" cy="250" r="36" fill="#A636FF"/>
+  </svg>
+</template>
+</helmet>
+
+<div class="eg-stage" style="min-height:100vh;width:100%;display:flex;align-items:center;justify-content:center;background:#E3ECF4;padding:28px;box-sizing:border-box;font-family:'Quicksand',system-ui,sans-serif;">
+  <div class="eg-phone" style="width:402px;height:874px;border-radius:48px;position:relative;overflow:hidden;background:#F1F9FE;border:10px solid #1B2430;box-shadow:0 40px 90px rgba(20,40,70,.34);">
+
+    <div class="eg-notch" style="position:absolute;top:9px;left:50%;transform:translateX(-50%);width:120px;height:30px;border-radius:22px;background:#0D1117;z-index:95;"></div>
+
+    <!-- status bar -->
+    <div class="eg-status" style="position:absolute;top:0;left:0;right:0;height:46px;z-index:90;display:flex;align-items:center;justify-content:space-between;padding:14px 26px 0;color:{{ statusColor }};pointer-events:none;">
+      <span style="font-size:14px;font-weight:700;font-family:'Fredoka',sans-serif;">9:41</span>
+      <span style="display:flex;align-items:center;gap:6px;" aria-hidden="true">
+        <svg width="17" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx=".6" fill="currentColor"/><rect x="4.5" y="4.5" width="3" height="6.5" rx=".6" fill="currentColor"/><rect x="9" y="2" width="3" height="9" rx=".6" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx=".6" fill="currentColor"/></svg>
+        <svg width="24" height="11" viewBox="0 0 24 11"><rect x="0.5" y="0.5" width="20" height="10" rx="3" stroke="currentColor" stroke-opacity=".4" fill="none"/><rect x="2" y="2" width="16" height="7" rx="1.6" fill="currentColor"/><rect x="21.5" y="3.5" width="1.6" height="4" rx=".8" fill="currentColor" fill-opacity=".4"/></svg>
+      </span>
+    </div>
+
+    <!-- ===== WELCOME ===== -->
+    <sc-if value="{{ showWelcome }}">
+      <div data-screen-label="Bienvenida" style="position:absolute;inset:0;overflow-y:auto;background:linear-gradient(180deg,#D6E8FB 0%,#F1F9FE 46%);padding:70px 22px 30px;display:flex;flex-direction:column;">
+        <div style="position:relative;align-self:center;width:210px;height:210px;margin-top:10px;">
+          <div style="position:absolute;inset:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff,#CFE3FA);box-shadow:0 18px 40px rgba(22,115,214,.22);"></div>
+          <img src="assets/mundi-saludando.png" alt="Mundi, la mascota, saludando" style="position:relative;width:210px;height:210px;object-fit:contain;animation:bounceY 2.6s ease-in-out infinite;" />
+          <span aria-hidden="true" style="position:absolute;top:22px;right:6px;font-size:22px;animation:floatStar 2.8s ease-out infinite;">✨</span>
+          <span aria-hidden="true" style="position:absolute;top:70px;left:0;font-size:18px;animation:floatStar 3.4s ease-out .8s infinite;">⭐</span>
+        </div>
+        <h1 style="margin:14px 0 0;text-align:center;font-family:'Fredoka',sans-serif;font-weight:700;font-size:30px;line-height:1.05;color:#24303C;">{{ wTitle }}</h1>
+        <p style="margin:10px 8px 0;text-align:center;font-weight:600;font-size:15px;line-height:1.45;color:#4A5560;">{{ wSub }}</p>
+
+        <div style="margin-top:22px;font-family:'Fredoka',sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;color:#5F6B78;text-transform:uppercase;margin-bottom:9px;">{{ langSectionLbl }}</div>
+        <div style="display:flex;gap:10px;">
+          <button onClick="{{ setLangEs }}" style="{{ langBtnEs }}" style-active="transform:translateY(2px)">🇪🇨 Español</button>
+          <button onClick="{{ setLangEn }}" style="{{ langBtnEn }}" style-active="transform:translateY(2px)">🌎 English</button>
+        </div>
+
+        <div style="margin-top:20px;font-family:'Fredoka',sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;color:#5F6B78;text-transform:uppercase;margin-bottom:9px;">{{ wInterestsLbl }}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <sc-for list="{{ interests }}" as="c" hint-placeholder-count="7">
+            <button onClick="{{ c.onTap }}" aria-pressed="{{ c.pressed }}" style="{{ c.style }}" style-active="transform:translateY(2px)">{{ c.emoji }} {{ c.label }}</button>
+          </sc-for>
+        </div>
+
+        <div style="flex:1;min-height:20px;"></div>
+        <button onClick="{{ startApp }}" style="margin-top:22px;width:100%;background:#1673D6;color:#fff;font-family:'Fredoka',sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.05em;padding:16px;border-radius:18px;border:none;border-bottom:5px solid #0F57A8;cursor:pointer;" style-active="transform:translateY(3px);border-bottom-width:2px">{{ wStart }}</button>
+        <div style="text-align:center;margin-top:10px;font-weight:700;font-size:12px;color:#5F6B78;">{{ wFoot }}</div>
+      </div>
+    </sc-if>
+
+    <!-- ===== HEADER ===== -->
+    <sc-if value="{{ showHeader }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute;top:0;left:0;right:0;z-index:40;background:#fff;border-bottom:2px solid #E3E8EE;padding:50px 18px 11px;display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:9px;">
+          <span style="font-size:24px;" aria-hidden="true">🇪🇨</span>
+          <div style="display:flex;flex-direction:column;line-height:1;">
+            <span style="font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5F6B78;">{{ exploringLbl }}</span>
+            <span style="font-family:'Fredoka',sans-serif;font-size:18px;font-weight:700;color:#24303C;margin-top:2px;">Guayaquil</span>
+          </div>
+        </div>
+        <button onClick="{{ goProfile }}" aria-label="{{ profileAria }}" style="display:flex;align-items:center;gap:7px;background:#FFF6D6;border:2px solid #FFC200;border-bottom-width:4px;border-radius:99px;padding:5px 12px 5px 6px;cursor:pointer;">
+          <span style="width:28px;height:28px;border-radius:50%;background:#FFC200;display:flex;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif;font-weight:700;font-size:12px;color:#3A2A00;">{{ level }}</span>
+          <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:13px;color:#3A2A00;">⭐ {{ xp }} XP</span>
+        </button>
+      </div>
+    </sc-if>
+
+    <!-- ===== DISCOVER ===== -->
+    <sc-if value="{{ showDiscover }}">
+      <div data-screen-label="Explorar" style="position:absolute;inset:0;overflow-y:auto;padding:104px 18px 110px;">
+
+        <!-- mascot -->
+        <div style="display:flex;align-items:center;gap:14px;background:#fff;border:2px solid #E3E8EE;border-radius:20px;padding:14px;box-shadow:0 4px 0 #E3E8EE;">
+          <img src="assets/mundi-feliz.png" alt="Mundi" style="width:74px;height:74px;object-fit:contain;flex:none;animation:bounceY 2.6s ease-in-out infinite;" />
+          <div style="flex:1;">
+            <div style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:16px;color:#24303C;">{{ mascotTitle }}</div>
+            <div style="font-weight:600;font-size:12.5px;color:#4A5560;line-height:1.35;margin-top:2px;">{{ mascotSub }}</div>
+          </div>
+        </div>
+
+        <!-- daily challenge -->
+        <div style="margin-top:14px;display:flex;align-items:center;gap:13px;background:#1673D6;border-radius:20px;padding:14px;border-bottom:5px solid #0F57A8;color:#fff;">
+          <div style="width:46px;height:46px;border-radius:14px;flex:none;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:24px;" aria-hidden="true">🎯</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-family:'Fredoka',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#D6E8FB;">{{ dailyKicker }}</div>
+            <div style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:15px;margin-top:1px;">{{ dailyTitle }}</div>
+            <div style="display:flex;align-items:center;gap:9px;margin-top:7px;">
+              <div style="flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden;"><div style="height:100%;border-radius:99px;background:#FFC200;width:{{ dailyPct }};transition:width .4s;"></div></div>
+              <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:12px;">{{ dailyCount }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- search -->
+        <label class="eg-search" style="margin-top:14px;display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #E3E8EE;border-radius:16px;padding:12px 14px;box-shadow:0 3px 0 #E3E8EE;cursor:text;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6B78" stroke-width="3" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5" stroke-linecap="round"/></svg>
+          <input class="eg-input" type="search" value="{{ query }}" onChange="{{ onQuery }}" placeholder="{{ searchLbl }}" aria-label="{{ searchLbl }}" />
+          <sc-if value="{{ hasQuery }}">
+            <button onClick="{{ clearQuery }}" aria-label="{{ clearLbl }}" style="width:24px;height:24px;border-radius:50%;border:none;cursor:pointer;background:#E3E8EE;color:#4A5560;font-weight:700;font-size:11px;">✕</button>
+          </sc-if>
+        </label>
+
+        <!-- search results -->
+        <sc-if value="{{ hasQuery }}">
+          <div style="margin-top:16px;">
+            <div style="font-family:'Fredoka',sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em;color:#5F6B78;text-transform:uppercase;">{{ resultsLbl }}</div>
+            <div style="display:flex;flex-direction:column;gap:11px;margin-top:10px;">
+              <sc-for list="{{ results }}" as="r" hint-placeholder-count="2">
+                <button onClick="{{ r.onOpen }}" style="display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid #E3E8EE;border-bottom-width:4px;border-radius:18px;padding:10px;cursor:pointer;" style-active="transform:translateY(2px)">
+                  <span style="width:56px;height:56px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;font-size:26px;background:{{ r.gloss }};">{{ r.emoji }}</span>
+                  <span style="flex:1;min-width:0;display:flex;flex-direction:column;">
+                    <span style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;color:#24303C;">{{ r.name }}</span>
+                    <span style="font-weight:700;font-size:12px;color:#5F6B78;margin-top:2px;">{{ r.cat }} · 📍 {{ r.dist }}</span>
+                  </span>
+                  <span aria-hidden="true" style="color:#1673D6;font-weight:700;font-size:18px;">›</span>
+                </button>
+              </sc-for>
+            </div>
+            <sc-if value="{{ noResults }}">
+              <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 10px;">
+                <img src="assets/mundi-pensativo.png" alt="Mundi pensando" style="width:96px;height:96px;object-fit:contain;" />
+                <div style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:16px;color:#24303C;margin-top:6px;">{{ noResultsTitle }}</div>
+                <div style="font-weight:600;font-size:13px;color:#4A5560;margin-top:3px;">{{ noResultsSub }}</div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ noQuery }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <!-- interest chips -->
+            <div style="display:flex;gap:9px;overflow-x:auto;padding:16px 18px 8px;margin:0 -18px;">
+              <sc-for list="{{ interests }}" as="c" hint-placeholder-count="7">
+                <button onClick="{{ c.onTap }}" aria-pressed="{{ c.pressed }}" style="{{ c.style }}" style-active="transform:translateY(2px)">{{ c.emoji }} {{ c.label }}</button>
+              </sc-for>
+            </div>
+
+            <!-- featured Malecón -->
+            <button onClick="{{ openMalecon }}" style="display:block;width:100%;padding:0;text-align:left;position:relative;border-radius:24px;overflow:hidden;height:210px;cursor:pointer;border:2px solid #E3E8EE;box-shadow:0 6px 0 #D2DAE3;background:#cfe0f0;" style-active="transform:translateY(2px);box-shadow:0 2px 0 #D2DAE3">
+              <image-slot id="mal-hero" src="photos/rotonda.jpg" style="position:absolute;inset:0;width:100%;height:100%;display:block;" shape="rect" placeholder="foto · Malecón 2000"></image-slot>
+              <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,35,.05) 30%,rgba(10,20,35,.84) 100%);"></span>
+              <span style="position:absolute;left:16px;right:16px;bottom:15px;color:#fff;display:block;">
+                <span style="display:inline-flex;align-items:center;gap:5px;background:#A636FF;color:#fff;font-family:'Fredoka',sans-serif;font-weight:700;font-size:10px;letter-spacing:.06em;padding:4px 10px;border-radius:99px;border-bottom:2px solid #7E1FD1;text-transform:uppercase;"><span style="width:6px;height:6px;border-radius:50%;background:#fff;"></span>{{ featTag }}</span>
+                <span style="display:block;font-family:'Fredoka',sans-serif;font-weight:700;font-size:25px;line-height:1.05;margin-top:8px;">Malecón 2000</span>
+                <span style="display:flex;align-items:center;justify-content:space-between;margin-top:9px;">
+                  <span style="font-weight:700;font-size:12px;color:#fff;">{{ featSub }}</span>
+                  <span style="background:#FFC200;color:#3A2A00;font-family:'Fredoka',sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:8px 16px;border-radius:13px;border-bottom:4px solid #D9A200;">{{ startLbl }}</span>
+                </span>
+              </span>
+            </button>
+
+            <h2 style="margin:22px 0 0;font-family:'Fredoka',sans-serif;font-weight:700;font-size:19px;color:#24303C;">{{ recoTitle }}</h2>
+            <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:14px;margin-top:13px;">
+              <sc-for list="{{ recommended }}" as="r" hint-placeholder-count="4">
+                <button onClick="{{ r.onOpen }}" style="display:block;width:100%;padding:0;text-align:left;background:#fff;border:2px solid #E3E8EE;border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:0 4px 0 #E3E8EE;" style-active="transform:translateY(2px);box-shadow:0 1px 0 #E3E8EE">
+                  <span style="display:block;position:relative;height:108px;background:{{ r.gloss }};">
+                    <image-slot id="{{ r.img }}" src="{{ r.photo }}" style="position:absolute;inset:0;width:100%;height:100%;display:block;" shape="rect" placeholder="{{ r.ph }}"></image-slot>
+                    <span style="position:absolute;top:8px;left:8px;display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.96);padding:3px 8px;border-radius:99px;font-family:'Fredoka',sans-serif;font-size:10px;font-weight:700;color:#24303C;">{{ r.emoji }} {{ r.cat }}</span>
+                    <sc-if value="{{ r.tour }}">
+                      <span style="position:absolute;top:8px;right:8px;display:flex;align-items:center;gap:3px;background:#FFC200;color:#3A2A00;padding:3px 7px;border-radius:99px;font-family:'Fredoka',sans-serif;font-size:9px;font-weight:700;letter-spacing:.03em;border-bottom:2px solid #D9A200;">📍 GPS</span>
+                    </sc-if>
+                    <sc-if value="{{ r.isVisited }}">
+                      <span style="position:absolute;bottom:8px;right:8px;background:#1673D6;color:#fff;padding:2px 7px;border-radius:99px;font-family:'Fredoka',sans-serif;font-size:9.5px;font-weight:700;">✓ {{ r.visitedLbl }}</span>
+                    </sc-if>
+                  </span>
+                  <span style="display:block;padding:10px 11px 12px;">
+                    <span style="display:block;font-family:'Fredoka',sans-serif;font-weight:600;font-size:14px;color:#24303C;line-height:1.1;">{{ r.name }}</span>
+                    <span style="display:block;font-weight:700;font-size:11.5px;color:#5F6B78;margin-top:5px;">📍 {{ r.dist }}</span>
+                  </span>
+                </button>
+              </sc-for>
+            </div>
+
+            <h2 style="margin:24px 0 0;font-family:'Fredoka',sans-serif;font-weight:700;font-size:19px;color:#24303C;">{{ nearbyTitle }}</h2>
+            <div style="display:flex;gap:13px;overflow-x:auto;padding:13px 18px 6px;margin:0 -18px;">
+              <sc-for list="{{ nearby }}" as="n" hint-placeholder-count="3">
+                <button onClick="{{ n.onOpen }}" style="flex:none;width:176px;padding:0;text-align:left;background:#fff;border:2px solid #E3E8EE;border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:0 4px 0 #E3E8EE;" style-active="transform:translateY(2px);box-shadow:0 1px 0 #E3E8EE">
+                  <span style="display:block;position:relative;height:94px;background:{{ n.gloss }};">
+                    <image-slot id="{{ n.img }}" src="{{ n.photo }}" style="position:absolute;inset:0;width:100%;height:100%;display:block;" shape="rect" placeholder="{{ n.ph }}"></image-slot>
+                    <span style="position:absolute;bottom:7px;left:7px;background:rgba(10,20,35,.7);color:#fff;font-weight:700;font-size:10.5px;padding:2px 8px;border-radius:99px;">📍 {{ n.dist }}</span>
+                  </span>
+                  <span style="display:block;padding:10px 11px 12px;">
+                    <span style="display:block;font-family:'Fredoka',sans-serif;font-weight:600;font-size:13.5px;color:#24303C;">{{ n.name }}</span>
+                    <span style="display:block;font-weight:700;font-size:11.5px;color:#5F6B78;margin-top:2px;">{{ n.emoji }} {{ n.cat }}</span>
+                  </span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- ===== MAP ===== -->
+    <sc-if value="{{ showMap }}">
+      <div data-screen-label="Mapa" style="position:absolute;inset:0;overflow:hidden;">
+        <div style="position:absolute;inset:0;background:#E8EEE6;">
+          <svg width="100%" height="100%" viewBox="0 0 402 874" preserveAspectRatio="none" style="position:absolute;inset:0;" aria-hidden="true">
+            <path d="M402 0 L300 0 C300 180 360 300 320 430 C285 545 360 660 330 780 C318 825 360 860 402 874 Z" fill="#CBE2F5"/>
+            <path d="M0 640 C40 610 70 660 60 700 C50 760 10 760 0 790 Z" fill="#CBE2F5"/>
+            <path d="M0 600 C90 580 150 620 230 600 C300 583 360 610 402 600" stroke="#fff" stroke-width="14" fill="none"/>
+            <path d="M120 0 C140 200 100 380 150 560 C180 680 140 800 170 874" stroke="#fff" stroke-width="11" fill="none"/>
+            <path d="M0 300 C120 320 200 280 300 300" stroke="#fff" stroke-width="8" fill="none"/>
+          </svg>
+        </div>
+
+        <sc-for list="{{ mapPins }}" as="p" hint-placeholder-count="0">
+          <button onClick="{{ p.onTap }}" aria-label="{{ p.name }}" style="{{ p.style }}">
+            <span style="{{ p.label }}">{{ p.name }}</span>
+            <span style="{{ p.bubble }}">{{ p.emoji }}</span>
+          </button>
+        </sc-for>
+
+        <label class="eg-search" style="position:absolute;top:102px;left:16px;right:16px;z-index:30;display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #E3E8EE;border-radius:15px;padding:11px 14px;box-shadow:0 4px 0 #E3E8EE;cursor:text;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5F6B78" stroke-width="3" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5" stroke-linecap="round"/></svg>
+          <input class="eg-input" type="search" value="{{ mapQuery }}" onChange="{{ onMapQuery }}" placeholder="{{ mapSearchLbl }}" aria-label="{{ mapSearchLbl }}" />
+          <sc-if value="{{ hasMapQuery }}">
+            <button onClick="{{ clearMapQuery }}" aria-label="{{ clearLbl }}" style="width:24px;height:24px;border-radius:50%;border:none;cursor:pointer;background:#E3E8EE;color:#4A5560;font-weight:700;font-size:11px;">✕</button>
+          </sc-if>
+        </label>
+
+        <sc-if value="{{ mapHasSel }}">
+          <div style="position:absolute;left:14px;right:14px;bottom:104px;z-index:30;background:#fff;border:2px solid #E3E8EE;border-radius:22px;padding:12px;display:flex;gap:13px;box-shadow:0 6px 0 #E3E8EE;animation:sheetUp .3s cubic-bezier(.2,.9,.3,1);">
+            <div style="width:84px;height:84px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center;font-size:34px;background:{{ mp.gloss }};box-shadow:inset 0 -4px 7px rgba(0,0,0,.10),inset 0 3px 5px rgba(255,255,255,.55);">{{ mp.emoji }}</div>
+            <div style="flex:1;min-width:0;">
+              <span style="font-family:'Fredoka',sans-serif;font-size:10px;font-weight:700;letter-spacing:.04em;color:#5F6B78;text-transform:uppercase;">{{ mp.cat }}</span>
+              <div style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:18px;color:#24303C;line-height:1.05;margin-top:1px;">{{ mp.name }}</div>
+              <div style="font-weight:700;font-size:12px;color:#5F6B78;margin-top:4px;">{{ mp.tag }} · 📍 {{ mp.dist }}</div>
+              <button onClick="{{ mp.onOpen }}" style="margin-top:9px;background:#1673D6;color:#fff;font-family:'Fredoka',sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:8px 16px;border-radius:12px;border:none;border-bottom:4px solid #0F57A8;cursor:pointer;" style-active="transform:translateY(2px);border-bottom-width:1px">{{ mp.cta }}</button>
+            </div>
+            <button onClick="{{ clearPin }}" aria-label="{{ closeLbl }}" style="position:absolute;top:9px;right:11px;width:26px;height:26px;border-radius:50%;border:none;cursor:pointer;background:#EEF2F6;color:#4A5560;font-weight:700;">✕</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ mapNoSel }}">
+          <div style="position:absolute;left:0;right:0;bottom:104px;z-index:20;padding:0 16px;">
+            <div style="display:flex;align-items:flex-end;gap:9px;margin:0 2px 8px;">
+              <img src="assets/mundi-curioso.png" alt="Mundi" style="width:50px;height:50px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.22));" />
+              <div style="font-family:'Fredoka',sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em;color:#24303C;text-transform:uppercase;padding:5px 10px;margin-bottom:6px;background:rgba(255,255,255,.92);border-radius:10px;">{{ tapHint }}</div>
+            </div>
+            <div style="display:flex;gap:11px;overflow-x:auto;padding-bottom:4px;">
+              <sc-for list="{{ mapStrip }}" as="s" hint-placeholder-count="4">
+                <button onClick="{{ s.onTap }}" style="flex:none;width:150px;padding:0;text-align:left;border:2px solid #E3E8EE;cursor:pointer;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 0 #E3E8EE;">
+                  <span style="height:70px;display:flex;align-items:center;justify-content:center;font-size:30px;background:{{ s.gloss }};box-shadow:inset 0 -4px 7px rgba(0,0,0,.09),inset 0 3px 5px rgba(255,255,255,.5);">{{ s.emoji }}</span>
+                  <span style="display:block;padding:8px 10px 10px;">
+                    <span style="display:block;font-family:'Fredoka',sans-serif;font-weight:600;font-size:13px;color:#24303C;">{{ s.name }}</span>
+                    <span style="display:block;font-weight:700;font-size:10.5px;color:#5F6B78;margin-top:2px;">{{ s.cat }} · {{ s.dist }}</span>
+                  </span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- ===== SAVED ===== -->
+    <sc-if value="{{ showSaved }}">
+      <div data-screen-label="Favoritos" style="position:absolute;inset:0;overflow-y:auto;padding:104px 18px 110px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div>
+            <h1 style="margin:0;font-family:'Fredoka',sans-serif;font-weight:700;font-size:26px;color:#24303C;">{{ savedTitle }}</h1>
+            <div style="font-weight:700;font-size:13px;color:#5F6B78;margin-top:2px;">{{ savedSub }}</div>
+          </div>
+          <img src="assets/mundi-amor.png" alt="Mundi" style="width:72px;height:72px;object-fit:contain;flex:none;" />
+        </div>
+        <div style="display:flex;flex-direction:column;gap:13px;margin-top:16px;">
+          <sc-for list="{{ saved }}" as="r" hint-placeholder-count="2">
+            <div style="display:flex;gap:13px;align-items:center;background:#fff;border:2px solid #E3E8EE;border-radius:20px;padding:11px;box-shadow:0 4px 0 #E3E8EE;">
+              <button onClick="{{ r.onOpen }}" style="flex:1;min-width:0;display:flex;gap:13px;align-items:center;padding:0;border:none;background:transparent;text-align:left;cursor:pointer;">
+                <span style="width:76px;height:76px;border-radius:15px;flex:none;display:flex;align-items:center;justify-content:center;font-size:32px;background:{{ r.gloss }};box-shadow:inset 0 -4px 7px rgba(0,0,0,.10),inset 0 3px 5px rgba(255,255,255,.55);">{{ r.emoji }}</span>
+                <span style="flex:1;min-width:0;display:flex;flex-direction:column;">
+                  <span style="font-family:'Fredoka',sans-serif;font-size:10px;font-weight:700;color:#5F6B78;text-transform:uppercase;letter-spacing:.04em;">{{ r.cat }}</span>
+                  <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:17px;color:#24303C;margin-top:1px;">{{ r.name }}</span>
+                  <span style="font-weight:700;font-size:12px;color:#5F6B78;margin-top:4px;">{{ r.tag }}</span>
+                </span>
+              </button>
+              <button onClick="{{ r.onSave }}" aria-label="{{ r.saveAria }}" style="width:40px;height:40px;border-radius:12px;flex:none;border:2px solid #EBD9FF;background:#F7F0FF;cursor:pointer;font-size:18px;color:#A636FF;">♥</button>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ savedEmpty }}">
+          <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 16px;">
+            <img src="assets/mundi-pensativo.png" alt="Mundi pensando" style="width:120px;height:120px;object-fit:contain;" />
+            <div style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:18px;color:#24303C;margin-top:8px;">{{ savedEmptyTitle }}</div>
+            <div style="font-weight:600;font-size:13.5px;color:#4A5560;margin-top:4px;line-height:1.4;">{{ savedEmptySub }}</div>
+            <button onClick="{{ goDiscover }}" style="margin-top:16px;background:#1673D6;color:#fff;font-family:'Fredoka',sans-serif;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.04em;padding:12px 22px;border-radius:14px;border:none;border-bottom:4px solid #0F57A8;cursor:pointer;">{{ exploreLbl }}</button>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- ===== PROFILE ===== -->
+    <sc-if value="{{ showProfile }}">
+      <div data-screen-label="Perfil" style="position:absolute;inset:0;overflow-y:auto;padding:104px 18px 110px;">
+        <div style="background:#fff;border:2px solid #E3E8EE;border-radius:22px;padding:14px;box-shadow:0 4px 0 #E3E8EE;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div style="width:66px;height:66px;border-radius:50%;background:#D6E8FB;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;animation:bounceY 2.6s ease-in-out infinite;"><img src="assets/mundi-saludando.png" alt="Mundi" style="width:62px;height:62px;object-fit:contain;" /></div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-family:'Fredoka',sans-serif;font-size:20px;font-weight:700;color:#24303C;line-height:1;">{{ profileName }}</div>
+              <div style="font-weight:700;font-size:12.5px;color:#5F6B78;margin-top:5px;">{{ profileMeta }}</div>
+            </div>
+          </div>
+          <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:13px;color:#24303C;">{{ levelLbl }}</span>
+            <span style="font-weight:700;font-size:12px;color:#5F6B78;">{{ xpToNext }}</span>
+          </div>
+          <div style="margin-top:6px;height:14px;border-radius:99px;background:#EEF2F6;overflow:hidden;border:2px solid #E3E8EE;"><div style="height:100%;border-radius:99px;background:#FFC200;width:{{ levelPct }};transition:width .4s;"></div></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:10px;margin-top:14px;">
+          <sc-for list="{{ stats }}" as="st" hint-placeholder-count="3">
+            <div style="background:#fff;border:2px solid #E3E8EE;border-radius:16px;padding:10px 6px;text-align:center;box-shadow:0 3px 0 #E3E8EE;">
+              <div style="font-size:18px;" aria-hidden="true">{{ st.icon }}</div>
+              <div style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:20px;color:#24303C;line-height:1.1;">{{ st.value }}</div>
+              <div style="font-weight:700;font-size:10.5px;color:#5F6B78;">{{ st.label }}</div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="margin-top:22px;font-family:'Fredoka',sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em;color:#5F6B78;text-transform:uppercase;margin-bottom:9px;">{{ langSectionLbl }}</div>
+        <div style="display:flex;gap:10px;">
+          <button onClick="{{ setLangEs }}" style="{{ langBtnEs }}" style-active="transform:translateY(2px)">🇪🇨 Español</button>
+          <button onClick="{{ setLangEn }}" style="{{ langBtnEn }}" style-active="transform:translateY(2px)">🌎 English</button>
+        </div>
+
+        <div style="margin-top:24px;font-family:'Fredoka',sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em;color:#5F6B78;text-transform:uppercase;margin-bottom:9px;">{{ achievementsLbl }}</div>
+        <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:11px;">
+          <sc-for list="{{ achievements }}" as="a" hint-placeholder-count="4">
+            <div style="{{ a.card }}">
+              <div style="{{ a.medal }}">{{ a.icon }}</div>
+              <div style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:13px;color:#24303C;margin-top:6px;line-height:1.1;">{{ a.title }}</div>
+              <div style="font-weight:700;font-size:10.5px;color:#5F6B78;margin-top:3px;line-height:1.2;">{{ a.sub }}</div>
+              <div style="margin-top:8px;height:8px;border-radius:99px;background:#EEF2F6;overflow:hidden;"><div style="height:100%;border-radius:99px;background:{{ a.barColor }};width:{{ a.pct }};"></div></div>
+              <div style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:10.5px;color:{{ a.countColor }};margin-top:4px;">{{ a.count }}</div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="margin-top:24px;font-family:'Fredoka',sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em;color:#5F6B78;text-transform:uppercase;margin-bottom:9px;">{{ interestsLbl }}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:9px;">
+          <sc-for list="{{ interests }}" as="c" hint-placeholder-count="7">
+            <button onClick="{{ c.onTap }}" aria-pressed="{{ c.pressed }}" style="{{ c.style }}" style-active="transform:translateY(2px)">{{ c.emoji }} {{ c.label }}</button>
+          </sc-for>
+        </div>
+
+        <div style="margin-top:24px;font-family:'Fredoka',sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em;color:#5F6B78;text-transform:uppercase;margin-bottom:9px;">{{ creditsLbl }}</div>
+        <div style="background:#fff;border:2px solid #E3E8EE;border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;">
+          <sc-for list="{{ credits }}" as="cr" hint-placeholder-count="9">
+            <a href="{{ cr.url }}" target="_blank" rel="noopener" style="font-size:11.5px;font-weight:600;line-height:1.35;color:#4A5560;text-decoration:none;"><span style="font-weight:700;color:#24303C;">{{ cr.place }}</span> · {{ cr.author }} · {{ cr.lic }}</a>
+          </sc-for>
+          <div style="font-size:10.5px;font-weight:600;color:#5F6B78;margin-top:2px;">{{ creditsNote }}</div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ===== DETAIL ===== -->
+    <sc-if value="{{ showDetail }}">
+      <div data-screen-label="Ficha de lugar" style="position:absolute;inset:0;overflow-y:auto;background:#fff;">
+        <div style="position:relative;height:300px;background:{{ sp.gloss }};">
+          <image-slot id="{{ sp.img }}-hero" src="{{ sp.photo }}" style="position:absolute;inset:0;width:100%;height:100%;display:block;" shape="rect" placeholder="{{ sp.ph }}"></image-slot>
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,35,.45) 0%,rgba(10,20,35,0) 30%,rgba(10,20,35,0) 50%,rgba(10,20,35,.8) 100%);"></div>
+          <div style="position:absolute;top:52px;left:16px;right:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <button onClick="{{ back }}" aria-label="{{ backLbl }}" style="width:42px;height:42px;border-radius:14px;border:2px solid #E3E8EE;cursor:pointer;background:#fff;display:flex;align-items:center;justify-content:center;border-bottom:4px solid #D2DAE3;" style-active="transform:translateY(2px);border-bottom-width:2px">
+              <svg width="11" height="18" viewBox="0 0 11 18" fill="none" aria-hidden="true"><path d="M9 2L3 9l6 7" stroke="#24303C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div style="flex:1;"></div>
+            <button onClick="{{ sp.onSave }}" aria-label="{{ sp.saveAria }}" aria-pressed="{{ sp.isSaved }}" style="{{ sp.saveStyle }}" style-active="transform:translateY(2px)">{{ sp.heart }}</button>
+            <div style="display:flex;background:#fff;border-radius:13px;padding:4px;border:2px solid #E3E8EE;">
+              <button onClick="{{ setLangEs }}" style="{{ detEsStyle }}">ES</button>
+              <button onClick="{{ setLangEn }}" style="{{ detEnStyle }}">EN</button>
+            </div>
+          </div>
+          <div style="position:absolute;left:0;right:0;bottom:0;padding:0 20px 22px;">
+            <span style="display:inline-flex;align-items:center;gap:6px;background:#fff;padding:5px 11px;border-radius:99px;font-family:'Fredoka',sans-serif;font-size:11px;font-weight:700;color:#24303C;">{{ sp.emoji }} {{ sp.cat }}</span>
+            <div style="font-family:'Fredoka',sans-serif;font-size:28px;font-weight:700;color:#fff;line-height:1.05;margin-top:9px;text-shadow:0 2px 10px rgba(0,0,0,.4);">{{ sp.name }}</div>
+            <div style="font-weight:700;font-size:13px;color:#fff;margin-top:5px;">{{ sp.tag }}</div>
+          </div>
+          <sc-if value="{{ sp.hasCredit }}"><span style="position:absolute;right:10px;top:104px;background:rgba(10,20,35,.6);color:#fff;font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:6px;">📷 {{ sp.credit }}</span></sc-if>
+        </div>
+
+        <div style="padding:18px;">
+          <div style="display:flex;gap:10px;">
+            <div style="flex:1;background:#F4F8FC;border:2px solid #E3E8EE;border-radius:16px;padding:11px;text-align:center;box-shadow:0 3px 0 #E3E8EE;">
+              <div style="font-family:'Fredoka',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.04em;color:#5F6B78;text-transform:uppercase;">{{ sp.lblHours }}</div>
+              <div style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:12.5px;color:#24303C;margin-top:4px;line-height:1.2;">{{ sp.hours }}</div>
+            </div>
+            <div style="flex:1;background:#F4F8FC;border:2px solid #E3E8EE;border-radius:16px;padding:11px;text-align:center;box-shadow:0 3px 0 #E3E8EE;">
+              <div style="font-family:'Fredoka',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.04em;color:#5F6B78;text-transform:uppercase;">{{ sp.lblPrice }}</div>
+              <div style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:12.5px;color:#24303C;margin-top:4px;line-height:1.2;">{{ sp.price }}</div>
+            </div>
+            <div style="flex:1;background:#F4F8FC;border:2px solid #E3E8EE;border-radius:16px;padding:11px;text-align:center;box-shadow:0 3px 0 #E3E8EE;">
+              <div style="font-family:'Fredoka',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.04em;color:#5F6B78;text-transform:uppercase;">{{ sp.lblDist }}</div>
+              <div style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:12.5px;color:#24303C;margin-top:4px;line-height:1.2;">{{ sp.dist }}</div>
+            </div>
+          </div>
+
+          <!-- audio player -->
+          <div style="margin-top:16px;background:#1B2430;border-radius:20px;padding:14px;display:flex;align-items:center;gap:13px;border-bottom:4px solid #0D1117;">
+            <button onClick="{{ pd.onMain }}" aria-label="{{ pd.aria }}" style="width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;background:#1673D6;border-bottom:4px solid #0F57A8;display:flex;align-items:center;justify-content:center;flex:none;" style-active="transform:translateY(2px);border-bottom-width:1px">
+              <sc-if value="{{ pd.showPause }}"><span style="display:flex;gap:3px;"><span style="width:4px;height:15px;background:#fff;border-radius:2px;"></span><span style="width:4px;height:15px;background:#fff;border-radius:2px;"></span></span></sc-if>
+              <sc-if value="{{ pd.showPlay }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="#fff"/></svg></sc-if>
+            </button>
+            <div style="flex:1;min-width:0;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:12px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ pd.label }}</span>
+                <span style="font-weight:700;font-size:11px;color:#A9B4C0;font-variant-numeric:tabular-nums;flex:none;">{{ pd.elapsed }} / {{ pd.total }}</span>
+              </div>
+              <div onPointerDown="{{ pd.onBar }}" style="position:relative;height:16px;margin-top:7px;display:flex;align-items:center;cursor:pointer;touch-action:none;">
+                <div style="position:absolute;left:0;right:0;height:6px;border-radius:99px;background:#3A4654;"></div>
+                <div style="position:absolute;left:0;height:6px;border-radius:99px;background:#4FA3F0;width:{{ pd.pct }};"></div>
+                <div style="position:absolute;top:50%;left:{{ pd.pct }};transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.5);"></div>
+              </div>
+            </div>
+            <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:12px;color:#A9B4C0;align-self:flex-start;">{{ langTag }}</span>
+          </div>
+
+          <div role="tablist" style="display:flex;gap:4px;margin-top:16px;background:#EEF2F6;border:2px solid #E3E8EE;border-radius:15px;padding:4px;">
+            <button role="tab" aria-selected="{{ tDescSel }}" onClick="{{ setTabDesc }}" style="{{ tDesc }}">{{ tabDescLbl }}</button>
+            <button role="tab" aria-selected="{{ tHistSel }}" onClick="{{ setTabHist }}" style="{{ tHist }}">{{ tabHistLbl }}</button>
+            <button role="tab" aria-selected="{{ tWaySel }}" onClick="{{ setTabWay }}" style="{{ tWay }}">{{ tabWayLbl }}</button>
+          </div>
+          <p style="font-weight:600;font-size:14.5px;line-height:1.6;color:#4A5560;margin:15px 2px 0;text-wrap:pretty;">{{ sp.bodyText }}</p>
+
+          <div style="display:flex;gap:10px;margin-top:16px;">
+            <image-slot id="{{ sp.img }}-g1" style="flex:1;height:84px;display:block;border-radius:14px;" shape="rounded" radius="14" placeholder="foto"></image-slot>
+            <image-slot id="{{ sp.img }}-g2" style="flex:1;height:84px;display:block;border-radius:14px;" shape="rounded" radius="14" placeholder="foto"></image-slot>
+            <image-slot id="{{ sp.img }}-g3" style="flex:1;height:84px;display:block;border-radius:14px;" shape="rounded" radius="14" placeholder="foto"></image-slot>
+          </div>
+
+          <button onClick="{{ openRoute }}" style="margin-top:18px;width:100%;background:#FFC200;color:#3A2A00;font-family:'Fredoka',sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.04em;padding:15px;border-radius:16px;border:none;border-bottom:4px solid #D9A200;cursor:pointer;" style-active="transform:translateY(2px);border-bottom-width:1px">{{ ctaLabel }}</button>
+        </div>
+
+        <!-- route sheet -->
+        <sc-if value="{{ routeOpen }}">
+          <button onClick="{{ closeRoute }}" aria-label="{{ closeLbl }}" style="position:absolute;inset:0;z-index:70;background:rgba(10,20,35,.45);border:none;cursor:pointer;"></button>
+          <div role="dialog" aria-label="{{ rt.title }}" style="position:absolute;left:0;right:0;bottom:0;z-index:71;background:#fff;border-radius:26px 26px 0 0;border-top:3px solid #E3E8EE;padding:12px 20px 28px;animation:sheetUp .32s cubic-bezier(.2,.9,.3,1);">
+            <div style="width:44px;height:5px;border-radius:99px;background:#D2DAE3;margin:0 auto 14px;"></div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <img src="assets/mundi-curioso.png" alt="Mundi" style="width:56px;height:56px;object-fit:contain;flex:none;" />
+              <div style="flex:1;min-width:0;">
+                <div style="font-family:'Fredoka',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#5F6B78;text-transform:uppercase;">{{ rt.kicker }}</div>
+                <div style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:20px;color:#24303C;line-height:1.1;">{{ rt.title }}</div>
+              </div>
+              <button onClick="{{ closeRoute }}" aria-label="{{ closeLbl }}" style="width:32px;height:32px;border-radius:50%;border:none;cursor:pointer;background:#EEF2F6;color:#4A5560;font-weight:700;flex:none;">✕</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:9px;margin-top:16px;">
+              <sc-for list="{{ rt.modes }}" as="md" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;gap:12px;background:#F4F8FC;border:2px solid #E3E8EE;border-radius:16px;padding:10px 12px;">
+                  <span style="width:40px;height:40px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;font-size:20px;background:{{ md.bg }};" aria-hidden="true">{{ md.icon }}</span>
+                  <span style="flex:1;font-family:'Fredoka',sans-serif;font-weight:600;font-size:14.5px;color:#24303C;">{{ md.label }}</span>
+                  <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:14px;color:#1673D6;">{{ md.time }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="margin-top:14px;display:flex;gap:10px;background:#FFF6D6;border:2px solid #FFE38A;border-radius:16px;padding:11px 12px;">
+              <span aria-hidden="true" style="font-size:18px;">💡</span>
+              <span style="font-weight:600;font-size:13px;line-height:1.45;color:#4A3A00;">{{ rt.tip }}</span>
+            </div>
+            <a href="{{ rt.mapsUrl }}" target="_blank" rel="noopener" style="margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#1673D6;color:#fff;text-decoration:none;font-family:'Fredoka',sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.04em;padding:14px;border-radius:16px;border-bottom:4px solid #0F57A8;">🗺️ {{ rt.mapsLbl }}</a>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- ===== TOUR ===== -->
+    <sc-if value="{{ showTour }}">
+      <div data-screen-label="Recorrido Malecón" style="position:absolute;inset:0;overflow-y:auto;background:#fff;padding-bottom:28px;">
+        <div style="position:relative;height:160px;background:#cfe0f0;">
+          <image-slot id="mal-hero" src="photos/rotonda.jpg" style="position:absolute;inset:0;width:100%;height:100%;display:block;" shape="rect" placeholder="foto · Malecón 2000"></image-slot>
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,35,.5) 0%,rgba(10,20,35,0) 45%,rgba(10,20,35,.75) 100%);"></div>
+          <div style="position:absolute;top:52px;left:16px;right:16px;display:flex;align-items:center;gap:8px;">
+            <button onClick="{{ back }}" aria-label="{{ backLbl }}" style="width:42px;height:42px;border-radius:14px;border:2px solid #E3E8EE;cursor:pointer;background:#fff;display:flex;align-items:center;justify-content:center;border-bottom:4px solid #D2DAE3;" style-active="transform:translateY(2px);border-bottom-width:2px">
+              <svg width="11" height="18" viewBox="0 0 11 18" fill="none" aria-hidden="true"><path d="M9 2L3 9l6 7" stroke="#24303C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div style="flex:1;"></div>
+            <button onClick="{{ tourSave.onSave }}" aria-label="{{ tourSave.saveAria }}" aria-pressed="{{ tourSave.isSaved }}" style="{{ tourSave.saveStyle }}">{{ tourSave.heart }}</button>
+            <div style="display:flex;background:#fff;border-radius:13px;padding:4px;border:2px solid #E3E8EE;">
+              <button onClick="{{ setLangEs }}" style="{{ detEsStyle }}">ES</button>
+              <button onClick="{{ setLangEn }}" style="{{ detEnStyle }}">EN</button>
+            </div>
+          </div>
+          <div style="position:absolute;left:0;right:0;bottom:0;padding:0 20px 14px;">
+            <span style="display:inline-flex;align-items:center;gap:5px;background:#1673D6;color:#fff;padding:3px 10px;border-radius:99px;font-family:'Fredoka',sans-serif;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-bottom:2px solid #0F57A8;">📍 {{ gpsBadge }}</span>
+            <div style="font-family:'Fredoka',sans-serif;font-size:24px;font-weight:700;color:#fff;line-height:1.05;margin-top:6px;text-shadow:0 2px 10px rgba(0,0,0,.4);">Malecón 2000</div>
+          </div>
+        </div>
+
+        <div style="padding:16px 18px 0;">
+          <!-- progress -->
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <div style="flex:1;height:14px;border-radius:99px;background:#EEF2F6;border:2px solid #E3E8EE;overflow:hidden;"><div style="height:100%;border-radius:99px;background:#FFC200;width:{{ tourPct }};transition:width .2s linear;"></div></div>
+            <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:13px;color:#24303C;">{{ tourCount }}</span>
+          </div>
+
+          <!-- level path -->
+          <div style="position:relative;height:290px;border-radius:22px;overflow:hidden;border:2px solid #E3E8EE;background:#E8EEE6;box-shadow:0 4px 0 #E3E8EE;">
+            <div style="position:absolute;top:0;bottom:0;right:0;width:33%;background:#CBE2F5;"></div>
+            <div style="position:absolute;top:0;bottom:0;right:33%;width:6px;background:#A9CDEB;"></div>
+            <svg width="100%" height="100%" viewBox="0 0 366 290" preserveAspectRatio="none" style="position:absolute;inset:0;" aria-hidden="true">
+              <path d="M150 24 C115 70 215 110 165 155 C120 195 215 230 160 270" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/>
+              <path d="M150 24 C115 70 215 110 165 155 C120 195 215 230 160 270" stroke="#14233A" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="2 13" opacity="0.28"/>
+            </svg>
+            <sc-for list="{{ tourPins }}" as="p" hint-placeholder-count="6">
+              <button onClick="{{ p.onTap }}" aria-label="{{ p.aria }}" style="{{ p.style }}" style-active="transform:translate(-50%,-50%) translateY(2px)">{{ p.num }}</button>
+            </sc-for>
+            <div style="{{ youStyle }}">
+              <sc-if value="{{ touring }}"><span style="position:absolute;inset:0;border-radius:50%;background:#A636FF;animation:ping 1.6s ease-out infinite;"></span></sc-if>
+              <span style="position:relative;width:18px;height:18px;border-radius:50%;background:#A636FF;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);display:block;"></span>
+            </div>
+            <div style="position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.96);border:1px solid #E3E8EE;padding:6px 11px;border-radius:12px;">
+              <span style="width:9px;height:9px;border-radius:50%;background:{{ gpsDotColor }};"></span>
+              <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:10px;color:#24303C;text-transform:uppercase;letter-spacing:.03em;">{{ gpsStatus }}</span>
+            </div>
+          </div>
+
+          <sc-if value="{{ tourDone }}">
+            <div style="margin-top:14px;display:flex;align-items:center;gap:13px;background:#FFF6D6;border:2px solid #FFC200;border-radius:18px;padding:11px 14px;box-shadow:0 4px 0 #FFE38A;">
+              <img src="assets/mundi-emocionado.png" alt="Mundi celebrando" style="width:60px;height:60px;object-fit:contain;flex:none;animation:bounceY 2s ease-in-out infinite;" />
+              <div>
+                <div style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:16px;color:#24303C;">{{ tourDoneTitle }}</div>
+                <div style="font-weight:700;font-size:12px;color:#6B5200;margin-top:2px;">{{ tourDoneSub }}</div>
+              </div>
+            </div>
+          </sc-if>
+          <button onClick="{{ toggleTour }}" style="{{ tourBtnStyle }}" style-active="transform:translateY(2px);border-bottom-width:1px">{{ tourBtnLabel }}</button>
+
+          <!-- general audio -->
+          <div style="margin-top:14px;background:#1B2430;border-radius:20px;padding:14px;display:flex;align-items:center;gap:13px;border-bottom:4px solid #0D1117;">
+            <button onClick="{{ pg.onMain }}" aria-label="{{ pg.aria }}" style="width:48px;height:48px;border-radius:50%;border:none;cursor:pointer;background:#1673D6;border-bottom:4px solid #0F57A8;display:flex;align-items:center;justify-content:center;flex:none;" style-active="transform:translateY(2px);border-bottom-width:1px">
+              <sc-if value="{{ pg.showPause }}"><span style="display:flex;gap:3px;"><span style="width:4px;height:16px;background:#fff;border-radius:2px;"></span><span style="width:4px;height:16px;background:#fff;border-radius:2px;"></span></span></sc-if>
+              <sc-if value="{{ pg.showPlay }}"><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="#fff"/></svg></sc-if>
+            </button>
+            <div style="flex:1;min-width:0;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span style="font-family:'Fredoka',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.05em;color:#A9B4C0;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ generalKicker }} · {{ pg.label }}</span>
+                <span style="font-weight:700;font-size:11px;color:#A9B4C0;font-variant-numeric:tabular-nums;flex:none;">{{ pg.elapsed }} / {{ pg.total }}</span>
+              </div>
+              <div onPointerDown="{{ pg.onBar }}" style="position:relative;height:16px;margin-top:7px;display:flex;align-items:center;cursor:pointer;touch-action:none;">
+                <div style="position:absolute;left:0;right:0;height:6px;border-radius:99px;background:#3A4654;"></div>
+                <div style="position:absolute;left:0;height:6px;border-radius:99px;background:#4FA3F0;width:{{ pg.pct }};"></div>
+                <div style="position:absolute;top:50%;left:{{ pg.pct }};transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.5);"></div>
+              </div>
+            </div>
+            <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:12px;color:#A9B4C0;align-self:flex-start;">{{ langTag }}</span>
+          </div>
+
+          <h2 style="margin:22px 0 0;font-family:'Fredoka',sans-serif;font-weight:700;font-size:18px;color:#24303C;">{{ monumentsTitle }}</h2>
+          <div style="display:flex;flex-direction:column;gap:11px;margin-top:12px;">
+            <sc-for list="{{ monuments }}" as="m" hint-placeholder-count="6">
+              <button onClick="{{ m.onTap }}" style="{{ m.row }}">
+                <span style="width:50px;height:50px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif;font-weight:700;font-size:18px;background:{{ m.numBg }};color:{{ m.numColor }};">{{ m.numText }}</span>
+                <span style="flex:1;min-width:0;display:flex;flex-direction:column;">
+                  <span style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:14.5px;color:#24303C;line-height:1.05;">{{ m.name }}</span>
+                  <span style="font-weight:700;font-size:11.5px;color:#5F6B78;margin-top:3px;">{{ m.sub }}</span>
+                </span>
+                <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:11px;color:{{ m.statusColor }};flex:none;">{{ m.status }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- monument sheet -->
+        <sc-if value="{{ monSheetOpen }}">
+          <button onClick="{{ closeMon }}" aria-label="{{ closeLbl }}" style="position:absolute;inset:0;z-index:70;background:rgba(10,20,35,.42);border:none;cursor:pointer;"></button>
+          <div role="dialog" aria-label="{{ ms.name }}" style="position:absolute;left:0;right:0;bottom:0;z-index:71;max-height:84%;overflow-y:auto;background:#fff;border-radius:26px 26px 0 0;border-top:3px solid #E3E8EE;animation:sheetUp .32s cubic-bezier(.2,.9,.3,1);">
+            <div style="position:relative;height:190px;background:#cfe0f0;">
+              <image-slot id="{{ ms.img }}-big" src="{{ ms.photo }}" style="position:absolute;inset:0;width:100%;height:100%;display:block;" shape="rect" placeholder="{{ ms.ph }}"></image-slot>
+              <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,35,.2) 0%,rgba(10,20,35,0) 40%,rgba(10,20,35,.66) 100%);"></div>
+              <button onClick="{{ closeMon }}" aria-label="{{ closeLbl }}" style="position:absolute;top:13px;right:13px;width:34px;height:34px;border-radius:50%;border:none;cursor:pointer;background:#fff;display:flex;align-items:center;justify-content:center;color:#24303C;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.2);">✕</button>
+              <div style="position:absolute;left:0;right:0;bottom:0;padding:0 20px 14px;">
+                <span style="display:inline-block;background:#A636FF;color:#fff;font-family:'Fredoka',sans-serif;font-size:10px;font-weight:700;letter-spacing:.04em;padding:4px 10px;border-radius:99px;text-transform:uppercase;border-bottom:2px solid #7E1FD1;">{{ ms.lesson }} {{ ms.numText }}/6</span>
+                <div style="font-family:'Fredoka',sans-serif;font-size:23px;font-weight:700;color:#fff;line-height:1.05;margin-top:7px;text-shadow:0 2px 10px rgba(0,0,0,.4);">{{ ms.name }}</div>
+                <div style="font-weight:700;font-size:12.5px;color:#fff;margin-top:2px;">{{ ms.sub }}</div>
+              </div>
+            </div>
+            <div style="padding:16px 20px 28px;">
+              <div style="background:#1B2430;border-radius:20px;padding:14px;display:flex;align-items:center;gap:13px;border-bottom:4px solid #0D1117;">
+                <button onClick="{{ ps.onMain }}" aria-label="{{ ps.aria }}" style="width:48px;height:48px;border-radius:50%;border:none;cursor:pointer;background:#A636FF;border-bottom:4px solid #7E1FD1;display:flex;align-items:center;justify-content:center;flex:none;" style-active="transform:translateY(2px);border-bottom-width:1px">
+                  <sc-if value="{{ ps.showPause }}"><span style="display:flex;gap:3px;"><span style="width:4px;height:16px;background:#fff;border-radius:2px;"></span><span style="width:4px;height:16px;background:#fff;border-radius:2px;"></span></span></sc-if>
+                  <sc-if value="{{ ps.showPlay }}"><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="#fff"/></svg></sc-if>
+                </button>
+                <div style="flex:1;min-width:0;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <span style="font-family:'Fredoka',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.05em;color:#A9B4C0;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ monKicker }} · {{ ps.label }}</span>
+                    <span style="font-weight:700;font-size:11px;color:#A9B4C0;font-variant-numeric:tabular-nums;flex:none;">{{ ps.elapsed }} / {{ ps.total }}</span>
+                  </div>
+                  <div onPointerDown="{{ ps.onBar }}" style="position:relative;height:16px;margin-top:7px;display:flex;align-items:center;cursor:pointer;touch-action:none;">
+                    <div style="position:absolute;left:0;right:0;height:6px;border-radius:99px;background:#3A4654;"></div>
+                    <div style="position:absolute;left:0;height:6px;border-radius:99px;background:#C58BFF;width:{{ ps.pct }};"></div>
+                    <div style="position:absolute;top:50%;left:{{ ps.pct }};transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.5);"></div>
+                  </div>
+                </div>
+                <span style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:12px;color:#A9B4C0;align-self:flex-start;">{{ langTag }}</span>
+              </div>
+              <p style="font-weight:600;font-size:14.5px;line-height:1.62;color:#4A5560;margin:15px 2px 0;text-wrap:pretty;">{{ ms.body }}</p>
+              <div style="display:flex;gap:10px;margin-top:16px;">
+                <image-slot id="{{ ms.img }}-s1" style="flex:1;height:84px;display:block;border-radius:14px;" shape="rounded" radius="14" placeholder="foto"></image-slot>
+                <image-slot id="{{ ms.img }}-s2" style="flex:1;height:84px;display:block;border-radius:14px;" shape="rounded" radius="14" placeholder="foto"></image-slot>
+              </div>
+              <button onClick="{{ closeMon }}" style="margin-top:16px;width:100%;background:#1673D6;color:#fff;font-family:'Fredoka',sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.04em;padding:14px;border-radius:16px;border:none;border-bottom:4px solid #0F57A8;cursor:pointer;" style-active="transform:translateY(2px);border-bottom-width:1px">{{ nextStopLbl }}</button>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <!-- ===== TAB BAR ===== -->
+    <sc-if value="{{ showTabs }}">
+      <nav style="position:absolute;left:0;right:0;bottom:0;height:90px;z-index:60;background:#fff;border-top:2px solid #E3E8EE;display:flex;align-items:flex-start;justify-content:space-around;padding:10px 12px 0;">
+        <button onClick="{{ goDiscover }}" style="background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;">
+          <span style="{{ navPillDiscover }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{ navDiscover }}" stroke-width="2.5" aria-hidden="true"><path d="M3 11l9-8 9 8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10v10h14V10" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span style="font-family:'Fredoka',sans-serif;font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:{{ navDiscover }};">{{ tabDiscoverLbl }}</span>
+        </button>
+        <button onClick="{{ goMap }}" style="background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;">
+          <span style="{{ navPillMap }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{ navMap }}" stroke-width="2.5" aria-hidden="true"><path d="M9 4L3 7v13l6-3 6 3 6-3V4l-6 3-6-3z" stroke-linejoin="round"/><path d="M9 4v13M15 7v13" stroke-linejoin="round"/></svg></span>
+          <span style="font-family:'Fredoka',sans-serif;font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:{{ navMap }};">{{ tabMapLbl }}</span>
+        </button>
+        <button onClick="{{ goSaved }}" style="background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;">
+          <span style="{{ navPillSaved }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{ navSaved }}" stroke-width="2.5" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" stroke-linejoin="round"/></svg></span>
+          <span style="font-family:'Fredoka',sans-serif;font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:{{ navSaved }};">{{ tabSavedLbl }}</span>
+        </button>
+        <button onClick="{{ goProfile }}" style="background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;">
+          <span style="{{ navPillProfile }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{ navProfile }}" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-5.5 7-5.5s7 1.9 7 5.5" stroke-linecap="round"/></svg></span>
+          <span style="font-family:'Fredoka',sans-serif;font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:{{ navProfile }};">{{ tabProfileLbl }}</span>
+        </button>
+      </nav>
+    </sc-if>
+
+    <!-- ===== XP TOAST ===== -->
+    <sc-if value="{{ hasToast }}">
+      <div role="status" style="position:absolute;top:58px;left:50%;transform:translateX(-50%);z-index:85;display:flex;align-items:center;gap:8px;background:#24303C;color:#fff;padding:8px 14px 8px 8px;border-radius:99px;box-shadow:0 8px 20px rgba(10,20,35,.3);white-space:nowrap;animation:toastIn .3s cubic-bezier(.2,.9,.3,1);">
+        <span style="background:#FFC200;color:#3A2A00;font-family:'Fredoka',sans-serif;font-weight:700;font-size:12px;padding:4px 9px;border-radius:99px;">+{{ toastXp }} XP</span>
+        <span style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:12.5px;">{{ toastMsg }}</span>
+      </div>
+    </sc-if>
+
+    <!-- ===== CELEBRATION ===== -->
+    <sc-if value="{{ hasCeleb }}">
+      <div role="dialog" aria-label="{{ cb.title }}" style="position:absolute;inset:0;z-index:92;background:rgba(10,20,35,.6);display:flex;align-items:center;justify-content:center;padding:26px;">
+        <div style="position:relative;width:100%;background:#fff;border-radius:28px;padding:22px 20px 20px;text-align:center;border-bottom:6px solid #E3E8EE;animation:popIn .45s cubic-bezier(.2,.9,.3,1);">
+          <span aria-hidden="true" style="position:absolute;top:18px;left:26px;font-size:20px;animation:floatStar 2.4s ease-out infinite;">⭐</span>
+          <span aria-hidden="true" style="position:absolute;top:40px;right:30px;font-size:18px;animation:floatStar 2.8s ease-out .6s infinite;">✨</span>
+          <span aria-hidden="true" style="position:absolute;top:90px;left:40px;font-size:16px;animation:floatStar 3.2s ease-out 1.1s infinite;">🎉</span>
+          <div style="width:150px;height:150px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6D6,#FFE38A);display:flex;align-items:center;justify-content:center;">
+            <img src="{{ cb.img }}" alt="Mundi celebrando" style="width:140px;height:140px;object-fit:contain;animation:bounceY 2s ease-in-out infinite;" />
+          </div>
+          <div style="font-family:'Fredoka',sans-serif;font-size:11px;font-weight:700;letter-spacing:.07em;color:#A636FF;text-transform:uppercase;margin-top:12px;">{{ cb.kicker }}</div>
+          <div style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:24px;color:#24303C;line-height:1.1;margin-top:4px;">{{ cb.icon }} {{ cb.title }}</div>
+          <div style="font-weight:600;font-size:14px;color:#4A5560;margin-top:6px;line-height:1.4;">{{ cb.sub }}</div>
+          <div style="display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:#FFF6D6;border:2px solid #FFC200;border-radius:99px;padding:5px 12px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:13px;color:#3A2A00;">⭐ +{{ cb.xp }} XP</div>
+          <button onClick="{{ dismissCeleb }}" style="margin-top:16px;width:100%;background:#1673D6;color:#fff;font-family:'Fredoka',sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.04em;padding:14px;border-radius:16px;border:none;border-bottom:4px solid #0F57A8;cursor:pointer;" style-active="transform:translateY(2px);border-bottom-width:1px">{{ continueLbl }}</button>
+        </div>
+      </div>
+    </sc-if>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":458,"height":930},"startLang":{"editor":"enum","options":["es","en"],"default":"es","tsType":"string"},"startOnWelcome":{"editor":"boolean","default":true,"tsType":"boolean"}}'>
+class Component extends DCLogic {
+  POIS = [
+    { id:'cerro', emoji:'🏠', tint:'#FFF0BF', color:'#E0A800', cat:{es:'Histórico',en:'History'}, price:{es:'Gratis',en:'Free'}, hours:{es:'Abierto 24 h',en:'Open 24 h'}, dist:'1.2 km', km:1.2, metro:false, tags:['historia','mirador','aventura'], img:'poi-cerro', tag:{es:'El alma colorida de la ciudad',en:'The colourful soul of the city'},
+      name:{es:'Cerro Santa Ana',en:'Santa Ana Hill'},
+      desc:{es:'444 escalones de colores suben entre casas patrimoniales, cafés y galerías hasta el faro y la capilla, con la mejor vista del río Guayas y de toda la ciudad.',en:'444 colourful steps climb past heritage houses, cafés and galleries up to the lighthouse and chapel, with the finest view over the Guayas River and the whole city.'},
+      hist:{es:'Aquí nació Guayaquil en el siglo XVI. El barrio fue restaurado en el año 2000, recuperando sus fachadas de colores, el faro y los vestigios de la fortaleza de Santa Ana.',en:'Guayaquil was born here in the 16th century. The hillside was restored in 2000, reviving its colourful façades, the lighthouse and the remains of the Santa Ana fort.'},
+      way:{es:'Está a 1,2 km del centro. Sube a pie desde Las Peñas o toma un taxi hasta la base del cerro.',en:"It's 1.2 km from downtown. Walk up from Las Peñas or take a taxi to the foot of the hill."} },
+    { id:'malecon', emoji:'🌳', tint:'#D6E8FB', color:'#1673D6', cat:{es:'Paseo',en:'Boardwalk'}, price:{es:'Gratis',en:'Free'}, hours:{es:'06:00 – 24:00',en:'06:00 – 24:00'}, dist:'0.4 km', km:0.4, metro:true, tags:['naturaleza','familia','paseo'], img:'mal-hero', tour:true, tag:{es:'Recorrido guiado · 6 monumentos',en:'Guided tour · 6 monuments'},
+      name:{es:'Malecón 2000',en:'Malecon 2000'} },
+    { id:'penas', emoji:'🎨', tint:'#EBD9FF', color:'#A636FF', cat:{es:'Arte',en:'Art'}, price:{es:'Gratis',en:'Free'}, hours:{es:'Abierto 24 h',en:'Open 24 h'}, dist:'1.3 km', km:1.3, metro:false, tags:['arte','historia'], img:'poi-penas', tag:{es:'Barrio bohemio y colonial',en:'Bohemian colonial quarter'},
+      name:{es:'Las Peñas',en:'Las Peñas'},
+      desc:{es:'La calle Numa Pompilio Llona reúne casas de madera del siglo XIX, galerías de arte, bares y miradores en el barrio más antiguo de la ciudad.',en:"Numa Pompilio Llona street gathers 19th-century wooden houses, art galleries, bars and lookouts in the city's oldest neighbourhood."},
+      hist:{es:'Declarado Patrimonio Cultural, fue hogar de presidentes, poetas y artistas; conserva el trazado y muchas de las casas originales de Guayaquil.',en:"A declared cultural heritage site, it was home to presidents, poets and artists; it preserves Guayaquil's original layout and many of its first houses."},
+      way:{es:'Está a 1,3 km, junto al pie del Cerro Santa Ana. Llega caminando desde el Malecón.',en:"It's 1.3 km away, at the foot of Cerro Santa Ana. Walk over from the Malecón."} },
+    { id:'seminario', emoji:'🦎', tint:'#D9EEFD', color:'#2E8FE0', cat:{es:'Naturaleza',en:'Nature'}, price:{es:'Gratis',en:'Free'}, hours:{es:'06:00 – 18:00',en:'06:00 – 18:00'}, dist:'0.9 km', km:0.9, metro:true, tags:['naturaleza','familia'], img:'poi-seminario', tag:{es:'El parque de las iguanas',en:'The iguana park'},
+      name:{es:'Parque Seminario',en:'Seminario Park'},
+      desc:{es:'En pleno centro, decenas de iguanas terrestres conviven con palomas y tortugas entre jardines y una glorieta de mármol frente a la catedral.',en:'Right downtown, dozens of land iguanas share gardens and a marble gazebo with pigeons and turtles, just opposite the cathedral.'},
+      hist:{es:'Es el parque más emblemático del centro de Guayaquil; sus iguanas llegaron de forma natural y hoy son su sello distintivo.',en:"It is downtown Guayaquil's most iconic park; its iguanas arrived naturally and are now its trademark."},
+      way:{es:'Está a 0,9 km, frente a la Catedral. Llega caminando por el centro o en Metrovía.',en:"It's 0.9 km away, opposite the Cathedral. Walk through downtown or take the Metrovía."} },
+    { id:'catedral', emoji:'⛪', tint:'#E6D4FA', color:'#7E1FD1', cat:{es:'Arquitectura',en:'Architecture'}, price:{es:'Gratis',en:'Free'}, hours:{es:'08:00 – 18:00',en:'08:00 – 18:00'}, dist:'0.7 km', km:0.7, metro:true, tags:['historia','arte'], img:'poi-catedral', tag:{es:'Joya neogótica del centro',en:'Neo-Gothic downtown jewel'},
+      name:{es:'Catedral Metropolitana',en:'Metropolitan Cathedral'},
+      desc:{es:'Imponente templo neogótico con vitrales, naves blancas y torres que dominan el centro, justo frente al Parque Seminario.',en:'An imposing neo-Gothic church with stained glass, white naves and towers overlooking downtown, right across from Parque Seminario.'},
+      hist:{es:'La estructura actual se levantó en hormigón durante el siglo XX, tras varios incendios que destruyeron los templos anteriores.',en:'The current concrete structure was built during the 20th century, after fires destroyed the earlier churches.'},
+      way:{es:'Está a 0,7 km, junto al Parque Seminario. Llega caminando por el centro histórico.',en:"It's 0.7 km away, next to Parque Seminario. Walk through the historic centre."} },
+    { id:'salado', emoji:'🍤', tint:'#FFF0BF', color:'#C99600', cat:{es:'Gastronomía',en:'Food'}, price:{es:'Gratis',en:'Free'}, hours:{es:'09:00 – 22:00',en:'09:00 – 22:00'}, dist:'3 km', km:3, metro:true, tags:['gastronomia','paseo','familia'], img:'poi-salado', tag:{es:'Paseo, lancha y encebollado',en:'Riverwalk, boats and ceviche'},
+      name:{es:'Malecón del Salado',en:'Salado Boardwalk'},
+      desc:{es:'Un paseo junto al estero Salado con puentes, fuentes danzantes, paseos en lancha y kioscos de comida típica costeña.',en:'A promenade along the Salado estuary with bridges, dancing fountains, boat rides and stalls of typical coastal food.'},
+      hist:{es:'Regenerado a inicios de los 2000, devolvió a los guayaquileños el contacto con el estero y la vida de barrio del oeste de la ciudad.',en:"Regenerated in the early 2000s, it gave residents back their bond with the estuary and the western neighbourhoods' street life."},
+      way:{es:'Está a 3 km, hacia el oeste. Llega en taxi o en Metrovía hasta la avenida 9 de Octubre.',en:"It's 3 km west. Get there by taxi or Metrovía to 9 de Octubre avenue."} },
+    { id:'historico', emoji:'🦜', tint:'#D6E8FB', color:'#0F57A8', cat:{es:'Cultura',en:'Culture'}, price:{es:'Consultar tarifa',en:'Check fee'}, hours:{es:'Mié – Dom · consultar',en:'Wed – Sun · check hours'}, dist:'8 km', km:8, metro:false, tags:['familia','naturaleza','historia'], img:'poi-historico', tag:{es:'Naturaleza, fauna y tradición',en:'Nature, wildlife and tradition'},
+      name:{es:'Parque Histórico',en:'Historical Park'},
+      desc:{es:'Un parque a orillas del río con manglar, fauna nativa y una zona urbano-arquitectónica que recrea el Guayaquil de inicios del siglo XX.',en:'A riverside park with mangroves, native wildlife and an architectural zone that recreates early-20th-century Guayaquil.'},
+      hist:{es:'En Samborondón, combina conservación ambiental, vida silvestre rescatada y edificaciones patrimoniales restauradas pieza por pieza.',en:'In Samborondón, it blends environmental conservation, rescued wildlife and heritage buildings restored piece by piece.'},
+      way:{es:'Está a 8 km, en Samborondón. Llega en taxi cruzando el puente sobre el río Daule.',en:"It's 8 km away in Samborondón. Take a taxi across the bridge over the Daule River."} },
+  ];
+  PHOTOS = {
+    cerro:{src:'photos/cerro.jpg',author:'Freddy eduardo',lic:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Cerro_Santa_Ana_desde_el_Malec%C3%B3n_2000.jpg'},
+    malecon:{src:'photos/rotonda.jpg',author:'Freddy eduardo',lic:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Hemiciclo_de_la_Rotonda_en_Guayaquil.jpg'},
+    penas:{src:'photos/penas.jpg',author:'Diegoarielvega',lic:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Calles_Barrio_Las_Pe%C3%B1as,_Guayaquil,_Ecuador.jpg'},
+    seminario:{src:'photos/seminario.jpg',author:'Padaguan',lic:'CC BY-SA 3.0',url:'https://commons.wikimedia.org/wiki/File:Iguana_en_el_pasto_del_Parque_Seminario.jpg'},
+    salado:{src:'photos/salado.jpg',author:'SantosJD',lic:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Malecon_del_Salado_2022.jpg'},
+    historico:{src:'photos/historico.jpg',author:'Freddy eduardo',lic:'CC BY-SA 3.0',url:'https://commons.wikimedia.org/wiki/File:Parque_Hist%C3%B3rico_Guayaquil_-_Edificios_(2).JPG'},
+    torre:{src:'photos/torre.jpg',author:'Arabsalam',lic:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Guayaquil_Ecuador_1326.jpg'},
+    jardines:{src:'photos/jardines.jpg',author:'Freddy eduardo',lic:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Jardines_del_Malec%C3%B3n.jpg'},
+    perla:{src:'photos/perla.jpg',author:'Sebastian Reategui',lic:'CC0',url:'https://commons.wikimedia.org/wiki/File:Noria_en_Malec%C3%B3n_2000,_Guayaquil,_Junio_de_2017.jpg'},
+    rotonda:{src:'photos/rotonda.jpg',author:'Freddy eduardo',lic:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Hemiciclo_de_la_Rotonda_en_Guayaquil.jpg'},
+  };
+  photo(id){ const p=this.PHOTOS[id]; return p?p.src:''; }
+  MAPXY = { cerro:['66%','25%'], malecon:['74%','50%'], penas:['71%','33%'], seminario:['40%','55%'], catedral:['35%','60%'], salado:['14%','66%'], historico:['88%','36%'] };
+
+  GENERAL = {
+    es:"Bienvenido al Malecón 2000, el gran balcón de Guayaquil sobre el río Guayas. A lo largo de dos kilómetros y medio caminarás entre jardines, monumentos históricos y miradores. Inicia el recorrido y, al acercarte a cada monumento, te contaré su historia.",
+    en:"Welcome to Malecón 2000, Guayaquil's great balcony over the Guayas River. Along two and a half kilometres you'll walk among gardens, historic monuments and lookouts. Start the tour and, as you approach each monument, I'll tell you its story.",
+  };
+  MON = [
+    { id:'mercado', pos:0.10, img:'mal-mercado', name:{es:'Mercado Sur',en:'South Market'}, sub:{es:'Palacio de Cristal',en:'Crystal Palace'},
+      body:{es:'El Palacio de Cristal, antiguo Mercado Sur, es una elegante estructura de hierro y vidrio de inicios del siglo XX. Hoy es un centro de exposiciones y uno de los hitos arquitectónicos del extremo sur del malecón.',en:'The Crystal Palace, the former South Market, is an elegant iron-and-glass structure from the early 20th century. Today it is an exhibition hall and one of the architectural landmarks at the southern end of the boardwalk.'} },
+    { id:'rotonda', pos:0.32, img:'mal-rotonda', name:{es:'La Rotonda',en:'La Rotonda'}, sub:{es:'Encuentro de los Libertadores',en:'Meeting of the Liberators'},
+      body:{es:'El monumento más emblemático del malecón. Las estatuas de Simón Bolívar y José de San Martín se estrechan la mano, recordando la histórica entrevista de Guayaquil de 1822. Un curioso efecto acústico permite susurrar de un extremo a otro de la columnata.',en:'The most iconic monument on the boardwalk. The statues of Simón Bolívar and José de San Martín shake hands, recalling the historic 1822 Guayaquil meeting. A curious acoustic effect lets you whisper from one end of the colonnade to the other.'} },
+    { id:'torre', pos:0.50, img:'mal-torre', name:{es:'Torre Morisca',en:'Moorish Clock Tower'}, sub:{es:'La Torre del Reloj',en:'The Clock Tower'},
+      body:{es:'Construida en 1931 en estilo árabe-andaluz, esta torre del reloj es uno de los símbolos más antiguos de la ciudad. Su reloj fue traído desde Inglaterra y aún marca la hora junto al río.',en:'Built in 1931 in a Moorish-Andalusian style, this clock tower is one of the city\'s oldest symbols. Its clock was brought from England and still keeps time beside the river.'} },
+    { id:'jardines', pos:0.66, img:'mal-jardines', name:{es:'Jardines del Malecón',en:'Boardwalk Gardens'}, sub:{es:'Flora nativa de la costa',en:'Native coastal flora'},
+      body:{es:'Un recorrido botánico con plantas nativas de la costa ecuatoriana, lagunas, puentes y miradores sobre el Guayas. Un respiro verde en pleno centro de la ciudad.',en:'A botanical walk with native plants of the Ecuadorian coast, ponds, bridges and lookouts over the Guayas. A green breather in the heart of the city.'} },
+    { id:'perla', pos:0.82, img:'mal-perla', name:{es:'La Perla',en:'La Perla'}, sub:{es:'Rueda panorámica',en:'Ferris wheel'},
+      body:{es:'Inaugurada en 2016, fue la noria más grande de Sudamérica: 57 metros de altura y 36 cabinas climatizadas con vistas de 360° a la ciudad, el río y, al atardecer, al Cerro Santa Ana.',en:'Opened in 2016, it was the largest Ferris wheel in South America: 57 metres tall with 36 air-conditioned cabins offering 360° views of the city, the river and, at sunset, Cerro Santa Ana.'} },
+    { id:'maac', pos:0.95, img:'mal-maac', name:{es:'MAAC',en:'MAAC'}, sub:{es:'Museo Antropológico y de Arte Contemporáneo',en:'Anthropology & Contemporary Art Museum'},
+      body:{es:'En el extremo norte del malecón, junto a Las Peñas, el MAAC reúne una notable colección arqueológica precolombina y arte contemporáneo ecuatoriano, además de un cine alternativo.',en:'At the northern end of the boardwalk, next to Las Peñas, the MAAC holds a remarkable pre-Columbian archaeological collection and Ecuadorian contemporary art, plus an art-house cinema.'} },
+  ];
+  INTERESTS = [
+    ['historia','Historia','History','📜'],['naturaleza','Naturaleza','Nature','🌳'],['gastronomia','Gastronomía','Food','🍽️'],
+    ['arte','Arte','Art','🎨'],['familia','Familia','Family','👨‍👩‍👧'],['aventura','Aventura','Adventure','🧗'],['mirador','Miradores','Viewpoints','🌄']
+  ];
+
+  T = {
+    es:{ exploring:'Explorando', mascotTitle:'¡Hola, explorador!', mascotSub:'Gana XP visitando lugares y escuchando sus historias. ¡Yo te acompaño!', search:'Buscar lugares, comida, arte…', feat:'Aventura activa', featSub:'6 monumentos · 2,5 km · audio', start:'Iniciar', reco:'Recomendado para ti', near:'Cerca de ti', mapSearch:'Buscar en el mapa', tapHint:'Toca un punto · Imperdibles', see:'Ver detalles', savedT:'Tus Favoritos', savedS:'Tu itinerario listo para explorar', profileName:'Explorador', langSection:'Idioma', achievements:'Tus logros', interests:'Tus intereses', tabDesc:'Descripción', tabHist:'Historia', tabWay:'Llegar', cta:'¿Cómo llegar? 📍', gpsBadge:'GPS activado', monuments:'Monumentos por desbloquear', generalKicker:'Audioguía general', monKicker:'Audioguía del monumento', lesson:'Parada', nextStop:'Siguiente parada', tabExplore:'Explorar', tabMap:'Mapa', tabSaved:'Favoritos', tabProfile:'Perfil', listenGen:'Conoce el Malecón', listenMon:'Escuchar monumento', listen:'Escuchar audioguía', playing:'Reproduciendo…', paused:'En pausa', simStart:'Simular caminata GPS', simStop:'Detener caminata', simAgain:'Repetir recorrido', gpsReady:'GPS listo', gpsOn:'Siguiendo ruta', gpsDone:'Recorrido completo', here:'¡Aquí estás!', visited:'Visitado', locked:'Bloqueado',
+      wTitle:'¡Hola! Soy Mundi', wSub:'Tu guía para descubrir Guayaquil: rutas con GPS, audioguías en tu idioma y logros por cada lugar que visites.', wInterests:'¿Qué te gusta? (opcional)', wStart:'Empezar a explorar', wFoot:'Demo · Guayaquil, Ecuador',
+      daily:'Reto del día', dailyT:'Visita 3 lugares nuevos', results:'Resultados', noResT:'No encontré ese lugar', noResS:'Prueba con “arte”, “iguanas” o “mirador”.', clear:'Borrar búsqueda', close:'Cerrar', back:'Volver', explore:'Explorar lugares',
+      savedEmptyT:'Aún no tienes favoritos', savedEmptyS:'Toca el corazón en cualquier lugar para guardarlo en tu itinerario.', save:'Guardar en favoritos', unsave:'Quitar de favoritos',
+      level:'Nivel', toNext:'XP para el nivel', places:'Lugares', audios:'Audios', routes:'Rutas', profileAria:'Ver perfil y logros',
+      newPlace:'Nuevo lugar descubierto', stopUnlocked:'Parada desbloqueada', audioXp:'Audioguía escuchada', tourXp:'¡Ruta completada!', savedXp:'Guardado en favoritos', dailyXp:'¡Reto del día cumplido!',
+      routeKicker:'Cómo llegar a', walk:'A pie', taxi:'Taxi', metro:'Metrovía', mapsLbl:'Abrir en Google Maps', min:'min',
+      achKicker:'¡Logro desbloqueado!', tourKicker:'¡Recorrido completo!', tourCelebT:'Malecón 2000', tourCelebS:'Visitaste los 6 monumentos. ¡Eres todo un guayaquileño!', continue:'Continuar', tourDoneT:'¡Recorrido completo!', tourDoneS:'Visitaste los 6 monumentos del Malecón', dailyCelebT:'Reto del día', dailyCelebS:'Visitaste 3 lugares nuevos hoy. ¡Sigue así!' },
+    en:{ exploring:'Exploring', mascotTitle:'Hello, explorer!', mascotSub:'Earn XP by visiting places and hearing their stories. I\'ll come along!', search:'Search places, food, art…', feat:'Active adventure', featSub:'6 monuments · 2.5 km · audio', start:'Start', reco:'Recommended for you', near:'Near you', mapSearch:'Search the map', tapHint:'Tap a point · Must-sees', see:'See details', savedT:'Your Favorites', savedS:'Your itinerary ready to explore', profileName:'Explorer', langSection:'Language', achievements:'Your achievements', interests:'Your interests', tabDesc:'About', tabHist:'History', tabWay:'Get there', cta:'Get directions 📍', gpsBadge:'GPS on', monuments:'Monuments to unlock', generalKicker:'General audioguide', monKicker:'Monument audioguide', lesson:'Stop', nextStop:'Next stop', tabExplore:'Explore', tabMap:'Map', tabSaved:'Saved', tabProfile:'Profile', listenGen:'About the Malecón', listenMon:'Play monument', listen:'Listen audioguide', playing:'Playing…', paused:'Paused', simStart:'Simulate GPS walk', simStop:'Stop walk', simAgain:'Replay tour', gpsReady:'GPS ready', gpsOn:'Tracking', gpsDone:'Tour complete', here:'You are here!', visited:'Visited', locked:'Locked',
+      wTitle:'Hi! I\'m Mundi', wSub:'Your guide to Guayaquil: GPS routes, audioguides in your language and achievements for every place you visit.', wInterests:'What do you like? (optional)', wStart:'Start exploring', wFoot:'Demo · Guayaquil, Ecuador',
+      daily:'Daily challenge', dailyT:'Visit 3 new places', results:'Results', noResT:'I couldn\'t find that place', noResS:'Try “art”, “iguanas” or “viewpoint”.', clear:'Clear search', close:'Close', back:'Back', explore:'Explore places',
+      savedEmptyT:'No favorites yet', savedEmptyS:'Tap the heart on any place to add it to your itinerary.', save:'Save to favorites', unsave:'Remove from favorites',
+      level:'Level', toNext:'XP to level', places:'Places', audios:'Audios', routes:'Routes', profileAria:'View profile and achievements',
+      newPlace:'New place discovered', stopUnlocked:'Stop unlocked', audioXp:'Audioguide played', tourXp:'Route completed!', savedXp:'Saved to favorites', dailyXp:'Daily challenge done!',
+      routeKicker:'Directions to', walk:'Walk', taxi:'Taxi', metro:'Metrovía', mapsLbl:'Open in Google Maps', min:'min',
+      achKicker:'Achievement unlocked!', tourKicker:'Tour complete!', tourCelebT:'Malecón 2000', tourCelebS:'You visited all 6 monuments. You\'re a true local!', continue:'Continue', tourDoneT:'Tour complete!', tourDoneS:'You visited all 6 Malecón monuments', dailyCelebT:'Daily challenge', dailyCelebS:'You visited 3 new places today. Keep it up!' },
+  };
+  ACH = [
+    { id:'master', icon:'🏆', goal:10, es:['Maestro de monumentos','Visita 10 lugares o paradas'], en:['Monument master','Visit 10 places or stops'] },
+    { id:'audio', icon:'🎧', goal:5, es:['Oído viajero','Escucha 5 audioguías'], en:['Audio lover','Play 5 audioguides'] },
+    { id:'iguana', icon:'🦎', goal:1, es:['Amigo de las iguanas','Visita el Parque Seminario'], en:['Iguana friend','Visit Seminario Park'] },
+    { id:'gps', icon:'🗺️', goal:1, es:['Explorador GPS','Completa 1 ruta guiada'], en:['GPS explorer','Finish 1 guided route'] },
+  ];
+
+  state = {
+    screen: ((this.props && this.props.startOnWelcome) === false) ? 'discover' : 'welcome', prev:'discover',
+    selectedId:'cerro', tab:'desc', mapSel:null,
+    lang:(this.props && this.props.startLang) || 'es',
+    interests:[],
+    audio:null, paused:false, progress:0, dur:0, dragProgress:null,
+    touring:false, pos:0, monSheet:null, routeOpen:false,
+    query:'', mapQuery:'',
+    saved:['cerro','malecon'],
+    visited:[], audioCount:0, routes:0, xp:40, unlocked:[], dailyDone:false,
+    toast:null, celebQ:[],
+  };
+
+  _gen=0; _full=''; _base=0; _playedMs=0; _voices=[];
+  componentDidMount(){
+    const sp=window.speechSynthesis;
+    if(sp){ this.loadVoices(); try{ sp.onvoiceschanged=()=>this.loadVoices(); }catch(e){} }
+    this._ticker=setInterval(()=>{
+      const s=this.state;
+      if(s.audio && !s.paused && s.dragProgress==null){
+        this._playedMs += 160;
+        const dur=Math.max(1,s.dur);
+        const p=Math.min(1, this._base + (this._playedMs/1000)/dur);
+        if(Math.abs(p-s.progress)>0.001) this.setState({progress:p});
+      }
+    },160);
+  }
+  componentWillUnmount(){ this.stopSpeak(); this.killTimer(); if(this._ticker) clearInterval(this._ticker); if(this._toastT) clearTimeout(this._toastT); }
+  loadVoices(){ const sp=window.speechSynthesis; if(!sp) return; const v=sp.getVoices(); if(v&&v.length) this._voices=v; }
+  pickVoice(lang){
+    let list=(this._voices&&this._voices.length)?this._voices:(window.speechSynthesis?window.speechSynthesis.getVoices():[]);
+    if(!list||!list.length) return null;
+    const isEs=lang==='es';
+    const cands=list.filter(v=> isEs?/^es/i.test(v.lang):/^en/i.test(v.lang));
+    if(!cands.length) return null;
+    const localePref=isEs?['es-ec','es-us','es-419','es-mx','es-co','es-pe','es-cl','es-ve','es-ar','es-bo','es-uy','es-py','es-cr','es-pa','es-do','es-es']:['en-us','en-gb','en-au'];
+    const goodName=/google|natural|neural|paulina|sabina|dalia|luciana|helena|jorge|juan|andrea|luis|microsoft|online|enhanced|premium|siri/i;
+    const badName=/eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|bells|bubbles|jester|organ|trinoids|whisper|wobble|zarvox|albert|bad news|boing|good news|junior|kathy|ralph|fred|novelt|compact|e-speak|espeak|pipe/i;
+    const naturalName=/natural|neural|online|wavenet|premium/i;
+    const score=(v)=>{let s=0;const lc=(v.lang||'').toLowerCase();const li=localePref.indexOf(lc);s+=li>=0?(localePref.length-li)*10:(isEs&&lc.startsWith('es')?5:0);if(naturalName.test(v.name))s+=40;if(goodName.test(v.name))s+=22;if(badName.test(v.name))s-=80;if(v.localService===false)s+=14;return s;};
+    return cands.slice().sort((a,b)=>score(b)-score(a))[0]||cands[0];
+  }
+
+  poiById=(id)=>this.POIS.find(p=>p.id===id)||this.POIS[0];
+  monById=(id)=>this.MON.find(m=>m.id===id);
+  L=()=>this.T[this.state.lang];
+  norm(t){ return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(); }
+  matchPoi(p,q){
+    const n=this.norm(q); if(!n) return true;
+    const interest=this.INTERESTS.filter(i=>p.tags.includes(i[0])).map(i=>i[1]+' '+i[2]).join(' ');
+    const hay=this.norm([p.name.es,p.name.en,p.cat.es,p.cat.en,p.tag.es,p.tag.en,p.tags.join(' '),interest, p.id==='seminario'?'iguanas iguana':''].join(' '));
+    return n.split(/\s+/).every(w=>hay.includes(w));
+  }
+
+  // ---- gamification ----
+  placesCount(s){ return s.visited.filter(v=>v.indexOf('mon:')!==0).length; }
+  achCur(a,s){ if(a.id==='master') return s.visited.length; if(a.id==='audio') return s.audioCount; if(a.id==='iguana') return s.visited.includes('seminario')?1:0; return s.routes; }
+  award(xp,msg,patch){
+    this.setState(s=>{ const p=patch?patch(s):{}; return Object.assign({},p,{xp:s.xp+xp,toast:{msg:msg,xp:xp}}); }, ()=>{
+      if(this._toastT) clearTimeout(this._toastT);
+      this._toastT=setTimeout(()=>this.setState({toast:null}),2200);
+      this.checkGoals();
+    });
+  }
+  checkGoals(){
+    const s=this.state; const q=[]; let bonus=0; const patch={};
+    const fresh=this.ACH.filter(a=>this.achCur(a,s)>=a.goal && !s.unlocked.includes(a.id));
+    if(fresh.length){ patch.unlocked=s.unlocked.concat(fresh.map(a=>a.id)); fresh.forEach(a=>{ q.push({kind:'ach',id:a.id,xp:25}); bonus+=25; }); }
+    if(!s.dailyDone && this.placesCount(s)>=3){ patch.dailyDone=true; q.push({kind:'daily',xp:30}); bonus+=30; }
+    if(q.length){ patch.xp=s.xp+bonus; patch.celebQ=s.celebQ.concat(q); this.setState(patch); }
+  }
+  visit(id){ if(!this.state.visited.includes(id)) this.award(10,this.L().newPlace,s=>({visited:s.visited.concat([id])})); }
+  dismissCeleb=()=>this.setState(s=>({celebQ:s.celebQ.slice(1)}));
+  toggleSave=(id)=>{
+    const has=this.state.saved.includes(id);
+    if(has) this.setState(s=>({saved:s.saved.filter(x=>x!==id)}));
+    else this.award(5,this.L().savedXp,s=>({saved:s.saved.concat([id])}));
+  };
+
+  // ---- navigation ----
+  startApp=()=>{ this.setState({screen:'discover'}); };
+  go=(s)=>{ this.stopSpeak(); this.killTimer(); this.setState({screen:s,touring:false,monSheet:null,mapSel:null,routeOpen:false}); };
+  open=(id)=>{ this.stopSpeak();
+    if(id==='malecon'){ this.killTimer(); this.setState({prev:this.state.screen,screen:'tour',selectedId:id,touring:false,pos:0,monSheet:null}); }
+    else { this.setState({prev:this.state.screen,selectedId:id,screen:'detail',tab:'desc',routeOpen:false}); }
+    this.visit(id);
+  };
+  back=()=>{ this.stopSpeak(); this.killTimer(); this.setState({screen:this.state.prev||'discover',touring:false,monSheet:null,routeOpen:false}); };
+  setLang=(l)=>{ if(l!==this.state.lang){ this.stopSpeak(); this.setState({lang:l}); } };
+  setTab=(t)=>this.setState({tab:t});
+  selectPin=(id)=>this.setState({mapSel:id});
+  clearPin=()=>this.setState({mapSel:null});
+  toggleInterest=(k)=>this.setState(s=>({interests:s.interests.includes(k)?s.interests.filter(i=>i!==k):s.interests.concat([k])}));
+  onQuery=(e)=>this.setState({query:e.target.value});
+  clearQuery=()=>this.setState({query:''});
+  onMapQuery=(e)=>this.setState({mapQuery:e.target.value,mapSel:null});
+  clearMapQuery=()=>this.setState({mapQuery:''});
+  openRoute=()=>this.setState({routeOpen:true});
+  closeRoute=()=>this.setState({routeOpen:false});
+
+  // ---- tour ----
+  killTimer(){ if(this._timer){ clearInterval(this._timer); this._timer=null; } }
+  nearest(pos){ let best=null,bd=1; for(const m of this.MON){ const d=Math.abs(pos-m.pos); if(d<bd){bd=d;best=m.id;} } return bd<0.07?best:null; }
+  toggleTour=()=>{
+    if(this.state.touring){ this.killTimer(); this.setState({touring:false}); return; }
+    const pos=this.state.pos>=0.999?0:this.state.pos;
+    this.setState({touring:true,pos:pos});
+    this._timer=setInterval(()=>{
+      const s=this.state; let np=s.pos+0.0075; let done=false;
+      if(np>=1){ np=1; done=true; this.killTimer(); }
+      this.setState(done?{pos:np,touring:false}:{pos:np});
+      const near=this.nearest(np);
+      if(near){ const key='mon:'+near; if(!this.state.visited.includes(key) && this._lastAward!==key){ this._lastAward=key; const m=this.monById(near); this.award(15,this.L().stopUnlocked+' · '+m.name[this.state.lang],st=>({visited:st.visited.includes(key)?st.visited:st.visited.concat([key])})); } }
+      if(done) this.finishTour();
+    },170);
+  };
+  finishTour(){ this.setState(s=>({celebQ:s.celebQ.concat([{kind:'tour',xp:50}])})); this.award(50,this.L().tourXp,s=>({routes:s.routes+1})); }
+  openMon=(id)=>this.setState({monSheet:id});
+  closeMon=()=>{ if(this.state.audio&&this.state.audio.type==='mon') this.stopSpeak(); this.setState({monSheet:null}); };
+
+  // ---- audio ----
+  estDuration(text){ const w=(String(text||'').trim().match(/\S+/g)||[]).length; return Math.max(2,w/2.45); }
+  speak(text,audioState){
+    const sp=window.speechSynthesis; if(!sp) return; this._gen++; sp.cancel(); this._full=String(text||'');
+    this.setState({audio:audioState,paused:false,progress:0,dragProgress:null,dur:this.estDuration(text)},()=>this._utter(0));
+    this.award(5,this.L().audioXp,s=>({audioCount:s.audioCount+1}));
+  }
+  _utter(fromChar){
+    const sp=window.speechSynthesis; if(!sp) return;
+    const text=this._full; const myGen=++this._gen;
+    this._base=fromChar/Math.max(1,text.length); this._playedMs=0;
+    const u=new SpeechSynthesisUtterance(text.slice(fromChar));
+    const v=this.pickVoice(this.state.lang);
+    if(v){ u.voice=v; u.lang=v.lang; } else { u.lang=this.state.lang==='es'?'es-MX':'en-US'; }
+    u.rate=this.state.lang==='es'?0.97:1.0; u.pitch=1.0;
+    u.onend=()=>{ if(myGen!==this._gen) return; this.setState({audio:null,paused:false,progress:0,dragProgress:null}); };
+    u.onerror=()=>{ if(myGen!==this._gen) return; this.setState({audio:null,paused:false}); };
+    try{ sp.speak(u); }catch(e){}
+  }
+  togglePause=()=>{ const sp=window.speechSynthesis; if(!sp||!this.state.audio) return; if(this.state.paused){ try{sp.resume();}catch(e){} this.setState({paused:false}); } else { try{sp.pause();}catch(e){} this.setState({paused:true}); } };
+  seek(ratio){ if(!this.state.audio||!this._full) return; const sp=window.speechSynthesis; ratio=Math.max(0,Math.min(1,ratio)); let target=Math.floor(ratio*this._full.length); while(target>0&&/\S/.test(this._full[target-1])) target--; this._gen++; try{sp.cancel();}catch(e){} this.setState({progress:ratio,paused:false,dragProgress:null},()=>setTimeout(()=>this._utter(target),60)); }
+  makeBarDown(active,starter){
+    return (e)=>{ try{e.preventDefault();}catch(_){}
+      const el=e.currentTarget; const rect=el.getBoundingClientRect();
+      const calc=(cx)=>Math.max(0,Math.min(1,(cx-rect.left)/Math.max(1,rect.width)));
+      const cx0=(e.clientX!=null?e.clientX:(e.touches&&e.touches[0]?e.touches[0].clientX:rect.left));
+      this.setState({dragProgress:calc(cx0)});
+      const move=(ev)=>{ const cx=(ev.clientX!=null?ev.clientX:(ev.touches&&ev.touches[0]?ev.touches[0].clientX:rect.left)); this.setState({dragProgress:calc(cx)}); };
+      const up=(ev)=>{ window.removeEventListener('pointermove',move); window.removeEventListener('pointerup',up); const cx=(ev.clientX!=null?ev.clientX:cx0); const r=calc(cx); if(active){ this.seek(r); } else { starter(); setTimeout(()=>this.seek(r),140); } };
+      window.addEventListener('pointermove',move); window.addEventListener('pointerup',up);
+    };
+  }
+  stopSpeak=()=>{ this._gen++; if(window.speechSynthesis) try{window.speechSynthesis.cancel();}catch(e){} if(this.state.audio||this.state.paused||this.state.progress) this.setState({audio:null,paused:false,progress:0,dragProgress:null}); };
+  isPlaying(type,id){ const a=this.state.audio; return !!a&&a.type===type&&(id===undefined||a.id===id); }
+
+  // ---- styles ----
+  chip(active){ const b={flex:'none',whiteSpace:'nowrap',padding:'9px 13px',borderRadius:'14px',fontFamily:"'Fredoka',sans-serif",fontWeight:600,fontSize:'13px',cursor:'pointer',letterSpacing:'.01em',border:'2px solid',borderBottomWidth:'4px'};
+    return active?Object.assign({},b,{background:'#1673D6',color:'#fff',borderColor:'#1673D6',borderBottomColor:'#0F57A8'}):Object.assign({},b,{background:'#fff',color:'#4A5560',borderColor:'#E3E8EE',borderBottomColor:'#E3E8EE'}); }
+  tabS(active){ return {flex:1,textAlign:'center',padding:'9px 4px',borderRadius:'12px',cursor:'pointer',fontFamily:"'Fredoka',sans-serif",fontWeight:600,fontSize:'13px',border:'none',background:active?'#fff':'transparent',color:active?'#1673D6':'#5F6B78',boxShadow:active?'0 1px 3px rgba(0,0,0,.12)':'none'}; }
+  langBtn(active){ const b={flex:1,padding:'13px',borderRadius:'16px',fontFamily:"'Fredoka',sans-serif",fontWeight:700,fontSize:'14px',cursor:'pointer',letterSpacing:'.02em',border:'2px solid',borderBottomWidth:'4px'};
+    return active?Object.assign({},b,{background:'#1673D6',color:'#fff',borderColor:'#1673D6',borderBottomColor:'#0F57A8'}):Object.assign({},b,{background:'#fff',color:'#4A5560',borderColor:'#E3E8EE',borderBottomColor:'#E3E8EE'}); }
+  detPill(active){ return {padding:'6px 12px',borderRadius:'10px',fontFamily:"'Fredoka',sans-serif",fontWeight:700,fontSize:'12px',border:'none',cursor:'pointer',background:active?'#1673D6':'transparent',color:active?'#fff':'#24303C'}; }
+  saveBtn(on){ return {width:42,height:42,borderRadius:14,cursor:'pointer',fontSize:'19px',display:'flex',alignItems:'center',justifyContent:'center',border:'2px solid '+(on?'#A636FF':'#E3E8EE'),borderBottom:'4px solid '+(on?'#7E1FD1':'#D2DAE3'),background:on?'#A636FF':'#fff',color:on?'#fff':'#A636FF'}; }
+  navPill(active){ return {display:'flex',alignItems:'center',justifyContent:'center',width:'52px',height:'30px',borderRadius:'99px',background:active?'#D6E8FB':'transparent',transition:'background .15s'}; }
+  saveInfo(id){ const on=this.state.saved.includes(id); const L=this.L(); return { isSaved:on, heart:on?'♥':'♡', saveStyle:this.saveBtn(on), saveAria:on?L.unsave:L.save, onSave:()=>this.toggleSave(id) }; }
+
+  gloss(c){ return 'radial-gradient(circle at 34% 26%, rgba(255,255,255,.62), rgba(255,255,255,0) 58%), '+c; }
+  card(p){ const l=this.state.lang; const L=this.L(); const si=this.saveInfo(p.id);
+    return { id:p.id, name:p.name[l], cat:p.cat[l], emoji:p.emoji, tint:p.tint, gloss:this.gloss(p.tint), color:p.color, dist:p.dist, tag:p.tag[l], tour:!!p.tour, img:p.img, photo:this.photo(p.id), ph:'foto · '+p.name[l],
+      isVisited:this.state.visited.includes(p.id), visitedLbl:L.visited, onOpen:()=>this.open(p.id), onSave:si.onSave, saveAria:si.saveAria }; }
+
+  renderVals(){
+    const s=this.state, l=s.lang, es=l==='es', L=this.L();
+    const sel=this.poiById(s.selectedId);
+    let recs=s.interests.length?this.POIS.filter(p=>p.tags&&p.tags.some(t=>s.interests.includes(t))):['cerro','malecon','penas','seminario','salado','historico'].map(id=>this.poiById(id));
+    if(!recs.length) recs=[this.poiById('cerro')];
+    const navColor=(k)=>s.screen===k?'#1673D6':'#5F6B78';
+
+    // search
+    const results=s.query.trim()?this.POIS.filter(p=>this.matchPoi(p,s.query)).map(p=>this.card(p)):[];
+    const mapMatches=this.POIS.filter(p=>this.matchPoi(p,s.mapQuery));
+
+    const mapPins=this.POIS.map(p=>{ const active=s.mapSel===p.id; const [x,y]=this.MAPXY[p.id]; const dim=!!s.mapQuery.trim()&&!this.matchPoi(p,s.mapQuery);
+      return { name:p.name[l], emoji:p.emoji, onTap:()=>this.selectPin(p.id),
+        style:{position:'absolute',left:x,top:y,transform:'translate(-50%,-100%)',zIndex:active?40:10,cursor:'pointer',border:'none',background:'transparent',padding:0,opacity:dim?0.25:1,transition:'opacity .2s'},
+        bubble:{display:'flex',alignItems:'center',justifyContent:'center',width:active?'48px':'40px',height:active?'48px':'40px',borderRadius:'50%',background:p.color,backgroundImage:'radial-gradient(circle at 34% 26%, rgba(255,255,255,.5), rgba(255,255,255,0) 60%)',border:'4px solid #fff',boxShadow:'0 5px 10px rgba(0,0,0,.32)',fontSize:active?'21px':'17px',transition:'all .14s'},
+        label:{display:active?'block':'none',position:'absolute',bottom:'112%',left:'50%',transform:'translateX(-50%)',whiteSpace:'nowrap',background:'#24303C',color:'#fff',fontFamily:"'Fredoka',sans-serif",fontSize:'11px',fontWeight:700,padding:'4px 9px',borderRadius:'8px'} };
+    });
+    const mpP=s.mapSel?this.poiById(s.mapSel):null;
+    const mp=mpP?{name:mpP.name[l],cat:mpP.cat[l],emoji:mpP.emoji,tint:mpP.tint,gloss:this.gloss(mpP.tint),dist:mpP.dist,tag:mpP.tag[l],cta:mpP.tour?L.start:L.see,onOpen:()=>this.open(mpP.id)}:{emoji:'',tint:'#eee',gloss:this.gloss('#eee'),name:'',cat:'',dist:'',tag:'',cta:'',onOpen:()=>{}};
+    const stripSrc=s.mapQuery.trim()?mapMatches:['cerro','malecon','penas','seminario'].map(id=>this.poiById(id));
+
+    const bodyText=s.tab==='desc'?(sel.desc?sel.desc[l]:''):s.tab==='hist'?(sel.hist?sel.hist[l]:''):(sel.way?sel.way[l]:'');
+    const sp=Object.assign({ name:sel.name[l],cat:sel.cat[l],emoji:sel.emoji,tag:sel.tag[l],price:sel.price[l],hours:sel.hours[l],dist:sel.dist,img:sel.img,ph:'foto · '+sel.name[l],gloss:this.gloss(sel.tint),bodyText,photo:this.photo(sel.id),hasCredit:!!this.PHOTOS[sel.id],credit:this.PHOTOS[sel.id]?(this.PHOTOS[sel.id].author+' · '+this.PHOTOS[sel.id].lic):'',
+      lblHours:es?'Horario':'Hours',lblPrice:es?'Entrada':'Entry',lblDist:es?'Distancia':'Distance' }, this.saveInfo(sel.id));
+
+    // route sheet
+    const km=sel.km||1; const fmtMin=(m)=>Math.max(1,Math.round(m))+' '+L.min;
+    const modes=[];
+    if(km<=3.5) modes.push({icon:'🚶',label:L.walk,time:fmtMin(km*13),bg:'#D6E8FB'});
+    modes.push({icon:'🚕',label:L.taxi,time:fmtMin(km*2.6+4),bg:'#FFF0BF'});
+    if(sel.metro) modes.push({icon:'🚌',label:L.metro,time:fmtMin(km*4+8),bg:'#EBD9FF'});
+    const rt={ kicker:L.routeKicker, title:sel.name[l], modes, tip:sel.way?sel.way[l]:'', mapsLbl:L.mapsLbl,
+      mapsUrl:'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(sel.name.es+', Guayaquil, Ecuador') };
+
+    // tour
+    const topPx=(p)=>(26+p*238);
+    const monVisited=(m)=>s.visited.includes('mon:'+m.id);
+    const visitedMon=this.MON.filter(monVisited).length;
+    const tourPins=this.MON.map((m,i)=>{ const active=this.nearest(s.pos)===m.id; const visited=monVisited(m)&&!active;
+      const bg=active?'#1673D6':(visited?'#FFC200':'#E3E8EE'); const bd=active?'#0F57A8':(visited?'#D9A200':'#C9D2DC'); const col=active?'#fff':(visited?'#3A2A00':'#5F6B78');
+      return { num:String(i+1), onTap:()=>this.openMon(m.id), aria:(es?'Parada ':'Stop ')+(i+1)+': '+m.name[l],
+        style:{position:'absolute',left:(i%2?'58%':'42%'),top:topPx(m.pos)+'px',transform:'translate(-50%,-50%)',width:active?'44px':'38px',height:active?'44px':'38px',borderRadius:'50%',background:bg,color:col,border:'4px solid #fff',borderBottom:'4px solid '+bd,fontFamily:"'Fredoka',sans-serif",fontWeight:700,fontSize:'14px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',zIndex:active?25:14,transition:'all .15s'} };
+    });
+    const youStyle={position:'absolute',left:(50+6*Math.sin(s.pos*Math.PI*3))+'%',top:topPx(s.pos)+'px',transform:'translate(-50%,-50%)',width:'18px',height:'18px',zIndex:30,display:'flex',alignItems:'center',justifyContent:'center',transition:s.touring?'top .16s linear,left .16s linear':'all .3s ease'};
+
+    const monuments=this.MON.map((m,i)=>{ const active=this.nearest(s.pos)===m.id; const visited=monVisited(m)&&!active; const locked=!active&&!visited;
+      const status=active?L.here:(visited?L.visited:L.locked); const statusColor=active?'#7E1FD1':(visited?'#6B5200':'#5F6B78');
+      const numBg=active?'#1673D6':(visited?'#FFC200':'#E3E8EE'); const numColor=active?'#fff':(visited?'#3A2A00':'#5F6B78');
+      return { id:m.id, name:m.name[l], sub:m.sub[l], numText:String(i+1), status, statusColor, numBg, numColor, onTap:()=>this.openMon(m.id),
+        row:{display:'flex',gap:'12px',alignItems:'center',width:'100%',textAlign:'left',background:'#fff',borderRadius:'18px',padding:'10px',cursor:'pointer',opacity:locked?0.7:1,border:active?'2px solid #1673D6':'2px solid #E3E8EE',borderBottom:active?'4px solid #0F57A8':'4px solid #E3E8EE'} };
+    });
+    const msM=s.monSheet?this.monById(s.monSheet):null; const msIdx=msM?this.MON.findIndex(x=>x.id===msM.id):0;
+    const ms=msM?{photo:this.photo(msM.id),name:msM.name[l],sub:msM.sub[l],img:msM.img,ph:'foto · '+msM.name[l],numText:String(msIdx+1),body:msM.body[l],lesson:L.lesson}:{photo:'',name:'',sub:'',img:'x',ph:'',numText:'',body:'',lesson:''};
+
+    // audio players
+    const fmt=(sec)=>{ sec=Math.max(0,Math.round(sec||0)); return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'); };
+    const mkPlayer=(type,id,text,idleLbl)=>{ const active=this.isPlaying(type,id); const playing=active&&!s.paused;
+      const prog=active?(s.dragProgress!=null?s.dragProgress:s.progress):0; const dur=active?(s.dur||this.estDuration(text)):this.estDuration(text);
+      return { active, showPause:playing, showPlay:!playing, pct:(Math.round(prog*1000)/10)+'%', elapsed:fmt(prog*dur), total:fmt(dur), aria:playing?(es?'Pausar':'Pause'):(es?'Reproducir':'Play'),
+        label: active?(s.paused?L.paused:L.playing):idleLbl, onMain: active?this.togglePause:()=>this.speak(text,{type,id}), onBar:this.makeBarDown(active,()=>this.speak(text,{type,id})) }; };
+    const pg=mkPlayer('general',undefined,es?this.GENERAL.es:this.GENERAL.en,L.listenGen);
+    const pd=mkPlayer('detail',undefined,(sel.desc?(es?sel.desc.es+' '+sel.hist.es:sel.desc.en+' '+sel.hist.en):''),L.listen);
+    const ps=mkPlayer('mon',msM?msM.id:'_none_',msM?msM.body[l]:'',L.listenMon);
+
+    // gamification
+    const level=Math.floor(s.xp/100)+1; const inLevel=s.xp%100;
+    const places=this.placesCount(s);
+    const achievements=this.ACH.map(a=>{ const cur=Math.min(a.goal,this.achCur(a,s)); const done=s.unlocked.includes(a.id)||cur>=a.goal; const t=es?a.es:a.en;
+      return { icon:a.icon, title:t[0], sub:t[1], pct:Math.round(cur/a.goal*100)+'%', count:done?(es?'¡Completado!':'Completed!'):(cur+' / '+a.goal), barColor:done?'#FFC200':'#1673D6', countColor:done?'#6B5200':'#5F6B78',
+        card:{background:done?'#FFFBEB':'#fff',border:'2px solid '+(done?'#FFC200':'#E3E8EE'),borderRadius:'18px',padding:'13px',textAlign:'center',boxShadow:'0 3px 0 '+(done?'#FFE38A':'#E3E8EE')},
+        medal:{width:'52px',height:'52px',margin:'0 auto',borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'26px',background:done?'radial-gradient(circle at 35% 28%, #FFF6D6, #FFC200)':'radial-gradient(circle at 35% 28%, #ffffff, #E3EEFB)',filter:done?'none':'grayscale(.7)',opacity:done?1:0.75,boxShadow:'0 3px 6px rgba(40,60,90,.12),inset 0 -3px 5px rgba(120,150,190,.18)'} };
+    });
+    const c0=s.celebQ[0]; let cb={img:'assets/mundi-emocionado.png',kicker:'',title:'',sub:'',icon:'',xp:0};
+    if(c0){
+      if(c0.kind==='ach'){ const a=this.ACH.find(x=>x.id===c0.id); const t=es?a.es:a.en; cb={img:'assets/mundi-emocionado.png',kicker:L.achKicker,title:t[0],sub:t[1],icon:a.icon,xp:c0.xp}; }
+      else if(c0.kind==='tour'){ cb={img:'assets/mundi-rie.png',kicker:L.tourKicker,title:L.tourCelebT,sub:L.tourCelebS,icon:'🏁',xp:c0.xp}; }
+      else { cb={img:'assets/mundi-feliz.png',kicker:L.dailyCelebT,title:L.dailyT,sub:L.dailyCelebS,icon:'🎯',xp:c0.xp}; }
+    }
+
+    return {
+      statusColor:(s.screen==='detail'||s.screen==='tour')?'#fff':'#24303C',
+      showWelcome:s.screen==='welcome',
+      showHeader: s.screen==='discover'||s.screen==='map'||s.screen==='saved'||s.screen==='profile',
+      showDiscover:s.screen==='discover', showMap:s.screen==='map', showSaved:s.screen==='saved', showProfile:s.screen==='profile', showDetail:s.screen==='detail', showTour:s.screen==='tour',
+      showTabs: s.screen==='discover'||s.screen==='map'||s.screen==='saved'||s.screen==='profile',
+      exploringLbl:L.exploring, profileAria:L.profileAria,
+      wTitle:L.wTitle, wSub:L.wSub, wInterestsLbl:L.wInterests, wStart:L.wStart, wFoot:L.wFoot, startApp:this.startApp,
+      goDiscover:()=>this.go('discover'), goMap:()=>this.go('map'), goSaved:()=>this.go('saved'), goProfile:()=>this.go('profile'),
+      navDiscover:navColor('discover'), navMap:navColor('map'), navSaved:navColor('saved'), navProfile:navColor('profile'),
+      navPillDiscover:this.navPill(s.screen==='discover'), navPillMap:this.navPill(s.screen==='map'), navPillSaved:this.navPill(s.screen==='saved'), navPillProfile:this.navPill(s.screen==='profile'),
+      tabDiscoverLbl:L.tabExplore, tabMapLbl:L.tabMap, tabSavedLbl:L.tabSaved, tabProfileLbl:L.tabProfile,
+      open:this.open, back:this.back, backLbl:L.back, closeLbl:L.close, clearLbl:L.clear, openMalecon:()=>this.open('malecon'),
+      mascotTitle:L.mascotTitle, mascotSub:L.mascotSub, searchLbl:L.search, featTag:L.feat, featSub:L.featSub, startLbl:L.start, recoTitle:L.reco, nearbyTitle:L.near,
+      dailyKicker:L.daily+(s.dailyDone?' ✓':''), dailyTitle:L.dailyT, dailyPct:Math.round(Math.min(3,places)/3*100)+'%', dailyCount:Math.min(3,places)+'/3',
+      query:s.query, onQuery:this.onQuery, clearQuery:this.clearQuery, hasQuery:!!s.query.trim(), noQuery:!s.query.trim(),
+      results, noResults:!!s.query.trim()&&!results.length, resultsLbl:L.results+' · '+results.length, noResultsTitle:L.noResT, noResultsSub:L.noResS,
+      interests:this.INTERESTS.map(([k,esL,enL,emoji])=>({key:k,label:es?esL:enL,emoji,pressed:s.interests.includes(k),onTap:()=>this.toggleInterest(k),style:this.chip(s.interests.includes(k))})),
+      recommended:recs.map(p=>this.card(p)),
+      nearby:['seminario','catedral','salado'].map(id=>this.card(this.poiById(id))),
+      mapSearchLbl:L.mapSearch, mapQuery:s.mapQuery, onMapQuery:this.onMapQuery, clearMapQuery:this.clearMapQuery, hasMapQuery:!!s.mapQuery.trim(),
+      tapHint:s.mapQuery.trim()?(L.results+' · '+mapMatches.length):L.tapHint, mapPins, mp, mapHasSel:!!s.mapSel, mapNoSel:!s.mapSel, clearPin:this.clearPin,
+      mapStrip:stripSrc.map(p=>({name:p.name[l],cat:p.cat[l],dist:p.dist,emoji:p.emoji,tint:p.tint,gloss:this.gloss(p.tint),onTap:()=>this.selectPin(p.id)})),
+      savedTitle:L.savedT, savedSub:L.savedS, saved:s.saved.map(id=>this.card(this.poiById(id))), savedEmpty:!s.saved.length, savedEmptyTitle:L.savedEmptyT, savedEmptySub:L.savedEmptyS, exploreLbl:L.explore,
+      xp:s.xp, level, profileName:L.profileName+' · '+L.level+' '+level, profileMeta:(es?'Explorando Guayaquil · ':'Exploring Guayaquil · ')+s.xp+' XP',
+      levelLbl:L.level+' '+level, xpToNext:(100-inLevel)+' '+L.toNext+' '+(level+1), levelPct:inLevel+'%',
+      stats:[{icon:'📍',value:String(places),label:L.places},{icon:'🎧',value:String(s.audioCount),label:L.audios},{icon:'🗺️',value:String(s.routes),label:L.routes}],
+      langSectionLbl:L.langSection, achievementsLbl:L.achievements, interestsLbl:L.interests, achievements,
+      setLangEs:()=>this.setLang('es'), setLangEn:()=>this.setLang('en'), langBtnEs:this.langBtn(es), langBtnEn:this.langBtn(!es),
+      detEsStyle:this.detPill(es), detEnStyle:this.detPill(!es), langTag:es?'ES':'EN',
+      sp, pd, ctaLabel:L.cta, openRoute:this.openRoute, closeRoute:this.closeRoute, routeOpen:s.routeOpen, rt,
+      setTabDesc:()=>this.setTab('desc'), setTabHist:()=>this.setTab('hist'), setTabWay:()=>this.setTab('way'),
+      tDesc:this.tabS(s.tab==='desc'), tHist:this.tabS(s.tab==='hist'), tWay:this.tabS(s.tab==='way'),
+      tDescSel:s.tab==='desc', tHistSel:s.tab==='hist', tWaySel:s.tab==='way',
+      tabDescLbl:L.tabDesc, tabHistLbl:L.tabHist, tabWayLbl:L.tabWay,
+      gpsBadge:L.gpsBadge, tourPins, youStyle, touring:s.touring, tourSave:this.saveInfo('malecon'),
+      tourPct:Math.round(visitedMon/6*100)+'%', tourCount:visitedMon+'/6',
+      tourDone: s.pos>=0.999, tourDoneTitle:L.tourDoneT, tourDoneSub:L.tourDoneS,
+      gpsStatus: s.touring?L.gpsOn:(s.pos>=0.999?L.gpsDone:L.gpsReady), gpsDotColor: s.touring?'#A636FF':'#1673D6',
+      toggleTour:this.toggleTour, tourBtnLabel: s.touring?L.simStop:(s.pos>=0.999?L.simAgain:L.simStart),
+      tourBtnStyle:{marginTop:'14px',width:'100%',padding:'15px',borderRadius:'16px',border:'none',cursor:'pointer',fontFamily:"'Fredoka',sans-serif",fontWeight:700,fontSize:'15px',textTransform:'uppercase',letterSpacing:'.04em',color:s.touring?'#fff':'#3A2A00',background:s.touring?'#1B2430':'#FFC200',borderBottom:'4px solid '+(s.touring?'#0D1117':'#D9A200')},
+      pg, generalKicker:L.generalKicker, monKicker:L.monKicker, monumentsTitle:L.monuments, monuments,
+      monSheetOpen:!!s.monSheet, ms, closeMon:this.closeMon, ps, nextStopLbl:L.nextStop,
+      hasToast:!!s.toast, toastXp:s.toast?s.toast.xp:0, toastMsg:s.toast?s.toast.msg:'',
+      creditsLbl:es?'Créditos de fotos':'Photo credits', creditsNote:es?'Fotos de Wikimedia Commons. Toca un crédito para ver la licencia.':'Photos from Wikimedia Commons. Tap a credit to see the license.',
+      credits:Object.keys(this.PHOTOS).filter(k=>k!=='malecon').map(k=>{ const ph=this.PHOTOS[k]; const poi=this.POIS.find(p=>p.id===k); const mon=this.MON.find(m=>m.id===k); return {place:poi?poi.name[l]:(mon?mon.name[l]:k),author:ph.author,lic:ph.lic,url:ph.url}; }),
+      hasCeleb:!!c0, cb, dismissCeleb:this.dismissCeleb, continueLbl:L.continue,
+    };
+  }
+}
+</script>
+</body>
+</html>
