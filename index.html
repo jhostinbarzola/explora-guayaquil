@@ -1079,7 +1079,7 @@ class Component extends DCLogic {
     if(this._map&&this._mapEl!==el) this.dropMap();
     if(!this._map){
       const m=L.map(el,{zoomControl:false}); this._map=m; this._mapEl=el; this._pinKey='';
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(m);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
       if(this.hasNearUser()) m.setView(s.userPos,16); else m.setView([-2.1880,-79.8800],15);
       const upd=()=>{ el.classList.toggle('eg-hi', m.getZoom()>=17); }; m.on('zoomend',upd); upd();
       m.on('click',()=>{ if(this.state.mapSel) this.setState({mapSel:null}); });

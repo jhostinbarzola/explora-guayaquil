@@ -37,5 +37,5 @@ Abre el link de GitHub Pages en el celular y, desde el menú del navegador, elig
 Las fotos fueron redimensionadas. Mundi y el diseño de la app son propios del proyecto.
 
 ## Fuentes de datos
-- Ubicaciones: © colaboradores de OpenStreetMap (ODbL). Mapa base: © OpenStreetMap, © CARTO.
+- Ubicaciones: © colaboradores de OpenStreetMap (ODbL). Mapa base: © OpenStreetMap.
 - Referencia de atractivos: material turístico oficial de la M.I. Municipalidad de Guayaquil.
