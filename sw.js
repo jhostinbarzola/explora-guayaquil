@@ -1,5 +1,5 @@
 // Caché básico para que la app abra rápido y funcione con mala señal.
-const CACHE = 'explora-gye-v1';
+const CACHE = 'explora-gye-v2';
 const CORE = ['./', 'index.html', 'support.js', 'image-slot.js', '.image-slots.state.json', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png',
   'assets/mundi-amor.png', 'assets/mundi-curioso.png', 'assets/mundi-emocionado.png', 'assets/mundi-feliz.png',

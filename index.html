@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Explora Guayaquil</title>
 <meta name="theme-color" content="#1673D6">
-<meta name="description" content="Explora Guayaquil: guía turística con rutas GPS, audioguías y logros, con Mundi como guía.">
+<meta name="description" content="Explora Guayaquil: guía turística con mapa, audioguías y logros, con Mundi como guía.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -43,6 +43,17 @@ button{font-family:inherit;}
 @keyframes popIn{0%{transform:scale(.6);opacity:0;}70%{transform:scale(1.06);opacity:1;}100%{transform:scale(1);}}
 @keyframes floatStar{0%{transform:translateY(0) rotate(0);opacity:0;}20%{opacity:1;}100%{transform:translateY(-60px) rotate(40deg);opacity:0;}}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
+.eg-pin{background:none !important;border:none !important;}
+.eg-pin-in{position:relative;width:48px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;}
+.eg-bub{position:relative;width:42px;height:42px;border-radius:50%;background:var(--c);background-image:radial-gradient(circle at 34% 26%, rgba(255,255,255,.55), rgba(255,255,255,0) 60%);border:3px solid #fff;box-shadow:0 4px 10px rgba(10,20,35,.35);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:9px;transition:transform .15s;}
+.eg-bub::after{content:'';position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid #fff;}
+.eg-pin-in.tour .eg-bub{width:50px;height:50px;font-size:25px;}
+.eg-pin-in.sel .eg-bub{transform:scale(1.2);}
+.eg-badge{position:absolute;top:-4px;right:-6px;background:#FFC200;color:#3A2A00;font-size:11px;font-weight:700;width:20px;height:20px;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;}
+.eg-lb{position:absolute;bottom:62px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#24303C;color:#fff;font:700 11px 'Fredoka',sans-serif;padding:3px 8px;border-radius:8px;display:none;pointer-events:none;}
+.eg-hi .eg-lb,.eg-pin-in.sel .eg-lb{display:block;}
+.eg-me{width:20px;height:20px;border-radius:50%;background:#1673D6;border:3px solid #fff;box-shadow:0 0 0 7px rgba(22,115,214,.22),0 2px 6px rgba(0,0,0,.3);}
+.leaflet-container{font-family:'Quicksand',system-ui,sans-serif;}
 </style>
 <template id="__bundler_thumbnail" data-bg-color="#1673D6">
   <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
@@ -247,57 +258,66 @@ button{font-family:inherit;}
 
     <!-- ===== MAP ===== -->
     <sc-if value="{{ showMap }}">
-      <div data-screen-label="Mapa" style="position:absolute;inset:0;overflow:hidden;">
-        <div style="position:absolute;inset:0;background:#E8EEE6;">
-          <svg width="100%" height="100%" viewBox="0 0 402 874" preserveAspectRatio="none" style="position:absolute;inset:0;" aria-hidden="true">
-            <path d="M402 0 L300 0 C300 180 360 300 320 430 C285 545 360 660 330 780 C318 825 360 860 402 874 Z" fill="#CBE2F5"/>
-            <path d="M0 640 C40 610 70 660 60 700 C50 760 10 760 0 790 Z" fill="#CBE2F5"/>
-            <path d="M0 600 C90 580 150 620 230 600 C300 583 360 610 402 600" stroke="#fff" stroke-width="14" fill="none"/>
-            <path d="M120 0 C140 200 100 380 150 560 C180 680 140 800 170 874" stroke="#fff" stroke-width="11" fill="none"/>
-            <path d="M0 300 C120 320 200 280 300 300" stroke="#fff" stroke-width="8" fill="none"/>
-          </svg>
+      <div data-screen-label="Mapa" style="position:absolute;inset:0;overflow:hidden;background:#E8EEE6;">
+        <div id="eg-leaflet" role="application" aria-label="{{ mapAria }}" style="position:absolute;inset:0;z-index:1;"></div>
+
+        <div style="position:absolute;top:100px;left:14px;right:14px;z-index:30;">
+          <label class="eg-search" style="display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #E3E8EE;border-radius:15px;padding:11px 14px;box-shadow:0 4px 0 #E3E8EE;cursor:text;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5F6B78" stroke-width="3" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5" stroke-linecap="round"/></svg>
+            <input class="eg-input" type="search" value="{{ mapQuery }}" onChange="{{ onMapQuery }}" placeholder="{{ mapSearchLbl }}" aria-label="{{ mapSearchLbl }}" />
+            <sc-if value="{{ hasMapQuery }}">
+              <button onClick="{{ clearMapQuery }}" aria-label="{{ clearLbl }}" style="width:24px;height:24px;border-radius:50%;border:none;cursor:pointer;background:#E3E8EE;color:#4A5560;font-weight:700;font-size:11px;">✕</button>
+            </sc-if>
+          </label>
+          <div style="display:flex;gap:7px;overflow-x:auto;margin:9px -14px 0;padding:0 14px 4px;">
+            <sc-for list="{{ mapCats }}" as="mc" hint-placeholder-count="8">
+              <button onClick="{{ mc.onTap }}" aria-pressed="{{ mc.on }}" style="{{ mc.style }}">{{ mc.emoji }} {{ mc.label }}</button>
+            </sc-for>
+          </div>
         </div>
 
-        <sc-for list="{{ mapPins }}" as="p" hint-placeholder-count="0">
-          <button onClick="{{ p.onTap }}" aria-label="{{ p.name }}" style="{{ p.style }}">
-            <span style="{{ p.label }}">{{ p.name }}</span>
-            <span style="{{ p.bubble }}">{{ p.emoji }}</span>
-          </button>
-        </sc-for>
+        <sc-if value="{{ hasGpsChip }}">
+          <div role="status" style="position:absolute;top:196px;left:50%;transform:translateX(-50%);z-index:30;background:rgba(36,48,60,.92);color:#fff;font-family:'Fredoka',sans-serif;font-weight:600;font-size:12px;padding:6px 12px;border-radius:99px;white-space:nowrap;">{{ gpsChip }}</div>
+        </sc-if>
 
-        <label class="eg-search" style="position:absolute;top:102px;left:16px;right:16px;z-index:30;display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #E3E8EE;border-radius:15px;padding:11px 14px;box-shadow:0 4px 0 #E3E8EE;cursor:text;">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5F6B78" stroke-width="3" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5" stroke-linecap="round"/></svg>
-          <input class="eg-input" type="search" value="{{ mapQuery }}" onChange="{{ onMapQuery }}" placeholder="{{ mapSearchLbl }}" aria-label="{{ mapSearchLbl }}" />
-          <sc-if value="{{ hasMapQuery }}">
-            <button onClick="{{ clearMapQuery }}" aria-label="{{ clearLbl }}" style="width:24px;height:24px;border-radius:50%;border:none;cursor:pointer;background:#E3E8EE;color:#4A5560;font-weight:700;font-size:11px;">✕</button>
-          </sc-if>
-        </label>
+        <button onClick="{{ locateMe }}" aria-label="{{ locateLbl }}" style="{{ locateStyle }}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1673D6" stroke-width="2.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke-linecap="round"/></svg>
+        </button>
 
         <sc-if value="{{ mapHasSel }}">
           <div style="position:absolute;left:14px;right:14px;bottom:104px;z-index:30;background:#fff;border:2px solid #E3E8EE;border-radius:22px;padding:12px;display:flex;gap:13px;box-shadow:0 6px 0 #E3E8EE;animation:sheetUp .3s cubic-bezier(.2,.9,.3,1);">
-            <div style="width:84px;height:84px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center;font-size:34px;background:{{ mp.gloss }};box-shadow:inset 0 -4px 7px rgba(0,0,0,.10),inset 0 3px 5px rgba(255,255,255,.55);">{{ mp.emoji }}</div>
-            <div style="flex:1;min-width:0;">
-              <span style="font-family:'Fredoka',sans-serif;font-size:10px;font-weight:700;letter-spacing:.04em;color:#5F6B78;text-transform:uppercase;">{{ mp.cat }}</span>
-              <div style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:18px;color:#24303C;line-height:1.05;margin-top:1px;">{{ mp.name }}</div>
-              <div style="font-weight:700;font-size:12px;color:#5F6B78;margin-top:4px;">{{ mp.tag }} · 📍 {{ mp.dist }}</div>
-              <button onClick="{{ mp.onOpen }}" style="margin-top:9px;background:#1673D6;color:#fff;font-family:'Fredoka',sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:8px 16px;border-radius:12px;border:none;border-bottom:4px solid #0F57A8;cursor:pointer;" style-active="transform:translateY(2px);border-bottom-width:1px">{{ mp.cta }}</button>
+            <div style="position:relative;width:96px;height:96px;border-radius:16px;flex:none;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:36px;background:{{ mp.gloss }};">
+              <span aria-hidden="true">{{ mp.emoji }}</span>
+              <sc-if value="{{ mp.hasPhoto }}"><img src="{{ mp.photo }}" alt="{{ mp.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /></sc-if>
+            </div>
+            <div style="flex:1;min-width:0;padding-right:20px;">
+              <span style="font-family:'Fredoka',sans-serif;font-size:10px;font-weight:700;letter-spacing:.04em;color:#5F6B78;text-transform:uppercase;">{{ mp.cat }} · {{ mp.dist }}</span>
+              <div style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:17px;color:#24303C;line-height:1.08;margin-top:1px;">{{ mp.name }}</div>
+              <div style="font-weight:700;font-size:12px;color:#5F6B78;margin-top:3px;">{{ mp.tag }}</div>
+              <div style="display:flex;gap:7px;margin-top:9px;flex-wrap:wrap;">
+                <button onClick="{{ mp.onOpen }}" style="background:#1673D6;color:#fff;font-family:'Fredoka',sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:8px 14px;border-radius:12px;border:none;border-bottom:4px solid #0F57A8;cursor:pointer;" style-active="transform:translateY(2px);border-bottom-width:1px">{{ mp.cta }}</button>
+                <a href="{{ mp.mapsUrl }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;background:#FFF6D6;color:#3A2A00;text-decoration:none;font-family:'Fredoka',sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:8px 12px;border-radius:12px;border:2px solid #FFC200;border-bottom-width:4px;">📍 {{ goLbl }}</a>
+              </div>
             </div>
             <button onClick="{{ clearPin }}" aria-label="{{ closeLbl }}" style="position:absolute;top:9px;right:11px;width:26px;height:26px;border-radius:50%;border:none;cursor:pointer;background:#EEF2F6;color:#4A5560;font-weight:700;">✕</button>
           </div>
         </sc-if>
         <sc-if value="{{ mapNoSel }}">
-          <div style="position:absolute;left:0;right:0;bottom:104px;z-index:20;padding:0 16px;">
+          <div style="position:absolute;left:0;right:0;bottom:100px;z-index:20;padding:0 16px;">
             <div style="display:flex;align-items:flex-end;gap:9px;margin:0 2px 8px;">
               <img src="assets/mundi-curioso.png" alt="Mundi" style="width:50px;height:50px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.22));" />
-              <div style="font-family:'Fredoka',sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em;color:#24303C;text-transform:uppercase;padding:5px 10px;margin-bottom:6px;background:rgba(255,255,255,.92);border-radius:10px;">{{ tapHint }}</div>
+              <div style="font-family:'Fredoka',sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em;color:#24303C;text-transform:uppercase;padding:5px 10px;margin-bottom:6px;background:rgba(255,255,255,.94);border-radius:10px;">{{ tapHint }}</div>
             </div>
             <div style="display:flex;gap:11px;overflow-x:auto;padding-bottom:4px;">
               <sc-for list="{{ mapStrip }}" as="s" hint-placeholder-count="4">
                 <button onClick="{{ s.onTap }}" style="flex:none;width:150px;padding:0;text-align:left;border:2px solid #E3E8EE;cursor:pointer;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 0 #E3E8EE;">
-                  <span style="height:70px;display:flex;align-items:center;justify-content:center;font-size:30px;background:{{ s.gloss }};box-shadow:inset 0 -4px 7px rgba(0,0,0,.09),inset 0 3px 5px rgba(255,255,255,.5);">{{ s.emoji }}</span>
+                  <span style="position:relative;height:70px;display:flex;align-items:center;justify-content:center;font-size:30px;background:{{ s.gloss }};">
+                    <span aria-hidden="true">{{ s.emoji }}</span>
+                    <sc-if value="{{ s.hasPhoto }}"><img src="{{ s.photo }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /></sc-if>
+                  </span>
                   <span style="display:block;padding:8px 10px 10px;">
-                    <span style="display:block;font-family:'Fredoka',sans-serif;font-weight:600;font-size:13px;color:#24303C;">{{ s.name }}</span>
-                    <span style="display:block;font-weight:700;font-size:10.5px;color:#5F6B78;margin-top:2px;">{{ s.cat }} · {{ s.dist }}</span>
+                    <span style="display:block;font-family:'Fredoka',sans-serif;font-weight:600;font-size:13px;color:#24303C;line-height:1.1;">{{ s.name }}</span>
+                    <span style="display:block;font-weight:700;font-size:10.5px;color:#5F6B78;margin-top:3px;">{{ s.cat }} · {{ s.dist }}</span>
                   </span>
                 </button>
               </sc-for>
@@ -713,39 +733,162 @@ button{font-family:inherit;}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":458,"height":930},"startLang":{"editor":"enum","options":["es","en"],"default":"es","tsType":"string"},"startOnWelcome":{"editor":"boolean","default":true,"tsType":"boolean"}}'>
 class Component extends DCLogic {
   POIS = [
-    { id:'cerro', emoji:'🏠', tint:'#FFF0BF', color:'#E0A800', cat:{es:'Histórico',en:'History'}, price:{es:'Gratis',en:'Free'}, hours:{es:'Abierto 24 h',en:'Open 24 h'}, dist:'1.2 km', km:1.2, metro:false, tags:['historia','mirador','aventura'], img:'poi-cerro', tag:{es:'El alma colorida de la ciudad',en:'The colourful soul of the city'},
-      name:{es:'Cerro Santa Ana',en:'Santa Ana Hill'},
+    { id:'malecon', emoji:'🌳', color:'#1673D6', tint:'#D6E8FB', group:'paseo', lat:-2.1899, lng:-79.8784, area:'Centro', tour:true, tags:['naturaleza','familia','historia'], img:'mal-hero',
+      cat:{es:'Paseo',en:'Boardwalk'}, price:{es:'Acceso libre',en:'Free access'}, hours:{es:'06:00 – 24:00',en:'06:00 – 24:00'},
+      name:{es:'Malecón 2000',en:'Malecon 2000'}, tag:{es:'Recorrido guiado · 6 paradas',en:'Guided tour · 6 stops'} },
+    { id:'cerro', emoji:'🏠', color:'#E0A800', tint:'#FFF0BF', group:'mirador', lat:-2.18088, lng:-79.87550, area:'Las Peñas', tags:['historia','mirador','aventura'], img:'poi-cerro',
+      cat:{es:'Mirador',en:'Viewpoint'}, price:{es:'Acceso libre',en:'Free access'}, hours:{es:'Abierto todo el día',en:'Open all day'},
+      name:{es:'Cerro Santa Ana',en:'Santa Ana Hill'}, tag:{es:'444 escalones hasta el faro',en:'444 steps up to the lighthouse'},
       desc:{es:'444 escalones de colores suben entre casas patrimoniales, cafés y galerías hasta el faro y la capilla, con la mejor vista del río Guayas y de toda la ciudad.',en:'444 colourful steps climb past heritage houses, cafés and galleries up to the lighthouse and chapel, with the finest view over the Guayas River and the whole city.'},
-      hist:{es:'Aquí nació Guayaquil en el siglo XVI. El barrio fue restaurado en el año 2000, recuperando sus fachadas de colores, el faro y los vestigios de la fortaleza de Santa Ana.',en:'Guayaquil was born here in the 16th century. The hillside was restored in 2000, reviving its colourful façades, the lighthouse and the remains of the Santa Ana fort.'},
-      way:{es:'Está a 1,2 km del centro. Sube a pie desde Las Peñas o toma un taxi hasta la base del cerro.',en:"It's 1.2 km from downtown. Walk up from Las Peñas or take a taxi to the foot of the hill."} },
-    { id:'malecon', emoji:'🌳', tint:'#D6E8FB', color:'#1673D6', cat:{es:'Paseo',en:'Boardwalk'}, price:{es:'Gratis',en:'Free'}, hours:{es:'06:00 – 24:00',en:'06:00 – 24:00'}, dist:'0.4 km', km:0.4, metro:true, tags:['naturaleza','familia','paseo'], img:'mal-hero', tour:true, tag:{es:'Recorrido guiado · 6 monumentos',en:'Guided tour · 6 monuments'},
-      name:{es:'Malecón 2000',en:'Malecon 2000'} },
-    { id:'penas', emoji:'🎨', tint:'#EBD9FF', color:'#A636FF', cat:{es:'Arte',en:'Art'}, price:{es:'Gratis',en:'Free'}, hours:{es:'Abierto 24 h',en:'Open 24 h'}, dist:'1.3 km', km:1.3, metro:false, tags:['arte','historia'], img:'poi-penas', tag:{es:'Barrio bohemio y colonial',en:'Bohemian colonial quarter'},
-      name:{es:'Las Peñas',en:'Las Peñas'},
-      desc:{es:'La calle Numa Pompilio Llona reúne casas de madera del siglo XIX, galerías de arte, bares y miradores en el barrio más antiguo de la ciudad.',en:"Numa Pompilio Llona street gathers 19th-century wooden houses, art galleries, bars and lookouts in the city's oldest neighbourhood."},
-      hist:{es:'Declarado Patrimonio Cultural, fue hogar de presidentes, poetas y artistas; conserva el trazado y muchas de las casas originales de Guayaquil.',en:"A declared cultural heritage site, it was home to presidents, poets and artists; it preserves Guayaquil's original layout and many of its first houses."},
-      way:{es:'Está a 1,3 km, junto al pie del Cerro Santa Ana. Llega caminando desde el Malecón.',en:"It's 1.3 km away, at the foot of Cerro Santa Ana. Walk over from the Malecón."} },
-    { id:'seminario', emoji:'🦎', tint:'#D9EEFD', color:'#2E8FE0', cat:{es:'Naturaleza',en:'Nature'}, price:{es:'Gratis',en:'Free'}, hours:{es:'06:00 – 18:00',en:'06:00 – 18:00'}, dist:'0.9 km', km:0.9, metro:true, tags:['naturaleza','familia'], img:'poi-seminario', tag:{es:'El parque de las iguanas',en:'The iguana park'},
-      name:{es:'Parque Seminario',en:'Seminario Park'},
-      desc:{es:'En pleno centro, decenas de iguanas terrestres conviven con palomas y tortugas entre jardines y una glorieta de mármol frente a la catedral.',en:'Right downtown, dozens of land iguanas share gardens and a marble gazebo with pigeons and turtles, just opposite the cathedral.'},
-      hist:{es:'Es el parque más emblemático del centro de Guayaquil; sus iguanas llegaron de forma natural y hoy son su sello distintivo.',en:"It is downtown Guayaquil's most iconic park; its iguanas arrived naturally and are now its trademark."},
-      way:{es:'Está a 0,9 km, frente a la Catedral. Llega caminando por el centro o en Metrovía.',en:"It's 0.9 km away, opposite the Cathedral. Walk through downtown or take the Metrovía."} },
-    { id:'catedral', emoji:'⛪', tint:'#E6D4FA', color:'#7E1FD1', cat:{es:'Arquitectura',en:'Architecture'}, price:{es:'Gratis',en:'Free'}, hours:{es:'08:00 – 18:00',en:'08:00 – 18:00'}, dist:'0.7 km', km:0.7, metro:true, tags:['historia','arte'], img:'poi-catedral', tag:{es:'Joya neogótica del centro',en:'Neo-Gothic downtown jewel'},
-      name:{es:'Catedral Metropolitana',en:'Metropolitan Cathedral'},
-      desc:{es:'Imponente templo neogótico con vitrales, naves blancas y torres que dominan el centro, justo frente al Parque Seminario.',en:'An imposing neo-Gothic church with stained glass, white naves and towers overlooking downtown, right across from Parque Seminario.'},
+      hist:{es:'Aquí, en el antiguo cerro Lominchao, se asentó Guayaquil en 1547. El barrio fue regenerado a inicios de los 2000, recuperando sus fachadas de colores, el faro y la memoria del fortín que defendía la ciudad de los piratas.',en:'Guayaquil settled here, on the old Lominchao hill, in 1547. The hillside was regenerated in the early 2000s, reviving its colourful façades, the lighthouse and the memory of the fort that defended the city from pirates.'},
+      way:{es:'La subida empieza en la calle Numa Pompilio Llona, al final del Malecón 2000, junto a Las Peñas.',en:'The climb starts on Numa Pompilio Llona street, at the end of Malecón 2000, next to Las Peñas.'} },
+    { id:'penas', emoji:'🎨', color:'#A636FF', tint:'#EBD9FF', group:'barrio', lat:-2.18367, lng:-79.87576, area:'Las Peñas', tags:['arte','historia'], img:'poi-penas',
+      cat:{es:'Barrio',en:'Neighbourhood'}, price:{es:'Acceso libre',en:'Free access'}, hours:{es:'Abierto todo el día',en:'Open all day'},
+      name:{es:'Barrio Las Peñas',en:'Las Peñas'}, tag:{es:'Casas de colores y galerías',en:'Colourful houses and galleries'},
+      desc:{es:'La calle Numa Pompilio Llona reúne casas de madera de estilo colonial, galerías de arte, bares y miradores en el barrio más antiguo de la ciudad.',en:"Numa Pompilio Llona street gathers colonial-style wooden houses, art galleries, bars and lookouts in the city's oldest neighbourhood."},
+      hist:{es:'Es parte de la antigua Ciudad Vieja. Fue hogar de presidentes, poetas y artistas, y conserva el trazado y muchas de las casas originales de Guayaquil.',en:"Part of the old Ciudad Vieja, it was home to presidents, poets and artists, and keeps Guayaquil's original layout and many of its first houses."},
+      way:{es:'Al norte del Malecón 2000, pasando el MAAC. Se recorre a pie.',en:'North of Malecón 2000, past the MAAC. Best explored on foot.'} },
+    { id:'fortin', emoji:'⚓', color:'#0F57A8', tint:'#D6E8FB', group:'museo', lat:-2.18131, lng:-79.87565, area:'Cerro Santa Ana', tags:['historia','aventura'], img:'poi-fortin',
+      cat:{es:'Museo',en:'Museum'}, price:{es:'Consultar',en:'Check fee'}, hours:{es:'Consultar horario',en:'Check hours'},
+      name:{es:'Museo Naval El Fortín',en:'El Fortín Naval Museum'}, tag:{es:'Cañones en la cima del cerro',en:'Cannons at the top of the hill'},
+      desc:{es:'En la parte alta del Cerro Santa Ana, junto al faro, recuerda la defensa de la ciudad con cañones y piezas de la historia naval del Ecuador.',en:"High on Cerro Santa Ana, next to the lighthouse, it recalls the city's defence with cannons and pieces of Ecuador's naval history."},
+      hist:{es:'Ocupa el lugar del antiguo fortín de Santa Ana, que protegía a Guayaquil de los ataques de piratas y corsarios durante la época colonial.',en:'It stands where the old Santa Ana fort protected Guayaquil from pirate and privateer attacks during colonial times.'},
+      way:{es:'Al final de la subida de los 444 escalones del Cerro Santa Ana.',en:'At the end of the 444-step climb up Cerro Santa Ana.'} },
+    { id:'santodomingo', emoji:'⛪', color:'#7E1FD1', tint:'#E6D4FA', group:'iglesia', lat:-2.18247, lng:-79.87734, area:'Las Peñas', tags:['historia','arte'], img:'poi-santodomingo',
+      cat:{es:'Iglesia',en:'Church'}, price:{es:'Acceso libre',en:'Free access'}, hours:{es:'Consultar horario',en:'Check hours'},
+      name:{es:'Iglesia de Santo Domingo',en:'Santo Domingo Church'}, tag:{es:'La iglesia más antigua de la ciudad',en:"The city's oldest church"},
+      desc:{es:'Pequeña y serena, está al pie del Cerro Santa Ana, frente a una plaza tranquila en plena Ciudad Vieja.',en:'Small and serene, it sits at the foot of Cerro Santa Ana, facing a quiet square in the old Ciudad Vieja.'},
+      hist:{es:'Es considerada la iglesia más antigua de Guayaquil. Fue reconstruida varias veces tras los incendios que sufrió la ciudad a lo largo de su historia.',en:"It is considered Guayaquil's oldest church, rebuilt several times after the fires the city suffered through its history."},
+      way:{es:'Al pie del Cerro Santa Ana, a pocos pasos de Las Peñas.',en:'At the foot of Cerro Santa Ana, a few steps from Las Peñas.'} },
+    { id:'puertosantaana', emoji:'⛵', color:'#2E8FE0', tint:'#D9EEFD', group:'paseo', lat:-2.18050, lng:-79.87433, area:'Puerto Santa Ana', tags:['paseo','familia','gastronomia'], img:'poi-puertosantaana',
+      cat:{es:'Paseo',en:'Promenade'}, price:{es:'Acceso libre',en:'Free access'}, hours:{es:'Abierto todo el día',en:'Open all day'},
+      name:{es:'Puerto Santa Ana',en:'Puerto Santa Ana'}, tag:{es:'Malecón moderno junto al río',en:'Modern riverside promenade'},
+      desc:{es:'Un paseo moderno a orillas del río Guayas, con restaurantes, museos temáticos y vista al Cerro Santa Ana.',en:'A modern promenade on the Guayas River with restaurants, themed museums and views of Cerro Santa Ana.'},
+      hist:{es:'Nació sobre los antiguos terrenos portuarios e industriales del norte de Las Peñas, transformados en un espacio de paseo y cultura.',en:"It was built on the old port and industrial land north of Las Peñas, turned into a space for walks and culture."},
+      way:{es:'Continúa caminando hacia el norte desde Las Peñas, bordeando el río.',en:'Keep walking north from Las Peñas along the river.'} },
+    { id:'musica', emoji:'🎶', color:'#A636FF', tint:'#EBD9FF', group:'museo', lat:-2.18084, lng:-79.87412, area:'Puerto Santa Ana', tags:['arte','historia'], img:'poi-musica',
+      cat:{es:'Museo',en:'Museum'}, price:{es:'Consultar',en:'Check fee'}, hours:{es:'Consultar horario',en:'Check hours'},
+      name:{es:'Museo de la Música Popular Julio Jaramillo',en:'Julio Jaramillo Popular Music Museum'}, tag:{es:'El pasillo y el Ruiseñor de América',en:'Pasillo and the Nightingale of America'},
+      desc:{es:'Un recorrido por la música popular ecuatoriana: discos, instrumentos y recuerdos de Julio Jaramillo, el cantante guayaquileño que conquistó América.',en:'A journey through Ecuadorian popular music: records, instruments and memorabilia of Julio Jaramillo, the Guayaquil singer who won over the Americas.'},
+      hist:{es:'Julio Jaramillo, conocido como el "Ruiseñor de América", llevó el pasillo y el bolero ecuatoriano a toda Latinoamérica.',en:'Julio Jaramillo, known as the "Nightingale of America", took Ecuadorian pasillo and bolero across Latin America.'},
+      way:{es:'En Puerto Santa Ana, junto al río, al norte de Las Peñas.',en:'In Puerto Santa Ana, by the river, north of Las Peñas.'} },
+    { id:'maac', emoji:'🏺', color:'#0F57A8', tint:'#D6E8FB', group:'museo', lat:-2.18477, lng:-79.87553, area:'Malecón 2000', tags:['arte','historia'], img:'poi-maac',
+      cat:{es:'Museo',en:'Museum'}, price:{es:'Consultar',en:'Check fee'}, hours:{es:'Consultar horario',en:'Check hours'},
+      name:{es:'MAAC',en:'MAAC'}, tag:{es:'Arqueología y arte contemporáneo',en:'Archaeology and contemporary art'},
+      desc:{es:'El Museo Antropológico y de Arte Contemporáneo reúne una notable colección arqueológica precolombina y arte ecuatoriano actual, además de un cine.',en:'The Anthropology and Contemporary Art Museum holds a remarkable pre-Columbian archaeological collection and current Ecuadorian art, plus a cinema.'},
+      hist:{es:'Está en el extremo norte del Malecón 2000 y es uno de los centros culturales más importantes de la ciudad.',en:"It sits at the northern end of Malecón 2000 and is one of the city's main cultural centres."},
+      way:{es:'Al final norte del Malecón 2000, antes de llegar a Las Peñas.',en:'At the northern end of Malecón 2000, just before Las Peñas.'} },
+    { id:'perla', emoji:'🎡', color:'#E0A800', tint:'#FFF0BF', group:'mirador', lat:-2.18643, lng:-79.87586, area:'Malecón 2000', tags:['familia','mirador','aventura'], img:'poi-perla',
+      cat:{es:'Mirador',en:'Viewpoint'}, price:{es:'Consultar',en:'Check fee'}, hours:{es:'Consultar horario',en:'Check hours'},
+      name:{es:'La Perla',en:'La Perla'}, tag:{es:'Rueda panorámica sobre el río',en:'Ferris wheel over the river'},
+      desc:{es:'La rueda panorámica del Malecón ofrece vistas de 360° a la ciudad, al río y, al atardecer, al Cerro Santa Ana.',en:'The boardwalk Ferris wheel offers 360° views of the city, the river and, at sunset, Cerro Santa Ana.'},
+      hist:{es:'Fue inaugurada en 2016 y se convirtió en uno de los íconos modernos del Malecón 2000.',en:'Opened in 2016, it quickly became one of the modern icons of Malecón 2000.'},
+      way:{es:'En la zona norte del Malecón 2000, cerca del MAAC.',en:'In the northern part of Malecón 2000, near the MAAC.'} },
+    { id:'miniatura', emoji:'🏛️', color:'#2E8FE0', tint:'#D9EEFD', group:'museo', lat:-2.18605, lng:-79.87683, area:'Malecón 2000', tags:['historia','familia'], img:'poi-miniatura',
+      cat:{es:'Museo',en:'Museum'}, price:{es:'Consultar',en:'Check fee'}, hours:{es:'Consultar horario',en:'Check hours'},
+      name:{es:'Museo Miniatura Guayaquil en la Historia',en:'Guayaquil in History Miniature Museum'}, tag:{es:'La ciudad contada en maquetas',en:'The city told in miniatures'},
+      desc:{es:'Escenas en miniatura recorren la historia de Guayaquil, desde sus orígenes hasta la ciudad moderna. Ideal para ir en familia.',en:"Miniature scenes walk you through Guayaquil's history, from its origins to the modern city. Great for families."},
+      hist:{es:'Es una manera rápida y visual de entender cómo la ciudad pasó de un asentamiento junto al cerro a la gran urbe de hoy.',en:'A quick, visual way to understand how the city grew from a hillside settlement into today’s metropolis.'},
+      way:{es:'Dentro del Malecón 2000, en su zona norte.',en:'Inside Malecón 2000, in its northern section.'} },
+    { id:'panama', emoji:'🍫', color:'#C99600', tint:'#FFF0BF', group:'barrio', lat:-2.18817, lng:-79.87889, area:'Centro', tags:['gastronomia','arte','historia'], img:'poi-panama',
+      cat:{es:'Calle y museo',en:'Street and museum'}, price:{es:'Acceso libre',en:'Free access'}, hours:{es:'Consultar horario del museo',en:'Check museum hours'},
+      name:{es:'Calle Panamá y Museo del Cacao',en:'Panamá Street & Cacao Museum'}, tag:{es:'Rincón Mágico gastronómico',en:'Food and culture district'},
+      desc:{es:'La histórica calle Panamá es hoy un distrito gastronómico y cultural, el Rincón Mágico. Aquí también está el Museo Nacional del Cacao.',en:'Historic Panamá Street is now a food and culture district, the Rincón Mágico. It is also home to the National Cacao Museum.'},
+      hist:{es:'Guayaquil fue considerada la capital mundial del cacao fino de aroma: durante siglos su exportación fue uno de los pilares de la economía de la ciudad.',en:'Guayaquil was considered the world capital of fine-aroma cacao: for centuries its export was a pillar of the city’s economy.'},
+      way:{es:'Paralela al Malecón 2000, a una cuadra del río, entre la Torre Morisca y Las Peñas.',en:'Parallel to Malecón 2000, one block from the river, between the Moorish Tower and Las Peñas.'} },
+    { id:'carmen', emoji:'🙏', color:'#7E1FD1', tint:'#E6D4FA', group:'mirador', lat:-2.18021, lng:-79.88374, area:'Cerro del Carmen', tags:['mirador','historia','aventura'], img:'poi-carmen',
+      cat:{es:'Mirador',en:'Viewpoint'}, price:{es:'Acceso libre',en:'Free access'}, hours:{es:'Consultar horario',en:'Check hours'},
+      name:{es:'Sagrado Corazón de Jesús',en:'Sacred Heart of Jesus'}, tag:{es:'Monumento en el Cerro del Carmen',en:'Monument on Cerro del Carmen'},
+      desc:{es:'Una gran escultura del Sagrado Corazón de Jesús corona el Cerro del Carmen. Se llega subiendo escalinatas y desde arriba se ve el centro de la ciudad.',en:'A large Sacred Heart of Jesus statue crowns Cerro del Carmen. You reach it by climbing stairs, with downtown views from the top.'},
+      hist:{es:'El Cerro del Carmen es, junto al Cerro Santa Ana, uno de los dos cerros que rodean el centro histórico de Guayaquil.',en:"Cerro del Carmen is, along with Cerro Santa Ana, one of the two hills around Guayaquil's historic centre."},
+      way:{es:'Al norte del centro, junto al Hospital Luis Vernaza. La subida está señalizada.',en:'North of downtown, next to Luis Vernaza Hospital. The climb is signposted.'} },
+    { id:'merced', emoji:'⛪', color:'#7E1FD1', tint:'#E6D4FA', group:'iglesia', lat:-2.19015, lng:-79.88085, area:'Centro', tags:['historia','arte'], img:'poi-merced',
+      cat:{es:'Iglesia',en:'Church'}, price:{es:'Acceso libre',en:'Free access'}, hours:{es:'Consultar horario',en:'Check hours'},
+      name:{es:'Basílica de La Merced',en:'La Merced Basilica'}, tag:{es:'Templo tradicional del centro',en:'Traditional downtown church'},
+      desc:{es:'Basílica menor dedicada a Nuestra Señora de La Merced, uno de los templos más tradicionales del centro de Guayaquil.',en:'A minor basilica dedicated to Our Lady of Mercy, one of the most traditional churches in downtown Guayaquil.'},
+      hist:{es:'Como muchos templos del centro, fue reconstruida tras los incendios que marcaron la historia de la ciudad.',en:"Like many downtown churches, it was rebuilt after the fires that marked the city's history."},
+      way:{es:'En la calle Rendón y Pedro Carbo, a dos cuadras del Malecón 2000.',en:'On Rendón and Pedro Carbo streets, two blocks from Malecón 2000.'} },
+    { id:'sanfrancisco', emoji:'⛪', color:'#7E1FD1', tint:'#E6D4FA', group:'iglesia', lat:-2.19197, lng:-79.88200, area:'Centro', tags:['historia','arte'], img:'poi-sanfrancisco',
+      cat:{es:'Iglesia y plaza',en:'Church and square'}, price:{es:'Acceso libre',en:'Free access'}, hours:{es:'Consultar horario',en:'Check hours'},
+      name:{es:'Iglesia y Plaza San Francisco',en:'San Francisco Church & Square'}, tag:{es:'En plena avenida 9 de Octubre',en:'Right on 9 de Octubre avenue'},
+      desc:{es:'Frente a la iglesia de San Francisco está la plaza con el monumento a Vicente Rocafuerte, en el corazón de la avenida 9 de Octubre.',en:'Facing San Francisco church is the square with the monument to Vicente Rocafuerte, in the heart of 9 de Octubre avenue.'},
+      hist:{es:'Es uno de los templos históricos del centro; su plaza es un punto de encuentro clásico en el paseo por la 9 de Octubre.',en:'One of the historic downtown churches, its square is a classic meeting point on a walk along 9 de Octubre.'},
+      way:{es:'Sobre la avenida 9 de Octubre, a dos cuadras del Malecón 2000.',en:'On 9 de Octubre avenue, two blocks from Malecón 2000.'} },
+    { id:'rotonda', emoji:'🤝', color:'#1673D6', tint:'#D6E8FB', group:'monumento', lat:-2.19257, lng:-79.87921, area:'Malecón 2000', tags:['historia'], img:'poi-rotonda',
+      cat:{es:'Monumento',en:'Monument'}, price:{es:'Acceso libre',en:'Free access'}, hours:{es:'06:00 – 24:00',en:'06:00 – 24:00'},
+      name:{es:'La Rotonda',en:'La Rotonda'}, tag:{es:'Encuentro de los Libertadores',en:'Meeting of the Liberators'},
+      desc:{es:'Las estatuas de Simón Bolívar y José de San Martín se estrechan la mano frente al río. Prueba el efecto acústico: un susurro viaja de un extremo a otro de la columnata.',en:'The statues of Simón Bolívar and José de San Martín shake hands facing the river. Try the acoustic effect: a whisper travels from one end of the colonnade to the other.'},
+      hist:{es:'Recuerda la histórica entrevista de Guayaquil de 1822 entre los dos libertadores de Sudamérica.',en:'It recalls the historic 1822 Guayaquil meeting between the two liberators of South America.'},
+      way:{es:'En el Malecón 2000, al final de la avenida 9 de Octubre.',en:'On Malecón 2000, at the end of 9 de Octubre avenue.'} },
+    { id:'centenario', emoji:'🗽', color:'#2E8FE0', tint:'#D9EEFD', group:'parque', lat:-2.18987, lng:-79.88764, area:'Centro', tags:['historia','familia'], img:'poi-centenario',
+      cat:{es:'Parque',en:'Park'}, price:{es:'Acceso libre',en:'Free access'}, hours:{es:'Abierto todo el día',en:'Open all day'},
+      name:{es:'Parque Centenario',en:'Centenario Park'}, tag:{es:'Columna de los Próceres del 9 de Octubre',en:'Column of the 9 de Octubre Heroes'},
+      desc:{es:'El gran parque de la avenida 9 de Octubre, con la Columna a los Próceres de la Independencia en su centro y jardines para descansar del calor.',en:'The large park on 9 de Octubre avenue, with the Column to the Heroes of Independence at its centre and gardens to rest from the heat.'},
+      hist:{es:'La columna rinde homenaje a quienes hicieron la independencia de Guayaquil el 9 de octubre de 1820.',en:"The column honours those who brought about Guayaquil's independence on October 9, 1820."},
+      way:{es:'En la avenida 9 de Octubre, a unas siete cuadras del Malecón.',en:'On 9 de Octubre avenue, about seven blocks from the Malecón.'} },
+    { id:'seminario', emoji:'🦎', color:'#2E8FE0', tint:'#D9EEFD', group:'parque', lat:-2.19467, lng:-79.88318, area:'Centro', tags:['naturaleza','familia'], img:'poi-seminario',
+      cat:{es:'Parque',en:'Park'}, price:{es:'Acceso libre',en:'Free access'}, hours:{es:'Consultar horario',en:'Check hours'},
+      name:{es:'Parque Seminario',en:'Seminario Park'}, tag:{es:'El parque de las iguanas',en:'The iguana park'},
+      desc:{es:'En pleno centro, decenas de iguanas terrestres conviven con palomas y tortugas entre jardines, frente a la Catedral. ¡Tómate una selfie con ellas!',en:'Right downtown, dozens of land iguanas share the gardens with pigeons and turtles, opposite the Cathedral. Snap a selfie with them!'},
+      hist:{es:'También se le conoce como Parque Bolívar: en su centro está el Monumento Ecuestre de Simón Bolívar.',en:'Also known as Parque Bolívar, it has the Equestrian Monument of Simón Bolívar at its centre.'},
+      way:{es:'Entre las calles Chimborazo y Chile, frente a la Catedral.',en:'Between Chimborazo and Chile streets, opposite the Cathedral.'} },
+    { id:'catedral', emoji:'⛪', color:'#7E1FD1', tint:'#E6D4FA', group:'iglesia', lat:-2.19479, lng:-79.88389, area:'Centro', tags:['historia','arte'], img:'poi-catedral',
+      cat:{es:'Iglesia',en:'Church'}, price:{es:'Acceso libre',en:'Free access'}, hours:{es:'Consultar horario',en:'Check hours'},
+      name:{es:'Catedral Metropolitana',en:'Metropolitan Cathedral'}, tag:{es:'Joya neogótica del centro',en:'Neo-Gothic downtown jewel'},
+      desc:{es:'La Catedral San Pedro Apóstol es un imponente templo neogótico con vitrales y torres que dominan el centro, justo frente al Parque Seminario.',en:'Saint Peter the Apostle Cathedral is an imposing neo-Gothic church with stained glass and towers overlooking downtown, right across from Parque Seminario.'},
       hist:{es:'La estructura actual se levantó en hormigón durante el siglo XX, tras varios incendios que destruyeron los templos anteriores.',en:'The current concrete structure was built during the 20th century, after fires destroyed the earlier churches.'},
-      way:{es:'Está a 0,7 km, junto al Parque Seminario. Llega caminando por el centro histórico.',en:"It's 0.7 km away, next to Parque Seminario. Walk through the historic centre."} },
-    { id:'salado', emoji:'🍤', tint:'#FFF0BF', color:'#C99600', cat:{es:'Gastronomía',en:'Food'}, price:{es:'Gratis',en:'Free'}, hours:{es:'09:00 – 22:00',en:'09:00 – 22:00'}, dist:'3 km', km:3, metro:true, tags:['gastronomia','paseo','familia'], img:'poi-salado', tag:{es:'Paseo, lancha y encebollado',en:'Riverwalk, boats and ceviche'},
-      name:{es:'Malecón del Salado',en:'Salado Boardwalk'},
-      desc:{es:'Un paseo junto al estero Salado con puentes, fuentes danzantes, paseos en lancha y kioscos de comida típica costeña.',en:'A promenade along the Salado estuary with bridges, dancing fountains, boat rides and stalls of typical coastal food.'},
-      hist:{es:'Regenerado a inicios de los 2000, devolvió a los guayaquileños el contacto con el estero y la vida de barrio del oeste de la ciudad.',en:"Regenerated in the early 2000s, it gave residents back their bond with the estuary and the western neighbourhoods' street life."},
-      way:{es:'Está a 3 km, hacia el oeste. Llega en taxi o en Metrovía hasta la avenida 9 de Octubre.',en:"It's 3 km west. Get there by taxi or Metrovía to 9 de Octubre avenue."} },
-    { id:'historico', emoji:'🦜', tint:'#D6E8FB', color:'#0F57A8', cat:{es:'Cultura',en:'Culture'}, price:{es:'Consultar tarifa',en:'Check fee'}, hours:{es:'Mié – Dom · consultar',en:'Wed – Sun · check hours'}, dist:'8 km', km:8, metro:false, tags:['familia','naturaleza','historia'], img:'poi-historico', tag:{es:'Naturaleza, fauna y tradición',en:'Nature, wildlife and tradition'},
-      name:{es:'Parque Histórico',en:'Historical Park'},
-      desc:{es:'Un parque a orillas del río con manglar, fauna nativa y una zona urbano-arquitectónica que recrea el Guayaquil de inicios del siglo XX.',en:'A riverside park with mangroves, native wildlife and an architectural zone that recreates early-20th-century Guayaquil.'},
-      hist:{es:'En Samborondón, combina conservación ambiental, vida silvestre rescatada y edificaciones patrimoniales restauradas pieza por pieza.',en:'In Samborondón, it blends environmental conservation, rescued wildlife and heritage buildings restored piece by piece.'},
-      way:{es:'Está a 8 km, en Samborondón. Llega en taxi cruzando el puente sobre el río Daule.',en:"It's 8 km away in Samborondón. Take a taxi across the bridge over the Daule River."} },
+      way:{es:'En la calle Chimborazo, frente al Parque Seminario.',en:'On Chimborazo street, opposite Parque Seminario.'} },
+    { id:'municipio', emoji:'🏛️', color:'#0F57A8', tint:'#D6E8FB', group:'monumento', lat:-2.19527, lng:-79.88084, area:'Centro', tags:['historia','arte'], img:'poi-municipio',
+      cat:{es:'Arquitectura',en:'Architecture'}, price:{es:'Acceso libre (exterior)',en:'Free (outside)'}, hours:{es:'Abierto todo el día',en:'Open all day'},
+      name:{es:'Palacio Municipal',en:'City Hall Palace'}, tag:{es:'Plaza de la Administración',en:'Administration Square'},
+      desc:{es:'Elegante edificio de estilo neoclásico frente a la Plaza de la Administración, que comparte con el Palacio de la Gobernación.',en:'An elegant neoclassical building on Administration Square, which it shares with the Government Palace.'},
+      hist:{es:'Sede del gobierno de la ciudad, es una de las obras arquitectónicas más representativas del centro de Guayaquil del siglo XX.',en:"The seat of city government, it is one of the most representative 20th-century buildings in downtown Guayaquil."},
+      way:{es:'En la avenida Malecón y 10 de Agosto, a una cuadra de la Torre Morisca.',en:'On Malecón avenue and 10 de Agosto, one block from the Moorish Tower.'} },
+    { id:'nahim', emoji:'🖼️', color:'#A636FF', tint:'#EBD9FF', group:'museo', lat:-2.19443, lng:-79.88132, area:'Centro', tags:['arte','historia'], img:'poi-nahim',
+      cat:{es:'Museo',en:'Museum'}, price:{es:'Consultar',en:'Check fee'}, hours:{es:'Consultar horario',en:'Check hours'},
+      name:{es:'Museo Nahim Isaías',en:'Nahim Isaías Museum'}, tag:{es:'Arte colonial',en:'Colonial art'},
+      desc:{es:'Reúne una colección de arte colonial: pintura, escultura y piezas religiosas, en plena Plaza de la Administración.',en:'It holds a collection of colonial art: paintings, sculpture and religious pieces, right on Administration Square.'},
+      hist:{es:'Su colección permite conocer el arte que se producía en la Real Audiencia de Quito durante la época colonial.',en:'Its collection shows the art produced in the Royal Audience of Quito during colonial times.'},
+      way:{es:'En la Plaza de la Administración, junto al Palacio Municipal.',en:'On Administration Square, next to City Hall.'} },
+    { id:'museomunicipal', emoji:'🏺', color:'#0F57A8', tint:'#D6E8FB', group:'museo', lat:-2.19586, lng:-79.88261, area:'Centro', tags:['historia','familia'], img:'poi-museomunicipal',
+      cat:{es:'Museo',en:'Museum'}, price:{es:'Consultar',en:'Check fee'}, hours:{es:'Consultar horario',en:'Check hours'},
+      name:{es:'Museo Municipal de Guayaquil',en:'Guayaquil City Museum'}, tag:{es:'Historia de la ciudad',en:'The city’s history'},
+      desc:{es:'Salas de arqueología, época colonial, independencia y arte que cuentan la historia de Guayaquil, junto a la Biblioteca Municipal.',en:"Rooms on archaeology, colonial times, independence and art tell Guayaquil's story, next to the City Library."},
+      hist:{es:'Fundado a inicios del siglo XX, es uno de los museos más antiguos del país.',en:"Founded in the early 20th century, it is one of the country's oldest museums."},
+      way:{es:'En las calles Sucre y Chile, a dos cuadras del Parque Seminario.',en:'On Sucre and Chile streets, two blocks from Parque Seminario.'} },
+    { id:'torre', emoji:'🕰️', color:'#1673D6', tint:'#D6E8FB', group:'monumento', lat:-2.19571, lng:-79.88040, area:'Malecón 2000', tags:['historia','arte'], img:'poi-torre',
+      cat:{es:'Monumento',en:'Monument'}, price:{es:'Acceso libre',en:'Free access'}, hours:{es:'06:00 – 24:00',en:'06:00 – 24:00'},
+      name:{es:'Torre Morisca',en:'Moorish Clock Tower'}, tag:{es:'La Torre del Reloj',en:'The Clock Tower'},
+      desc:{es:'Torre del reloj de estilo árabe-andaluz frente al río, uno de los símbolos más reconocibles del Malecón 2000.',en:'A Moorish-Andalusian-style clock tower facing the river, one of the most recognisable symbols of Malecón 2000.'},
+      hist:{es:'Construida en 1931, es uno de los símbolos más antiguos de la ciudad. Su reloj aún marca la hora junto al río.',en:"Built in 1931, it is one of the city's oldest symbols. Its clock still keeps time beside the river."},
+      way:{es:'En el Malecón 2000, frente al Palacio Municipal.',en:'On Malecón 2000, opposite City Hall.'} },
+    { id:'cristal', emoji:'🏬', color:'#2E8FE0', tint:'#D9EEFD', group:'monumento', lat:-2.20200, lng:-79.88275, area:'Malecón 2000', tags:['historia','arte'], img:'poi-cristal',
+      cat:{es:'Arquitectura',en:'Architecture'}, price:{es:'Consultar',en:'Check fee'}, hours:{es:'Consultar horario',en:'Check hours'},
+      name:{es:'Palacio de Cristal',en:'Crystal Palace'}, tag:{es:'El antiguo Mercado Sur',en:'The old South Market'},
+      desc:{es:'Elegante estructura de hierro y vidrio en el extremo sur del Malecón 2000, hoy usada como centro de exposiciones y eventos.',en:'An elegant iron-and-glass structure at the southern end of Malecón 2000, now used for exhibitions and events.'},
+      hist:{es:'Fue el antiguo Mercado Sur de la ciudad, construido a inicios del siglo XX y restaurado como espacio cultural.',en:"It was the city's old South Market, built in the early 20th century and restored as a cultural venue."},
+      way:{es:'Al final sur del Malecón 2000.',en:'At the southern end of Malecón 2000.'} },
+    { id:'presley', emoji:'🗿', color:'#C99600', tint:'#FFF0BF', group:'museo', lat:-2.18761, lng:-79.89530, area:'9 de Octubre', tags:['historia','arte'], img:'poi-presley',
+      cat:{es:'Museo',en:'Museum'}, price:{es:'Consultar',en:'Check fee'}, hours:{es:'Consultar horario',en:'Check hours'},
+      name:{es:'Museo Presley Norton',en:'Presley Norton Museum'}, tag:{es:'Culturas precolombinas de la Costa',en:'Pre-Columbian coastal cultures'},
+      desc:{es:'En una casona de la avenida 9 de Octubre, exhibe piezas arqueológicas de las culturas que habitaron la Costa ecuatoriana antes de la llegada de los españoles.',en:'In a mansion on 9 de Octubre avenue, it displays archaeological pieces from the cultures of the Ecuadorian coast before the Spanish arrived.'},
+      hist:{es:'Lleva el nombre del arqueólogo Presley Norton, dedicado al estudio de las culturas antiguas de la Costa.',en:'It is named after archaeologist Presley Norton, who devoted his work to the ancient coastal cultures.'},
+      way:{es:'En el extremo oeste de la avenida 9 de Octubre, cerca del Estero Salado.',en:'At the west end of 9 de Octubre avenue, near the Estero Salado.'} },
+    { id:'salado', emoji:'🍤', color:'#C99600', tint:'#FFF0BF', group:'paseo', lat:-2.18732, lng:-79.90063, area:'Estero Salado', tags:['gastronomia','paseo','familia'], img:'poi-salado',
+      cat:{es:'Paseo',en:'Promenade'}, price:{es:'Acceso libre',en:'Free access'}, hours:{es:'Abierto todo el día',en:'Open all day'},
+      name:{es:'Malecón del Salado',en:'Salado Boardwalk'}, tag:{es:'Paseo junto al estero',en:'Estuary promenade'},
+      desc:{es:'Un paseo junto al Estero Salado con puentes, áreas verdes y locales de comida típica costeña.',en:'A promenade along the Estero Salado with bridges, green areas and spots serving typical coastal food.'},
+      hist:{es:'Regenerado a inicios de los 2000, devolvió a los guayaquileños el contacto con el estero en el oeste de la ciudad.',en:"Regenerated in the early 2000s, it gave residents back their bond with the estuary on the west side of the city."},
+      way:{es:'Al final oeste de la avenida 9 de Octubre, junto al puente sobre el estero.',en:'At the west end of 9 de Octubre avenue, by the bridge over the estuary.'} },
+    { id:'historico', emoji:'🦜', color:'#0F57A8', tint:'#D6E8FB', group:'parque', lat:-2.14447, lng:-79.86798, area:'Samborondón', tags:['familia','naturaleza','historia'], img:'poi-historico',
+      cat:{es:'Naturaleza y cultura',en:'Nature and culture'}, price:{es:'Consultar tarifa',en:'Check fee'}, hours:{es:'Consultar horario',en:'Check hours'},
+      name:{es:'Parque Histórico',en:'Historical Park'}, tag:{es:'Naturaleza, fauna y tradición',en:'Nature, wildlife and tradition'},
+      desc:{es:'Un parque a orillas del río con manglar, fauna nativa y una zona que recrea el Guayaquil de inicios del siglo XX.',en:'A riverside park with mangroves, native wildlife and an area that recreates early-20th-century Guayaquil.'},
+      hist:{es:'Combina conservación ambiental, vida silvestre rescatada y edificaciones patrimoniales restauradas pieza por pieza.',en:'It blends environmental conservation, rescued wildlife and heritage buildings restored piece by piece.'},
+      way:{es:'Cruzando el puente sobre el río Daule, en la vía a Samborondón.',en:'Across the bridge over the Daule River, on the road to Samborondón.'} },
   ];
+  REF = [-2.19257,-79.87921];
+  GROUPS = [['todo','Todo','All','✨'],['museo','Museos','Museums','🏛️'],['iglesia','Iglesias','Churches','⛪'],['monumento','Monumentos','Monuments','🗿'],['parque','Parques','Parks','🌳'],['paseo','Paseos','Walks','🚶'],['mirador','Miradores','Viewpoints','🌄'],['barrio','Barrios','Neighbourhoods','🎨']];
   PHOTOS = {
     cerro:{src:'photos/cerro.jpg',author:'Freddy eduardo',lic:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Cerro_Santa_Ana_desde_el_Malec%C3%B3n_2000.jpg'},
     malecon:{src:'photos/rotonda.jpg',author:'Freddy eduardo',lic:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Hemiciclo_de_la_Rotonda_en_Guayaquil.jpg'},
@@ -759,7 +902,6 @@ class Component extends DCLogic {
     rotonda:{src:'photos/rotonda.jpg',author:'Freddy eduardo',lic:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Hemiciclo_de_la_Rotonda_en_Guayaquil.jpg'},
   };
   photo(id){ const p=this.PHOTOS[id]; return p?p.src:''; }
-  MAPXY = { cerro:['66%','25%'], malecon:['74%','50%'], penas:['71%','33%'], seminario:['40%','55%'], catedral:['35%','60%'], salado:['14%','66%'], historico:['88%','36%'] };
 
   GENERAL = {
     es:"Bienvenido al Malecón 2000, el gran balcón de Guayaquil sobre el río Guayas. A lo largo de dos kilómetros y medio caminarás entre jardines, monumentos históricos y miradores. Inicia el recorrido y, al acercarte a cada monumento, te contaré su historia.",
@@ -785,21 +927,21 @@ class Component extends DCLogic {
   ];
 
   T = {
-    es:{ exploring:'Explorando', mascotTitle:'¡Hola, explorador!', mascotSub:'Gana XP visitando lugares y escuchando sus historias. ¡Yo te acompaño!', search:'Buscar lugares, comida, arte…', feat:'Aventura activa', featSub:'6 monumentos · 2,5 km · audio', start:'Iniciar', reco:'Recomendado para ti', near:'Cerca de ti', mapSearch:'Buscar en el mapa', tapHint:'Toca un punto · Imperdibles', see:'Ver detalles', savedT:'Tus Favoritos', savedS:'Tu itinerario listo para explorar', profileName:'Explorador', langSection:'Idioma', achievements:'Tus logros', interests:'Tus intereses', tabDesc:'Descripción', tabHist:'Historia', tabWay:'Llegar', cta:'¿Cómo llegar? 📍', gpsBadge:'GPS activado', monuments:'Monumentos por desbloquear', generalKicker:'Audioguía general', monKicker:'Audioguía del monumento', lesson:'Parada', nextStop:'Siguiente parada', tabExplore:'Explorar', tabMap:'Mapa', tabSaved:'Favoritos', tabProfile:'Perfil', listenGen:'Conoce el Malecón', listenMon:'Escuchar monumento', listen:'Escuchar audioguía', playing:'Reproduciendo…', paused:'En pausa', simStart:'Simular caminata GPS', simStop:'Detener caminata', simAgain:'Repetir recorrido', gpsReady:'GPS listo', gpsOn:'Siguiendo ruta', gpsDone:'Recorrido completo', here:'¡Aquí estás!', visited:'Visitado', locked:'Bloqueado',
+    es:{ exploring:'Explorando', mascotTitle:'¡Hola, explorador!', mascotSub:'Gana XP visitando lugares y escuchando sus historias. ¡Yo te acompaño!', search:'Buscar lugares, comida, arte…', feat:'Aventura activa', featSub:'6 monumentos · 2,5 km · audio', start:'Iniciar', reco:'Recomendado para ti', near:'Cerca de ti', mapSearch:'Buscar en el mapa', tapHint:'Toca un dibujo en el mapa', see:'Ver detalles', savedT:'Tus Favoritos', savedS:'Tu itinerario listo para explorar', profileName:'Explorador', langSection:'Idioma', achievements:'Tus logros', interests:'Tus intereses', tabDesc:'Descripción', tabHist:'Historia', tabWay:'Llegar', cta:'¿Cómo llegar? 📍', gpsBadge:'GPS activado', monuments:'Monumentos por desbloquear', generalKicker:'Audioguía general', monKicker:'Audioguía del monumento', lesson:'Parada', nextStop:'Siguiente parada', tabExplore:'Explorar', tabMap:'Mapa', tabSaved:'Favoritos', tabProfile:'Perfil', listenGen:'Conoce el Malecón', listenMon:'Escuchar monumento', listen:'Escuchar audioguía', playing:'Reproduciendo…', paused:'En pausa', simStart:'Simular caminata GPS', simStop:'Detener caminata', simAgain:'Repetir recorrido', gpsReady:'GPS listo', gpsOn:'Siguiendo ruta', gpsDone:'Recorrido completo', here:'¡Aquí estás!', visited:'Visitado', locked:'Bloqueado',
       wTitle:'¡Hola! Soy Mundi', wSub:'Tu guía para descubrir Guayaquil: rutas con GPS, audioguías en tu idioma y logros por cada lugar que visites.', wInterests:'¿Qué te gusta? (opcional)', wStart:'Empezar a explorar', wFoot:'Demo · Guayaquil, Ecuador',
       daily:'Reto del día', dailyT:'Visita 3 lugares nuevos', results:'Resultados', noResT:'No encontré ese lugar', noResS:'Prueba con “arte”, “iguanas” o “mirador”.', clear:'Borrar búsqueda', close:'Cerrar', back:'Volver', explore:'Explorar lugares',
       savedEmptyT:'Aún no tienes favoritos', savedEmptyS:'Toca el corazón en cualquier lugar para guardarlo en tu itinerario.', save:'Guardar en favoritos', unsave:'Quitar de favoritos',
       level:'Nivel', toNext:'XP para el nivel', places:'Lugares', audios:'Audios', routes:'Rutas', profileAria:'Ver perfil y logros',
       newPlace:'Nuevo lugar descubierto', stopUnlocked:'Parada desbloqueada', audioXp:'Audioguía escuchada', tourXp:'¡Ruta completada!', savedXp:'Guardado en favoritos', dailyXp:'¡Reto del día cumplido!',
-      routeKicker:'Cómo llegar a', walk:'A pie', taxi:'Taxi', metro:'Metrovía', mapsLbl:'Abrir en Google Maps', min:'min',
+      routeKicker:'Cómo llegar a', walk:'A pie', car:'En auto', mapsLbl:'Abrir en Google Maps', min:'min', fromYou:'desde tu ubicación', fromMalecon:'desde el Malecón 2000', go:'Ir', locate:'Mi ubicación', gpsSearching:'Buscando tu ubicación…', gpsOff:'Activa la ubicación para ver qué tienes cerca', gpsFar:'Estás lejos de Guayaquil: te muestro el centro', mapAria:'Mapa de atractivos turísticos', nearMalecon:'Cerca del Malecón', zone:'Zona',
       achKicker:'¡Logro desbloqueado!', tourKicker:'¡Recorrido completo!', tourCelebT:'Malecón 2000', tourCelebS:'Visitaste los 6 monumentos. ¡Eres todo un guayaquileño!', continue:'Continuar', tourDoneT:'¡Recorrido completo!', tourDoneS:'Visitaste los 6 monumentos del Malecón', dailyCelebT:'Reto del día', dailyCelebS:'Visitaste 3 lugares nuevos hoy. ¡Sigue así!' },
-    en:{ exploring:'Exploring', mascotTitle:'Hello, explorer!', mascotSub:'Earn XP by visiting places and hearing their stories. I\'ll come along!', search:'Search places, food, art…', feat:'Active adventure', featSub:'6 monuments · 2.5 km · audio', start:'Start', reco:'Recommended for you', near:'Near you', mapSearch:'Search the map', tapHint:'Tap a point · Must-sees', see:'See details', savedT:'Your Favorites', savedS:'Your itinerary ready to explore', profileName:'Explorer', langSection:'Language', achievements:'Your achievements', interests:'Your interests', tabDesc:'About', tabHist:'History', tabWay:'Get there', cta:'Get directions 📍', gpsBadge:'GPS on', monuments:'Monuments to unlock', generalKicker:'General audioguide', monKicker:'Monument audioguide', lesson:'Stop', nextStop:'Next stop', tabExplore:'Explore', tabMap:'Map', tabSaved:'Saved', tabProfile:'Profile', listenGen:'About the Malecón', listenMon:'Play monument', listen:'Listen audioguide', playing:'Playing…', paused:'Paused', simStart:'Simulate GPS walk', simStop:'Stop walk', simAgain:'Replay tour', gpsReady:'GPS ready', gpsOn:'Tracking', gpsDone:'Tour complete', here:'You are here!', visited:'Visited', locked:'Locked',
+    en:{ exploring:'Exploring', mascotTitle:'Hello, explorer!', mascotSub:'Earn XP by visiting places and hearing their stories. I\'ll come along!', search:'Search places, food, art…', feat:'Active adventure', featSub:'6 monuments · 2.5 km · audio', start:'Start', reco:'Recommended for you', near:'Near you', mapSearch:'Search the map', tapHint:'Tap a drawing on the map', see:'See details', savedT:'Your Favorites', savedS:'Your itinerary ready to explore', profileName:'Explorer', langSection:'Language', achievements:'Your achievements', interests:'Your interests', tabDesc:'About', tabHist:'History', tabWay:'Get there', cta:'Get directions 📍', gpsBadge:'GPS on', monuments:'Monuments to unlock', generalKicker:'General audioguide', monKicker:'Monument audioguide', lesson:'Stop', nextStop:'Next stop', tabExplore:'Explore', tabMap:'Map', tabSaved:'Saved', tabProfile:'Profile', listenGen:'About the Malecón', listenMon:'Play monument', listen:'Listen audioguide', playing:'Playing…', paused:'Paused', simStart:'Simulate GPS walk', simStop:'Stop walk', simAgain:'Replay tour', gpsReady:'GPS ready', gpsOn:'Tracking', gpsDone:'Tour complete', here:'You are here!', visited:'Visited', locked:'Locked',
       wTitle:'Hi! I\'m Mundi', wSub:'Your guide to Guayaquil: GPS routes, audioguides in your language and achievements for every place you visit.', wInterests:'What do you like? (optional)', wStart:'Start exploring', wFoot:'Demo · Guayaquil, Ecuador',
       daily:'Daily challenge', dailyT:'Visit 3 new places', results:'Results', noResT:'I couldn\'t find that place', noResS:'Try “art”, “iguanas” or “viewpoint”.', clear:'Clear search', close:'Close', back:'Back', explore:'Explore places',
       savedEmptyT:'No favorites yet', savedEmptyS:'Tap the heart on any place to add it to your itinerary.', save:'Save to favorites', unsave:'Remove from favorites',
       level:'Level', toNext:'XP to level', places:'Places', audios:'Audios', routes:'Routes', profileAria:'View profile and achievements',
       newPlace:'New place discovered', stopUnlocked:'Stop unlocked', audioXp:'Audioguide played', tourXp:'Route completed!', savedXp:'Saved to favorites', dailyXp:'Daily challenge done!',
-      routeKicker:'Directions to', walk:'Walk', taxi:'Taxi', metro:'Metrovía', mapsLbl:'Open in Google Maps', min:'min',
+      routeKicker:'Directions to', walk:'Walk', car:'By car', mapsLbl:'Open in Google Maps', min:'min', fromYou:'from your location', fromMalecon:'from Malecón 2000', go:'Go', locate:'My location', gpsSearching:'Finding your location…', gpsOff:'Turn on location to see what is near you', gpsFar:'You are far from Guayaquil: showing downtown', mapAria:'Map of tourist attractions', nearMalecon:'Near the Malecón', zone:'Area',
       achKicker:'Achievement unlocked!', tourKicker:'Tour complete!', tourCelebT:'Malecón 2000', tourCelebS:'You visited all 6 monuments. You\'re a true local!', continue:'Continue', tourDoneT:'Tour complete!', tourDoneS:'You visited all 6 Malecón monuments', dailyCelebT:'Daily challenge', dailyCelebS:'You visited 3 new places today. Keep it up!' },
   };
   ACH = [
@@ -820,6 +962,7 @@ class Component extends DCLogic {
     saved:['cerro','malecon'],
     visited:[], audioCount:0, routes:0, xp:40, unlocked:[], dailyDone:false,
     toast:null, celebQ:[],
+    userPos:null, gps:'idle', mapGroup:'todo',
   };
 
   _gen=0; _full=''; _base=0; _playedMs=0; _voices=[];
@@ -836,7 +979,8 @@ class Component extends DCLogic {
       }
     },160);
   }
-  componentWillUnmount(){ this.stopSpeak(); this.killTimer(); if(this._ticker) clearInterval(this._ticker); if(this._toastT) clearTimeout(this._toastT); }
+  componentDidUpdate(){ this.syncMap(); }
+  componentWillUnmount(){ this.dropMap(); if(this._watch!=null&&navigator.geolocation){ try{navigator.geolocation.clearWatch(this._watch);}catch(e){} } this.stopSpeak(); this.killTimer(); if(this._ticker) clearInterval(this._ticker); if(this._toastT) clearTimeout(this._toastT); }
   loadVoices(){ const sp=window.speechSynthesis; if(!sp) return; const v=sp.getVoices(); if(v&&v.length) this._voices=v; }
   pickVoice(lang){
     let list=(this._voices&&this._voices.length)?this._voices:(window.speechSynthesis?window.speechSynthesis.getVoices():[]);
@@ -899,7 +1043,62 @@ class Component extends DCLogic {
   back=()=>{ this.stopSpeak(); this.killTimer(); this.setState({screen:this.state.prev||'discover',touring:false,monSheet:null,routeOpen:false}); };
   setLang=(l)=>{ if(l!==this.state.lang){ this.stopSpeak(); this.setState({lang:l}); } };
   setTab=(t)=>this.setState({tab:t});
-  selectPin=(id)=>this.setState({mapSel:id});
+  selectPin=(id)=>{ this.setState({mapSel:id}); const p=this.poiById(id); if(this._map&&p){ try{ this._map.panTo([p.lat,p.lng],{animate:true}); }catch(e){} } };
+  setGroup=(g)=>this.setState({mapGroup:g,mapSel:null});
+  // ---- geo ----
+  kmBetween(a,b){ const R=6371,toR=Math.PI/180; const dLa=(b[0]-a[0])*toR, dLo=(b[1]-a[1])*toR; const x=Math.sin(dLa/2)**2+Math.cos(a[0]*toR)*Math.cos(b[0]*toR)*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(x)); }
+  origin(){ const u=this.state.userPos; return (u&&this.kmBetween(u,this.REF)<40)?u:this.REF; }
+  kmTo(p){ return this.kmBetween(this.origin(),[p.lat,p.lng]); }
+  hasNearUser(){ const u=this.state.userPos; return !!u&&this.kmBetween(u,this.REF)<40; }
+  distLabel(p){ if(!this.hasNearUser()) return p.area; const k=this.kmTo(p); return k<1?(Math.max(10,Math.round(k*100)*10)+' m'):(k.toFixed(1).replace('.',this.state.lang==='es'?',':'.')+' km'); }
+  mapsUrl(p){ return 'https://www.google.com/maps/dir/?api=1&destination='+p.lat+','+p.lng; }
+  visiblePois(){ const s=this.state; return this.POIS.filter(p=>(s.mapGroup==='todo'||p.group===s.mapGroup)&&this.matchPoi(p,s.mapQuery)); }
+  startGps(){
+    if(!navigator.geolocation||this._watch!=null) return;
+    this.setState({gps:'searching'});
+    try{ this._watch=navigator.geolocation.watchPosition(pos=>{ this.setState({userPos:[pos.coords.latitude,pos.coords.longitude],gps:'ok'}); if(!this._centered&&this._map){ this._centered=true; if(this.hasNearUser()) this._map.setView(this.state.userPos,16); } }, ()=>{ this.setState({gps:'off'}); this._watch=null; }, {enableHighAccuracy:true,maximumAge:15000,timeout:20000}); }catch(e){ this.setState({gps:'off'}); }
+  }
+  locateMe=()=>{ const s=this.state; if(s.userPos&&this._map){ if(this.hasNearUser()) this._map.setView(s.userPos,17); else { this._map.setView([-2.1880,-79.8800],15); this.setState({gps:'far'}); } } else { this._watch=null; this.startGps(); } };
+  loadLeaflet(cb){
+    if(window.L&&window.L.map){ cb(); return; }
+    this._llCbs=this._llCbs||[]; this._llCbs.push(cb);
+    if(this._llLoading) return; this._llLoading=true;
+    const css=document.createElement('link'); css.rel='stylesheet'; css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
+    const sc=document.createElement('script'); sc.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    sc.onload=()=>{ const cbs=this._llCbs; this._llCbs=[]; cbs.forEach(f=>{ try{ f(); }catch(e){} }); };
+    sc.onerror=()=>{ this._llLoading=false; };
+    document.head.appendChild(sc);
+  }
+  dropMap(){ if(this._map){ try{ this._map.remove(); }catch(e){} } this._map=null; this._mapEl=null; this._pinKey=''; }
+  syncMap(){
+    const s=this.state;
+    if(s.screen!=='map'){ if(this._map) this.dropMap(); return; }
+    const el=document.getElementById('eg-leaflet'); if(!el) return;
+    if(!window.L||!window.L.map){ this.loadLeaflet(()=>this.syncMap()); return; }
+    const L=window.L;
+    if(this._map&&this._mapEl!==el) this.dropMap();
+    if(!this._map){
+      const m=L.map(el,{zoomControl:false}); this._map=m; this._mapEl=el; this._pinKey='';
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(m);
+      if(this.hasNearUser()) m.setView(s.userPos,16); else m.setView([-2.1880,-79.8800],15);
+      const upd=()=>{ el.classList.toggle('eg-hi', m.getZoom()>=17); }; m.on('zoomend',upd); upd();
+      m.on('click',()=>{ if(this.state.mapSel) this.setState({mapSel:null}); });
+      this._layer=L.layerGroup().addTo(m);
+      this.startGps();
+      setTimeout(()=>{ try{ m.invalidateSize(); }catch(e){} },60);
+    }
+    const vis=this.visiblePois();
+    const key=[s.lang,s.mapSel||'',vis.map(p=>p.id).join(','),s.userPos?s.userPos.map(v=>v.toFixed(5)).join(','):''].join('|');
+    if(key===this._pinKey) return; this._pinKey=key;
+    const esc=(x)=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    this._layer.clearLayers();
+    vis.forEach(p=>{ const sel=s.mapSel===p.id;
+      const html='<div class="eg-pin-in'+(sel?' sel':'')+(p.tour?' tour':'')+'" style="--c:'+p.color+'"><span class="eg-lb">'+esc(p.name[s.lang])+'</span><span class="eg-bub">'+p.emoji+'</span>'+(p.tour?'<span class="eg-badge">★</span>':'')+'</div>';
+      const icon=L.divIcon({html:html,className:'eg-pin',iconSize:[48,56],iconAnchor:[24,54]});
+      L.marker([p.lat,p.lng],{icon:icon,title:p.name[s.lang],alt:p.name[s.lang],zIndexOffset:sel?1000:(p.tour?500:0)}).on('click',()=>this.selectPin(p.id)).addTo(this._layer);
+    });
+    if(s.userPos&&this.hasNearUser()) L.marker(s.userPos,{icon:L.divIcon({html:'<div class="eg-me"></div>',className:'eg-pin',iconSize:[22,22],iconAnchor:[11,11]}),interactive:false,zIndexOffset:2000}).addTo(this._layer);
+  }
   clearPin=()=>this.setState({mapSel:null});
   toggleInterest=(k)=>this.setState(s=>({interests:s.interests.includes(k)?s.interests.filter(i=>i!==k):s.interests.concat([k])}));
   onQuery=(e)=>this.setState({query:e.target.value});
@@ -977,42 +1176,34 @@ class Component extends DCLogic {
 
   gloss(c){ return 'radial-gradient(circle at 34% 26%, rgba(255,255,255,.62), rgba(255,255,255,0) 58%), '+c; }
   card(p){ const l=this.state.lang; const L=this.L(); const si=this.saveInfo(p.id);
-    return { id:p.id, name:p.name[l], cat:p.cat[l], emoji:p.emoji, tint:p.tint, gloss:this.gloss(p.tint), color:p.color, dist:p.dist, tag:p.tag[l], tour:!!p.tour, img:p.img, photo:this.photo(p.id), ph:'foto · '+p.name[l],
+    return { id:p.id, name:p.name[l], cat:p.cat[l], emoji:p.emoji, tint:p.tint, gloss:this.gloss(p.tint), color:p.color, dist:this.distLabel(p), tag:p.tag[l], tour:!!p.tour, img:p.img, photo:this.photo(p.id), ph:'foto · '+p.name[l],
       isVisited:this.state.visited.includes(p.id), visitedLbl:L.visited, onOpen:()=>this.open(p.id), onSave:si.onSave, saveAria:si.saveAria }; }
 
   renderVals(){
     const s=this.state, l=s.lang, es=l==='es', L=this.L();
     const sel=this.poiById(s.selectedId);
-    let recs=s.interests.length?this.POIS.filter(p=>p.tags&&p.tags.some(t=>s.interests.includes(t))):['cerro','malecon','penas','seminario','salado','historico'].map(id=>this.poiById(id));
+    let recs=s.interests.length?this.POIS.filter(p=>p.tags&&p.tags.some(t=>s.interests.includes(t))):['cerro','malecon','penas','seminario','panama','rotonda'].map(id=>this.poiById(id));
     if(!recs.length) recs=[this.poiById('cerro')];
     const navColor=(k)=>s.screen===k?'#1673D6':'#5F6B78';
 
     // search
     const results=s.query.trim()?this.POIS.filter(p=>this.matchPoi(p,s.query)).map(p=>this.card(p)):[];
-    const mapMatches=this.POIS.filter(p=>this.matchPoi(p,s.mapQuery));
+    const mapMatches=this.visiblePois(); const byDist=(a,b)=>this.kmTo(a)-this.kmTo(b);
 
-    const mapPins=this.POIS.map(p=>{ const active=s.mapSel===p.id; const [x,y]=this.MAPXY[p.id]; const dim=!!s.mapQuery.trim()&&!this.matchPoi(p,s.mapQuery);
-      return { name:p.name[l], emoji:p.emoji, onTap:()=>this.selectPin(p.id),
-        style:{position:'absolute',left:x,top:y,transform:'translate(-50%,-100%)',zIndex:active?40:10,cursor:'pointer',border:'none',background:'transparent',padding:0,opacity:dim?0.25:1,transition:'opacity .2s'},
-        bubble:{display:'flex',alignItems:'center',justifyContent:'center',width:active?'48px':'40px',height:active?'48px':'40px',borderRadius:'50%',background:p.color,backgroundImage:'radial-gradient(circle at 34% 26%, rgba(255,255,255,.5), rgba(255,255,255,0) 60%)',border:'4px solid #fff',boxShadow:'0 5px 10px rgba(0,0,0,.32)',fontSize:active?'21px':'17px',transition:'all .14s'},
-        label:{display:active?'block':'none',position:'absolute',bottom:'112%',left:'50%',transform:'translateX(-50%)',whiteSpace:'nowrap',background:'#24303C',color:'#fff',fontFamily:"'Fredoka',sans-serif",fontSize:'11px',fontWeight:700,padding:'4px 9px',borderRadius:'8px'} };
-    });
     const mpP=s.mapSel?this.poiById(s.mapSel):null;
-    const mp=mpP?{name:mpP.name[l],cat:mpP.cat[l],emoji:mpP.emoji,tint:mpP.tint,gloss:this.gloss(mpP.tint),dist:mpP.dist,tag:mpP.tag[l],cta:mpP.tour?L.start:L.see,onOpen:()=>this.open(mpP.id)}:{emoji:'',tint:'#eee',gloss:this.gloss('#eee'),name:'',cat:'',dist:'',tag:'',cta:'',onOpen:()=>{}};
-    const stripSrc=s.mapQuery.trim()?mapMatches:['cerro','malecon','penas','seminario'].map(id=>this.poiById(id));
+    const mp=mpP?{name:mpP.name[l],cat:mpP.cat[l],emoji:mpP.emoji,tint:mpP.tint,gloss:this.gloss(mpP.tint),dist:this.distLabel(mpP),tag:mpP.tag[l],cta:mpP.tour?L.start:L.see,photo:this.photo(mpP.id),hasPhoto:!!this.photo(mpP.id),mapsUrl:this.mapsUrl(mpP),onOpen:()=>this.open(mpP.id)}:{emoji:'',tint:'#eee',gloss:this.gloss('#eee'),name:'',cat:'',dist:'',tag:'',cta:'',photo:'',hasPhoto:false,mapsUrl:'#',onOpen:()=>{}};
+    const stripSrc=mapMatches.slice().sort(byDist).slice(0,10);
 
     const bodyText=s.tab==='desc'?(sel.desc?sel.desc[l]:''):s.tab==='hist'?(sel.hist?sel.hist[l]:''):(sel.way?sel.way[l]:'');
-    const sp=Object.assign({ name:sel.name[l],cat:sel.cat[l],emoji:sel.emoji,tag:sel.tag[l],price:sel.price[l],hours:sel.hours[l],dist:sel.dist,img:sel.img,ph:'foto · '+sel.name[l],gloss:this.gloss(sel.tint),bodyText,photo:this.photo(sel.id),hasCredit:!!this.PHOTOS[sel.id],credit:this.PHOTOS[sel.id]?(this.PHOTOS[sel.id].author+' · '+this.PHOTOS[sel.id].lic):'',
-      lblHours:es?'Horario':'Hours',lblPrice:es?'Entrada':'Entry',lblDist:es?'Distancia':'Distance' }, this.saveInfo(sel.id));
+    const sp=Object.assign({ name:sel.name[l],cat:sel.cat[l],emoji:sel.emoji,tag:sel.tag[l],price:sel.price[l],hours:sel.hours[l],dist:this.distLabel(sel),img:sel.img,ph:'foto · '+sel.name[l],gloss:this.gloss(sel.tint),bodyText,photo:this.photo(sel.id),hasCredit:!!this.PHOTOS[sel.id],credit:this.PHOTOS[sel.id]?(this.PHOTOS[sel.id].author+' · '+this.PHOTOS[sel.id].lic):'',
+      lblHours:es?'Horario':'Hours',lblPrice:es?'Entrada':'Entry',lblDist:this.hasNearUser()?(es?'Distancia':'Distance'):L.zone }, this.saveInfo(sel.id));
 
     // route sheet
-    const km=sel.km||1; const fmtMin=(m)=>Math.max(1,Math.round(m))+' '+L.min;
+    const km=this.kmTo(sel); const fmtMin=(m)=>Math.max(1,Math.round(m))+' '+L.min;
     const modes=[];
     if(km<=3.5) modes.push({icon:'🚶',label:L.walk,time:fmtMin(km*13),bg:'#D6E8FB'});
-    modes.push({icon:'🚕',label:L.taxi,time:fmtMin(km*2.6+4),bg:'#FFF0BF'});
-    if(sel.metro) modes.push({icon:'🚌',label:L.metro,time:fmtMin(km*4+8),bg:'#EBD9FF'});
-    const rt={ kicker:L.routeKicker, title:sel.name[l], modes, tip:sel.way?sel.way[l]:'', mapsLbl:L.mapsLbl,
-      mapsUrl:'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(sel.name.es+', Guayaquil, Ecuador') };
+    modes.push({icon:'🚗',label:L.car,time:fmtMin(km*2.6+4),bg:'#FFF0BF'});
+    const rt={ kicker:L.routeKicker, title:sel.name[l], modes, tip:(sel.way?sel.way[l]:'')+' ('+(this.hasNearUser()?L.fromYou:L.fromMalecon)+')', mapsLbl:L.mapsLbl, mapsUrl:this.mapsUrl(sel) };
 
     // tour
     const topPx=(p)=>(26+p*238);
@@ -1072,16 +1263,19 @@ class Component extends DCLogic {
       navPillDiscover:this.navPill(s.screen==='discover'), navPillMap:this.navPill(s.screen==='map'), navPillSaved:this.navPill(s.screen==='saved'), navPillProfile:this.navPill(s.screen==='profile'),
       tabDiscoverLbl:L.tabExplore, tabMapLbl:L.tabMap, tabSavedLbl:L.tabSaved, tabProfileLbl:L.tabProfile,
       open:this.open, back:this.back, backLbl:L.back, closeLbl:L.close, clearLbl:L.clear, openMalecon:()=>this.open('malecon'),
-      mascotTitle:L.mascotTitle, mascotSub:L.mascotSub, searchLbl:L.search, featTag:L.feat, featSub:L.featSub, startLbl:L.start, recoTitle:L.reco, nearbyTitle:L.near,
+      mascotTitle:L.mascotTitle, mascotSub:L.mascotSub, searchLbl:L.search, featTag:L.feat, featSub:L.featSub, startLbl:L.start, recoTitle:L.reco, nearbyTitle:this.hasNearUser()?L.near:L.nearMalecon,
       dailyKicker:L.daily+(s.dailyDone?' ✓':''), dailyTitle:L.dailyT, dailyPct:Math.round(Math.min(3,places)/3*100)+'%', dailyCount:Math.min(3,places)+'/3',
       query:s.query, onQuery:this.onQuery, clearQuery:this.clearQuery, hasQuery:!!s.query.trim(), noQuery:!s.query.trim(),
       results, noResults:!!s.query.trim()&&!results.length, resultsLbl:L.results+' · '+results.length, noResultsTitle:L.noResT, noResultsSub:L.noResS,
       interests:this.INTERESTS.map(([k,esL,enL,emoji])=>({key:k,label:es?esL:enL,emoji,pressed:s.interests.includes(k),onTap:()=>this.toggleInterest(k),style:this.chip(s.interests.includes(k))})),
       recommended:recs.map(p=>this.card(p)),
-      nearby:['seminario','catedral','salado'].map(id=>this.card(this.poiById(id))),
+      nearby:this.POIS.filter(p=>!p.tour).slice().sort((a,b)=>this.kmTo(a)-this.kmTo(b)).slice(0,6).map(p=>this.card(p)), nearbyTitle2:'',
       mapSearchLbl:L.mapSearch, mapQuery:s.mapQuery, onMapQuery:this.onMapQuery, clearMapQuery:this.clearMapQuery, hasMapQuery:!!s.mapQuery.trim(),
-      tapHint:s.mapQuery.trim()?(L.results+' · '+mapMatches.length):L.tapHint, mapPins, mp, mapHasSel:!!s.mapSel, mapNoSel:!s.mapSel, clearPin:this.clearPin,
-      mapStrip:stripSrc.map(p=>({name:p.name[l],cat:p.cat[l],dist:p.dist,emoji:p.emoji,tint:p.tint,gloss:this.gloss(p.tint),onTap:()=>this.selectPin(p.id)})),
+      tapHint:(s.mapQuery.trim()||s.mapGroup!=='todo')?(L.results+' · '+mapMatches.length):L.tapHint, mp, goLbl:L.go, mapAria:L.mapAria,
+      mapCats:this.GROUPS.map(([k,esL,enL,em])=>({key:k,label:es?esL:enL,emoji:em,on:s.mapGroup===k,onTap:()=>this.setGroup(k),style:Object.assign(this.chip(s.mapGroup===k),{padding:'7px 11px',fontSize:'12px',boxShadow:'0 2px 6px rgba(10,20,35,.12)'})})),
+      locateMe:this.locateMe, locateLbl:L.locate, locateStyle:{position:'absolute',right:'16px',bottom:s.mapSel?'250px':'262px',zIndex:31,width:'46px',height:'46px',borderRadius:'14px',background:'#fff',border:'2px solid #E3E8EE',borderBottom:'4px solid #D2DAE3',display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer'},
+      hasGpsChip:s.gps==='searching'||s.gps==='off'||s.gps==='far', gpsChip:s.gps==='searching'?L.gpsSearching:(s.gps==='far'?L.gpsFar:L.gpsOff), mapHasSel:!!s.mapSel, mapNoSel:!s.mapSel, clearPin:this.clearPin,
+      mapStrip:stripSrc.map(p=>({name:p.name[l],cat:p.cat[l],dist:this.distLabel(p),emoji:p.emoji,tint:p.tint,gloss:this.gloss(p.tint),photo:this.photo(p.id),hasPhoto:!!this.photo(p.id),onTap:()=>this.selectPin(p.id)})),
       savedTitle:L.savedT, savedSub:L.savedS, saved:s.saved.map(id=>this.card(this.poiById(id))), savedEmpty:!s.saved.length, savedEmptyTitle:L.savedEmptyT, savedEmptySub:L.savedEmptyS, exploreLbl:L.explore,
       xp:s.xp, level, profileName:L.profileName+' · '+L.level+' '+level, profileMeta:(es?'Explorando Guayaquil · ':'Exploring Guayaquil · ')+s.xp+' XP',
       levelLbl:L.level+' '+level, xpToNext:(100-inLevel)+' '+L.toNext+' '+(level+1), levelPct:inLevel+'%',

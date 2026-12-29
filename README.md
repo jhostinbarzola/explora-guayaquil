@@ -5,9 +5,9 @@ Guía turística de Guayaquil con **Mundi** como guía: rutas con GPS, audioguí
 ## Qué incluye
 - Bienvenida con elección de idioma e intereses
 - Explorar: búsqueda, recomendados, reto del día
-- Mapa con búsqueda y fichas de cada lugar
+- Mapa real (OpenStreetMap) con GPS, 26 atractivos con dibujos en su ubicación exacta, filtros por tipo y ficha con foto real
 - Recorrido guiado del Malecón 2000 (6 paradas, caminata GPS simulada)
-- Fichas con audioguía (voz del navegador), historia, cómo llegar y enlace a Google Maps
+- Fichas con audioguía (voz del navegador), historia y enlace a Google Maps
 - Favoritos, perfil con nivel, XP y logros
 - Se instala en el celular como app (PWA)
 
@@ -35,3 +35,7 @@ Abre el link de GitHub Pages en el celular y, desde el menú del navegador, elig
 | La Perla | Sebastian Reategui | CC0 |
 
 Las fotos fueron redimensionadas. Mundi y el diseño de la app son propios del proyecto.
+
+## Fuentes de datos
+- Ubicaciones: © colaboradores de OpenStreetMap (ODbL). Mapa base: © OpenStreetMap, © CARTO.
+- Referencia de atractivos: material turístico oficial de la M.I. Municipalidad de Guayaquil.
