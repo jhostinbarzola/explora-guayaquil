@@ -931,7 +931,7 @@ class Component extends DCLogic {
     'Haciendas y Viñedo':{g:'escapada',e:'🐎',c:'#A636FF',t:'#EBD9FF',es:'Hacienda',en:'Hacienda',tags:['naturaleza','gastronomia']},
     'Playas, Rios y Estuarios':{g:'escapada',e:'🏖️',c:'#2E8FE0',t:'#D9EEFD',es:'Playa',en:'Beach',tags:['naturaleza','aventura']},
   };
-  OFF_EMOJI = [[/jard[ií]n bot/i,'🌺'],[/zool/i,'🦁'],[/buque/i,'⛵'],[/aerov/i,'🚡'],[/cementerio/i,'🕊️'],[/biblioteca/i,'📚'],[/cacao/i,'🍫'],[/laguna/i,'🏞️'],[/aventura/i,'🧗'],[/granjita/i,'🐐'],[/viñedo/i,'🍇'],[/morro/i,'🐬'],[/bosque|prosperina/i,'🌳'],[/guayarte/i,'🎨'],[/sauces/i,'🥭'],[/artesanal/i,'🧺'],[/vulcano/i,'🔨'],[/gobernaci/i,'🏛️'],[/forestal/i,'🌲'],[/naval/i,'⚓'],[/bombero/i,'🚒'],[/astillero/i,'🏆'],[/consuelo/i,'✝️'],[/bellavista/i,'🌄'],[/jerusal/i,'🌳'],[/lineales/i,'🚲'],[/bicentenario/i,'🎖️'],[/san jos/i,'⛪'],[/jacinto/i,'⛪']];
+  OFF_EMOJI = [[/jard[ií]n bot/i,'🌺'],[/zool/i,'🦁'],[/buque/i,'⛵'],[/aerov/i,'🚡'],[/cementerio/i,'🕊️'],[/biblioteca/i,'📚'],[/cacao/i,'🍫'],[/laguna/i,'🏞️'],[/aventura/i,'🧗'],[/granjita/i,'🐐'],[/viñedo/i,'🍇'],[/jacinto/i,'⛪'],[/morro/i,'🐬'],[/bosque|prosperina/i,'🌳'],[/guayarte/i,'🎨'],[/sauces/i,'🥭'],[/artesanal/i,'🧺'],[/vulcano/i,'🔨'],[/gobernaci/i,'🏛️'],[/forestal/i,'🌲'],[/naval/i,'⚓'],[/bombero/i,'🚒'],[/astillero/i,'🏆'],[/consuelo/i,'✝️'],[/bellavista/i,'🌄'],[/jerusal/i,'🌳'],[/lineales/i,'🚲'],[/bicentenario/i,'🎖️'],[/san jos/i,'⛪']];
   TERR_LABEL = {'Juan Gomez Rendón':'Progreso','El Morro':'El Morro','Posorja':'Posorja','Puná':'Puná','Tenguel':'Tenguel','Guayaquil Rural':'Vía a la Costa'};
   extra = [];
   offInfo = {};
@@ -1127,7 +1127,7 @@ class Component extends DCLogic {
   back=()=>{ this.stopSpeak(); this.killTimer(); this.setState({screen:this.state.prev||'discover',touring:false,monSheet:null,routeOpen:false}); };
   setLang=(l)=>{ if(l!==this.state.lang){ this.stopSpeak(); this.setState({lang:l}); } };
   setTab=(t)=>this.setState({tab:t});
-  selectPin=(id)=>{ this.setState({mapSel:id}); const p=this.poiById(id); if(this._map&&p){ try{ this._map.panTo([p.lat,p.lng],{animate:true}); }catch(e){} } };
+  selectPin=(id)=>{ this.setState({mapSel:id}); const p=this.poiById(id); if(this._map&&p){ try{ this._map.setView([p.lat,p.lng],Math.max(this._map.getZoom(),15),{animate:true}); }catch(e){} } };
   setGroup=(g)=>this.setState({mapGroup:g,mapSel:null});
   // ---- geo ----
   kmBetween(a,b){ const R=6371,toR=Math.PI/180; const dLa=(b[0]-a[0])*toR, dLo=(b[1]-a[1])*toR; const x=Math.sin(dLa/2)**2+Math.cos(a[0]*toR)*Math.cos(b[0]*toR)*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(x)); }
@@ -1175,7 +1175,7 @@ class Component extends DCLogic {
     const key=[s.lang,s.mapSel||'',vis.map(p=>p.id).join(','),s.userPos?s.userPos.map(v=>v.toFixed(5)).join(','):''].join('|');
     if(key===this._pinKey) return; this._pinKey=key;
     const fk=s.mapGroup+'|'+s.mapQuery;
-    if(this._fitKey!==fk){ this._fitKey=fk; if((s.mapGroup!=='todo'||s.mapQuery.trim())&&vis.length){ try{ this._map.fitBounds(L.latLngBounds(vis.map(p=>[p.lat,p.lng])),{padding:[60,60],maxZoom:16}); }catch(e){} } }
+    if(this._fitKey!==fk){ this._fitKey=fk; if((s.mapGroup!=='todo'||s.mapQuery.trim())&&vis.length){ try{ this._map.fitBounds(L.latLngBounds(vis.map(p=>[p.lat,p.lng])),{padding:[60,60],maxZoom:16}); }catch(e){} } else if(s.mapGroup==='todo'&&!s.mapQuery.trim()){ try{ if(this.hasNearUser()) this._map.setView(s.userPos,15); else this._map.setView([-2.1880,-79.8800],14); }catch(e){} } }
     const esc=(x)=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     this._layer.clearLayers();
     vis.forEach(p=>{ const sel=s.mapSel===p.id;
