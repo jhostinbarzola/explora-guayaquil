@@ -251,6 +251,27 @@ button{font-family:inherit;}
                 </button>
               </sc-for>
             </div>
+
+            <sc-if value="{{ hasEscapes }}">
+              <div>
+                <h2 style="margin:24px 0 0;font-family:'Fredoka',sans-serif;font-weight:700;font-size:19px;color:#24303C;">{{ escapesTitle }}</h2>
+                <div style="font-weight:600;font-size:12.5px;color:#4A5560;margin-top:3px;">{{ escapesSub }}</div>
+                <div style="display:flex;gap:13px;overflow-x:auto;padding:13px 18px 6px;margin:0 -18px;">
+                  <sc-for list="{{ escapes }}" as="n" hint-placeholder-count="3">
+                    <button onClick="{{ n.onOpen }}" style="flex:none;width:176px;padding:0;text-align:left;background:#fff;border:2px solid #E3E8EE;border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:0 4px 0 #E3E8EE;" style-active="transform:translateY(2px);box-shadow:0 1px 0 #E3E8EE">
+                      <span style="display:flex;align-items:center;justify-content:center;position:relative;height:94px;font-size:38px;background:{{ n.gloss }};">
+                        <span aria-hidden="true">{{ n.emoji }}</span>
+                        <span style="position:absolute;bottom:7px;left:7px;background:rgba(10,20,35,.7);color:#fff;font-weight:700;font-size:10.5px;padding:2px 8px;border-radius:99px;">📍 {{ n.dist }}</span>
+                      </span>
+                      <span style="display:block;padding:10px 11px 12px;">
+                        <span style="display:block;font-family:'Fredoka',sans-serif;font-weight:600;font-size:13.5px;color:#24303C;line-height:1.1;">{{ n.name }}</span>
+                        <span style="display:block;font-weight:700;font-size:11.5px;color:#5F6B78;margin-top:3px;">{{ n.cat }}</span>
+                      </span>
+                    </button>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
           </div>
         </sc-if>
       </div>
@@ -454,6 +475,7 @@ button{font-family:inherit;}
 
         <div style="padding:18px;">
           <div style="display:flex;gap:10px;">
+            <sc-if value="{{ sp.noOfficial }}">
             <div style="flex:1;background:#F4F8FC;border:2px solid #E3E8EE;border-radius:16px;padding:11px;text-align:center;box-shadow:0 3px 0 #E3E8EE;">
               <div style="font-family:'Fredoka',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.04em;color:#5F6B78;text-transform:uppercase;">{{ sp.lblHours }}</div>
               <div style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:12.5px;color:#24303C;margin-top:4px;line-height:1.2;">{{ sp.hours }}</div>
@@ -462,11 +484,20 @@ button{font-family:inherit;}
               <div style="font-family:'Fredoka',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.04em;color:#5F6B78;text-transform:uppercase;">{{ sp.lblPrice }}</div>
               <div style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:12.5px;color:#24303C;margin-top:4px;line-height:1.2;">{{ sp.price }}</div>
             </div>
+            </sc-if>
             <div style="flex:1;background:#F4F8FC;border:2px solid #E3E8EE;border-radius:16px;padding:11px;text-align:center;box-shadow:0 3px 0 #E3E8EE;">
               <div style="font-family:'Fredoka',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.04em;color:#5F6B78;text-transform:uppercase;">{{ sp.lblDist }}</div>
               <div style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:12.5px;color:#24303C;margin-top:4px;line-height:1.2;">{{ sp.dist }}</div>
             </div>
           </div>
+
+          <sc-if value="{{ sp.hasOfficial }}">
+            <div style="margin-top:12px;background:#FFF6D6;border:2px solid #FFE38A;border-radius:16px;padding:12px 14px;">
+              <div style="font-family:'Fredoka',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#6B5200;text-transform:uppercase;">🕒 {{ sp.officialLbl }}</div>
+              <div style="font-weight:700;font-size:13px;line-height:1.45;color:#3A2A00;margin-top:5px;white-space:pre-line;">{{ sp.official }}</div>
+              <div style="font-weight:600;font-size:10.5px;color:#6B5200;margin-top:6px;">{{ sp.officialSrc }}</div>
+            </div>
+          </sc-if>
 
           <!-- audio player -->
           <div style="margin-top:16px;background:#1B2430;border-radius:20px;padding:14px;display:flex;align-items:center;gap:13px;border-bottom:4px solid #0D1117;">
@@ -880,22 +911,74 @@ class Component extends DCLogic {
       desc:{es:'Un paseo junto al Estero Salado con puentes, áreas verdes y locales de comida típica costeña.',en:'A promenade along the Estero Salado with bridges, green areas and spots serving typical coastal food.'},
       hist:{es:'Regenerado a inicios de los 2000, devolvió a los guayaquileños el contacto con el estero en el oeste de la ciudad.',en:"Regenerated in the early 2000s, it gave residents back their bond with the estuary on the west side of the city."},
       way:{es:'Al final oeste de la avenida 9 de Octubre, junto al puente sobre el estero.',en:'At the west end of 9 de Octubre avenue, by the bridge over the estuary.'} },
-    { id:'historico', emoji:'🦜', color:'#0F57A8', tint:'#D6E8FB', group:'parque', lat:-2.14447, lng:-79.86798, area:'Samborondón', tags:['familia','naturaleza','historia'], img:'poi-historico',
-      cat:{es:'Naturaleza y cultura',en:'Nature and culture'}, price:{es:'Consultar tarifa',en:'Check fee'}, hours:{es:'Consultar horario',en:'Check hours'},
-      name:{es:'Parque Histórico',en:'Historical Park'}, tag:{es:'Naturaleza, fauna y tradición',en:'Nature, wildlife and tradition'},
-      desc:{es:'Un parque a orillas del río con manglar, fauna nativa y una zona que recrea el Guayaquil de inicios del siglo XX.',en:'A riverside park with mangroves, native wildlife and an area that recreates early-20th-century Guayaquil.'},
-      hist:{es:'Combina conservación ambiental, vida silvestre rescatada y edificaciones patrimoniales restauradas pieza por pieza.',en:'It blends environmental conservation, rescued wildlife and heritage buildings restored piece by piece.'},
-      way:{es:'Cruzando el puente sobre el río Daule, en la vía a Samborondón.',en:'Across the bridge over the Daule River, on the road to Samborondón.'} },
   ];
   REF = [-2.19257,-79.87921];
-  GROUPS = [['todo','Todo','All','✨'],['museo','Museos','Museums','🏛️'],['iglesia','Iglesias','Churches','⛪'],['monumento','Monumentos','Monuments','🗿'],['parque','Parques','Parks','🌳'],['paseo','Paseos','Walks','🚶'],['mirador','Miradores','Viewpoints','🌄'],['barrio','Barrios','Neighbourhoods','🎨']];
+  GROUPS = [['todo','Todo','All','✨'],['museo','Museos','Museums','🏛️'],['iglesia','Iglesias','Churches','⛪'],['monumento','Monumentos','Monuments','🗿'],['parque','Parques','Parks','🌳'],['paseo','Paseos','Walks','🚶'],['mirador','Miradores','Viewpoints','🌄'],['barrio','Barrios','Neighbourhoods','🎨'],['naturaleza','Naturaleza','Nature','🌿'],['diversion','Diversión','Fun','🎢'],['escapada','Escapadas','Day trips','🚐']];
+  OFFICIAL_URL = 'https://services7.arcgis.com/NWWHhu45fOJtCgG3/arcgis/rest/services/Atractivos_Tur%C3%ADsticos_de_Guayaquil_view/FeatureServer/0/query?where=1%3D1&outFields=OBJECTID,Name,Tipo,Territorio,AGA,Descripci%C3%B3n,INFO_IMPORTANTE&outSR=4326&returnZ=false&geometryPrecision=6&f=json';
+  // Nombre oficial del Municipio -> lugar ya curado en la app
+  OFF_MATCH = {'Monumento al Sagrado Corazón de Jesús':'carmen','Puerto Santa Ana':'puertosantaana','Cerro Santa Ana':'cerro','Museo Naval El Fortín de Santa Ana':'fortin','Museo de la Música Popular de Guayaquil Julio Jaramillo':'musica','Iglesia de Santo Domingo de Guzmán':'santodomingo','Barrio Las Peñas':'penas','Museo Antropológico y de Arte Contemporáneo':'maac','Museo En Miniatura Guayaquil en la Historia':'miniatura','La Perla':'perla','Museo Nacional del Cacao':'panama','Basílica Menor Nuestra Señora de La Merced':'merced','Plaza Centenario':'centenario','Parque Seminario':'seminario','Iglesia San Francisco Nuestra Señora de Los Ángeles':'sanfrancisco','Monumento a los Libertadores Simón Bolívar y San Martín':'rotonda','Malecón Simón Bolívar':'malecon','Museo Nahim Isaías':'nahim','Palacio Municipal':'municipio','Catedral Metropolitana San Pedro Apóstol':'catedral','Torre Morisca/ Torre Del Reloj':'torre','Museo Municipal de Guayaquil':'museomunicipal','Antiguo Mercado Sur - Palacio de Cristal':'cristal','Malecón del Salado':'salado','Museo Presley Norton':'presley'};
+  // Registros que ya están dentro de otro lugar o que no son un sitio para visitar
+  OFF_SKIP = ['Escultura Columna de los Próceres','Monumento Ecuestre de Simón Bolívar','Plaza Mirador del Fortín','Río Guayas','Plaza de la Administración','Espacio Urbano Calle Panamá','Plaza San Francisco'];
+  OFF_TIPO = {
+    'Museos y Bibliotecas':{g:'museo',e:'🏛️',c:'#0F57A8',t:'#D6E8FB',es:'Museo',en:'Museum',tags:['historia','arte']},
+    'Iglesias y Cementerio Patrimonial':{g:'iglesia',e:'⛪',c:'#7E1FD1',t:'#E6D4FA',es:'Patrimonio religioso',en:'Religious heritage',tags:['historia','arte']},
+    'Monumentos y Edificaciones Arquitectónicas':{g:'monumento',e:'🗿',c:'#1673D6',t:'#D6E8FB',es:'Monumento',en:'Monument',tags:['historia']},
+    'Plazas, Parques y Malecones':{g:'parque',e:'🌳',c:'#2E8FE0',t:'#D9EEFD',es:'Parque o plaza',en:'Park or square',tags:['familia','naturaleza']},
+    'Cerros y Bosques':{g:'naturaleza',e:'⛰️',c:'#1673D6',t:'#D6E8FB',es:'Naturaleza',en:'Nature',tags:['naturaleza','aventura','mirador']},
+    'Hitos Recreativos':{g:'diversion',e:'🎢',c:'#E0A800',t:'#FFF0BF',es:'Diversión',en:'Fun',tags:['familia','aventura']},
+    'Mercados y Espacios Urbanos':{g:'barrio',e:'🛍️',c:'#C99600',t:'#FFF0BF',es:'Mercado',en:'Market',tags:['gastronomia','arte']},
+    'Estadios de Fútbol':{g:'diversion',e:'⚽',c:'#2E8FE0',t:'#D9EEFD',es:'Estadio',en:'Stadium',tags:['familia']},
+    'Haciendas y Viñedo':{g:'escapada',e:'🐎',c:'#A636FF',t:'#EBD9FF',es:'Hacienda',en:'Hacienda',tags:['naturaleza','gastronomia']},
+    'Playas, Rios y Estuarios':{g:'escapada',e:'🏖️',c:'#2E8FE0',t:'#D9EEFD',es:'Playa',en:'Beach',tags:['naturaleza','aventura']},
+  };
+  OFF_EMOJI = [[/jard[ií]n bot/i,'🌺'],[/zool/i,'🦁'],[/buque/i,'⛵'],[/aerov/i,'🚡'],[/cementerio/i,'🕊️'],[/biblioteca/i,'📚'],[/cacao/i,'🍫'],[/laguna/i,'🏞️'],[/aventura/i,'🧗'],[/granjita/i,'🐐'],[/viñedo/i,'🍇'],[/morro/i,'🐬'],[/bosque|prosperina/i,'🌳'],[/guayarte/i,'🎨'],[/sauces/i,'🥭'],[/artesanal/i,'🧺'],[/vulcano/i,'🔨'],[/gobernaci/i,'🏛️'],[/forestal/i,'🌲'],[/naval/i,'⚓'],[/bombero/i,'🚒'],[/astillero/i,'🏆'],[/consuelo/i,'✝️'],[/bellavista/i,'🌄'],[/jerusal/i,'🌳'],[/lineales/i,'🚲'],[/bicentenario/i,'🎖️'],[/san jos/i,'⛪'],[/jacinto/i,'⛪']];
+  TERR_LABEL = {'Juan Gomez Rendón':'Progreso','El Morro':'El Morro','Posorja':'Posorja','Puná':'Puná','Tenguel':'Tenguel','Guayaquil Rural':'Vía a la Costa'};
+  extra = [];
+  offInfo = {};
+  urbanZone(lat,lng,aga){ if(aga==='CENTRO') return 'Centro'; if(lat>-2.15) return 'Norte'; if(lng<-79.93) return 'Vía a la Costa'; if(lat<-2.205) return 'Sur'; return 'Oeste'; }
+  applyOfficial(rows){
+    const extra=[], info={};
+    rows.forEach(r=>{
+      if(!r||!r.name||r.lat==null||r.lng==null) return;
+      if(r.tipo==='Ferias y Festivales') return;
+      const match=this.OFF_MATCH[r.name];
+      if(match){ if(r.info&&!info[match]) info[match]={info:r.info,desc:r.desc}; return; }
+      if(this.OFF_SKIP.indexOf(r.name)>=0) return;
+      const T=this.OFF_TIPO[r.tipo]||this.OFF_TIPO['Hitos Recreativos'];
+      const rural=r.terr&&r.terr!=='Guayaquil Urbano';
+      let emoji=T.e; for(const [re,em] of this.OFF_EMOJI){ if(re.test(r.name)){ emoji=em; break; } }
+      const area=rural?(this.TERR_LABEL[r.terr]||r.terr):this.urbanZone(r.lat,r.lng,r.aga);
+      const id='m'+r.oid; const d=r.desc||'';
+      extra.push({ id, emoji, color:rural?'#A636FF':T.c, tint:rural?'#EBD9FF':T.t, group:rural?'escapada':T.g, lat:r.lat, lng:r.lng, area, official:true, rural:rural,
+        tags:T.tags.concat(rural?['aventura']:[]), img:'poi-'+id,
+        cat:{es:rural?('Escapada · '+T.es):T.es, en:rural?('Day trip · '+T.en):T.en},
+        price:{es:'Ver información oficial',en:'See official info'}, hours:{es:'Ver información oficial',en:'See official info'},
+        name:{es:r.name,en:r.name}, tag:{es:area+' · '+T.es,en:area+' · '+T.en},
+        desc:{es:d,en:d+(d?' (Official information, in Spanish.)':'')},
+        hist:{es:'Pronto Mundi te contará la historia de este lugar.',en:'Mundi will soon tell you the story of this place.'},
+        way:{es:(rural?'Está fuera de la ciudad, en '+area+'. Lo mejor es ir en auto o con un tour.':'Está en la zona '+area+' de Guayaquil.')+' Usa el botón de abajo para abrir la ruta en Google Maps.',en:(rural?'It is outside the city, in '+area+'. Best reached by car or on a tour.':'It is in the '+area+' area of Guayaquil.')+' Use the button below to open the route in Google Maps.'} });
+      if(r.info) info[id]={info:r.info,desc:d};
+    });
+    this.extra=extra; this.offInfo=info; this._pinKey='';
+    this.setState({officialN:rows.length});
+  }
+  loadOfficial(){
+    try{ const c=localStorage.getItem('eg-official-v1'); if(c) this.applyOfficial(JSON.parse(c)); }catch(e){}
+    if(typeof fetch!=='function') return;
+    fetch(this.OFFICIAL_URL).then(r=>r.json()).then(d=>{
+      if(!d||!d.features||!d.features.length) return;
+      const rows=d.features.map(f=>({oid:f.attributes.OBJECTID,name:(f.attributes.Name||'').trim(),tipo:f.attributes.Tipo,terr:f.attributes.Territorio,aga:f.attributes.AGA,desc:f.attributes['Descripción'],info:f.attributes.INFO_IMPORTANTE,lat:f.geometry&&f.geometry.y,lng:f.geometry&&f.geometry.x}));
+      try{ localStorage.setItem('eg-official-v1',JSON.stringify(rows)); }catch(e){}
+      this.applyOfficial(rows);
+    }).catch(()=>{});
+  }
+  allPois(){ return this.POIS.concat(this.extra||[]); }
   PHOTOS = {
     cerro:{src:'photos/cerro.jpg',author:'Freddy eduardo',lic:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Cerro_Santa_Ana_desde_el_Malec%C3%B3n_2000.jpg'},
     malecon:{src:'photos/rotonda.jpg',author:'Freddy eduardo',lic:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Hemiciclo_de_la_Rotonda_en_Guayaquil.jpg'},
     penas:{src:'photos/penas.jpg',author:'Diegoarielvega',lic:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Calles_Barrio_Las_Pe%C3%B1as,_Guayaquil,_Ecuador.jpg'},
     seminario:{src:'photos/seminario.jpg',author:'Padaguan',lic:'CC BY-SA 3.0',url:'https://commons.wikimedia.org/wiki/File:Iguana_en_el_pasto_del_Parque_Seminario.jpg'},
     salado:{src:'photos/salado.jpg',author:'SantosJD',lic:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Malecon_del_Salado_2022.jpg'},
-    historico:{src:'photos/historico.jpg',author:'Freddy eduardo',lic:'CC BY-SA 3.0',url:'https://commons.wikimedia.org/wiki/File:Parque_Hist%C3%B3rico_Guayaquil_-_Edificios_(2).JPG'},
     torre:{src:'photos/torre.jpg',author:'Arabsalam',lic:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Guayaquil_Ecuador_1326.jpg'},
     jardines:{src:'photos/jardines.jpg',author:'Freddy eduardo',lic:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Jardines_del_Malec%C3%B3n.jpg'},
     perla:{src:'photos/perla.jpg',author:'Sebastian Reategui',lic:'CC0',url:'https://commons.wikimedia.org/wiki/File:Noria_en_Malec%C3%B3n_2000,_Guayaquil,_Junio_de_2017.jpg'},
@@ -967,6 +1050,7 @@ class Component extends DCLogic {
 
   _gen=0; _full=''; _base=0; _playedMs=0; _voices=[];
   componentDidMount(){
+    this.loadOfficial();
     const sp=window.speechSynthesis;
     if(sp){ this.loadVoices(); try{ sp.onvoiceschanged=()=>this.loadVoices(); }catch(e){} }
     this._ticker=setInterval(()=>{
@@ -996,7 +1080,7 @@ class Component extends DCLogic {
     return cands.slice().sort((a,b)=>score(b)-score(a))[0]||cands[0];
   }
 
-  poiById=(id)=>this.POIS.find(p=>p.id===id)||this.POIS[0];
+  poiById=(id)=>this.allPois().find(p=>p.id===id)||this.POIS[0];
   monById=(id)=>this.MON.find(m=>m.id===id);
   L=()=>this.T[this.state.lang];
   norm(t){ return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(); }
@@ -1052,7 +1136,7 @@ class Component extends DCLogic {
   hasNearUser(){ const u=this.state.userPos; return !!u&&this.kmBetween(u,this.REF)<40; }
   distLabel(p){ if(!this.hasNearUser()) return p.area; const k=this.kmTo(p); return k<1?(Math.max(10,Math.round(k*100)*10)+' m'):(k.toFixed(1).replace('.',this.state.lang==='es'?',':'.')+' km'); }
   mapsUrl(p){ return 'https://www.google.com/maps/dir/?api=1&destination='+p.lat+','+p.lng; }
-  visiblePois(){ const s=this.state; return this.POIS.filter(p=>(s.mapGroup==='todo'||p.group===s.mapGroup)&&this.matchPoi(p,s.mapQuery)); }
+  visiblePois(){ const s=this.state; return this.allPois().filter(p=>(s.mapGroup==='todo'||p.group===s.mapGroup)&&this.matchPoi(p,s.mapQuery)); }
   startGps(){
     if(!navigator.geolocation||this._watch!=null) return;
     this.setState({gps:'searching'});
@@ -1090,6 +1174,8 @@ class Component extends DCLogic {
     const vis=this.visiblePois();
     const key=[s.lang,s.mapSel||'',vis.map(p=>p.id).join(','),s.userPos?s.userPos.map(v=>v.toFixed(5)).join(','):''].join('|');
     if(key===this._pinKey) return; this._pinKey=key;
+    const fk=s.mapGroup+'|'+s.mapQuery;
+    if(this._fitKey!==fk){ this._fitKey=fk; if((s.mapGroup!=='todo'||s.mapQuery.trim())&&vis.length){ try{ this._map.fitBounds(L.latLngBounds(vis.map(p=>[p.lat,p.lng])),{padding:[60,60],maxZoom:16}); }catch(e){} } }
     const esc=(x)=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     this._layer.clearLayers();
     vis.forEach(p=>{ const sel=s.mapSel===p.id;
@@ -1182,12 +1268,12 @@ class Component extends DCLogic {
   renderVals(){
     const s=this.state, l=s.lang, es=l==='es', L=this.L();
     const sel=this.poiById(s.selectedId);
-    let recs=s.interests.length?this.POIS.filter(p=>p.tags&&p.tags.some(t=>s.interests.includes(t))):['cerro','malecon','penas','seminario','panama','rotonda'].map(id=>this.poiById(id));
-    if(!recs.length) recs=[this.poiById('cerro')];
+    let recs=s.interests.length?this.allPois().filter(p=>p.tags&&p.tags.some(t=>s.interests.includes(t))):['cerro','malecon','penas','seminario','panama','rotonda'].map(id=>this.poiById(id));
+    if(!recs.length) recs=[this.poiById('cerro')]; recs=recs.slice(0,8);
     const navColor=(k)=>s.screen===k?'#1673D6':'#5F6B78';
 
     // search
-    const results=s.query.trim()?this.POIS.filter(p=>this.matchPoi(p,s.query)).map(p=>this.card(p)):[];
+    const results=s.query.trim()?this.allPois().filter(p=>this.matchPoi(p,s.query)).map(p=>this.card(p)):[];
     const mapMatches=this.visiblePois(); const byDist=(a,b)=>this.kmTo(a)-this.kmTo(b);
 
     const mpP=s.mapSel?this.poiById(s.mapSel):null;
@@ -1195,7 +1281,7 @@ class Component extends DCLogic {
     const stripSrc=mapMatches.slice().sort(byDist).slice(0,10);
 
     const bodyText=s.tab==='desc'?(sel.desc?sel.desc[l]:''):s.tab==='hist'?(sel.hist?sel.hist[l]:''):(sel.way?sel.way[l]:'');
-    const sp=Object.assign({ name:sel.name[l],cat:sel.cat[l],emoji:sel.emoji,tag:sel.tag[l],price:sel.price[l],hours:sel.hours[l],dist:this.distLabel(sel),img:sel.img,ph:'foto · '+sel.name[l],gloss:this.gloss(sel.tint),bodyText,photo:this.photo(sel.id),hasCredit:!!this.PHOTOS[sel.id],credit:this.PHOTOS[sel.id]?(this.PHOTOS[sel.id].author+' · '+this.PHOTOS[sel.id].lic):'',
+    const sp=Object.assign({ name:sel.name[l],cat:sel.cat[l],emoji:sel.emoji,tag:sel.tag[l],price:sel.price[l],hours:sel.hours[l],dist:this.distLabel(sel),img:sel.img,ph:'foto · '+sel.name[l],gloss:this.gloss(sel.tint),bodyText,photo:this.photo(sel.id),hasCredit:!!this.PHOTOS[sel.id], hasOfficial:!!this.offInfo[sel.id], noOfficial:!this.offInfo[sel.id], official:this.offInfo[sel.id]?this.offInfo[sel.id].info.replace(/\r/g,'').trim():'', officialLbl:es?'Horario y entrada':'Hours & entry', officialSrc:es?'Fuente: M.I. Municipalidad de Guayaquil':'Source: M.I. Municipality of Guayaquil (in Spanish)',credit:this.PHOTOS[sel.id]?(this.PHOTOS[sel.id].author+' · '+this.PHOTOS[sel.id].lic):'',
       lblHours:es?'Horario':'Hours',lblPrice:es?'Entrada':'Entry',lblDist:this.hasNearUser()?(es?'Distancia':'Distance'):L.zone }, this.saveInfo(sel.id));
 
     // route sheet
@@ -1269,7 +1355,7 @@ class Component extends DCLogic {
       results, noResults:!!s.query.trim()&&!results.length, resultsLbl:L.results+' · '+results.length, noResultsTitle:L.noResT, noResultsSub:L.noResS,
       interests:this.INTERESTS.map(([k,esL,enL,emoji])=>({key:k,label:es?esL:enL,emoji,pressed:s.interests.includes(k),onTap:()=>this.toggleInterest(k),style:this.chip(s.interests.includes(k))})),
       recommended:recs.map(p=>this.card(p)),
-      nearby:this.POIS.filter(p=>!p.tour).slice().sort((a,b)=>this.kmTo(a)-this.kmTo(b)).slice(0,6).map(p=>this.card(p)), nearbyTitle2:'',
+      nearby:this.allPois().filter(p=>!p.tour&&!p.rural).slice().sort((a,b)=>this.kmTo(a)-this.kmTo(b)).slice(0,6).map(p=>this.card(p)), nearbyTitle2:'', escapes:this.allPois().filter(p=>p.rural).slice().sort((a,b)=>this.kmTo(a)-this.kmTo(b)).map(p=>this.card(p)), hasEscapes:this.allPois().some(p=>p.rural), escapesTitle:es?'Escapadas desde Guayaquil':'Day trips from Guayaquil', escapesSub:es?'Playas, haciendas y naturaleza en la zona rural del cantón':'Beaches, haciendas and nature in the rural canton',
       mapSearchLbl:L.mapSearch, mapQuery:s.mapQuery, onMapQuery:this.onMapQuery, clearMapQuery:this.clearMapQuery, hasMapQuery:!!s.mapQuery.trim(),
       tapHint:(s.mapQuery.trim()||s.mapGroup!=='todo')?(L.results+' · '+mapMatches.length):L.tapHint, mp, goLbl:L.go, mapAria:L.mapAria,
       mapCats:this.GROUPS.map(([k,esL,enL,em])=>({key:k,label:es?esL:enL,emoji:em,on:s.mapGroup===k,onTap:()=>this.setGroup(k),style:Object.assign(this.chip(s.mapGroup===k),{padding:'7px 11px',fontSize:'12px',boxShadow:'0 2px 6px rgba(10,20,35,.12)'})})),
@@ -1297,8 +1383,8 @@ class Component extends DCLogic {
       pg, generalKicker:L.generalKicker, monKicker:L.monKicker, monumentsTitle:L.monuments, monuments,
       monSheetOpen:!!s.monSheet, ms, closeMon:this.closeMon, ps, nextStopLbl:L.nextStop,
       hasToast:!!s.toast, toastXp:s.toast?s.toast.xp:0, toastMsg:s.toast?s.toast.msg:'',
-      creditsLbl:es?'Créditos de fotos':'Photo credits', creditsNote:es?'Fotos de Wikimedia Commons. Toca un crédito para ver la licencia.':'Photos from Wikimedia Commons. Tap a credit to see the license.',
-      credits:Object.keys(this.PHOTOS).filter(k=>k!=='malecon').map(k=>{ const ph=this.PHOTOS[k]; const poi=this.POIS.find(p=>p.id===k); const mon=this.MON.find(m=>m.id===k); return {place:poi?poi.name[l]:(mon?mon.name[l]:k),author:ph.author,lic:ph.lic,url:ph.url}; }),
+      creditsLbl:es?'Créditos de fotos':'Photo credits', creditsNote:es?'Fotos de Wikimedia Commons (toca un crédito para ver la licencia). Datos de atractivos, horarios y precios: M.I. Municipalidad de Guayaquil. Mapa: © OpenStreetMap.':'Photos from Wikimedia Commons (tap a credit to see the license). Attraction data, hours and prices: M.I. Municipality of Guayaquil. Map: © OpenStreetMap.',
+      credits:Object.keys(this.PHOTOS).filter(k=>k!=='malecon').map(k=>{ const ph=this.PHOTOS[k]; const poi=this.allPois().find(p=>p.id===k); const mon=this.MON.find(m=>m.id===k); return {place:poi?poi.name[l]:(mon?mon.name[l]:k),author:ph.author,lic:ph.lic,url:ph.url}; }),
       hasCeleb:!!c0, cb, dismissCeleb:this.dismissCeleb, continueLbl:L.continue,
     };
   }

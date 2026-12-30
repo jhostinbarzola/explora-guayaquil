@@ -5,7 +5,8 @@ Guía turística de Guayaquil con **Mundi** como guía: rutas con GPS, audioguí
 ## Qué incluye
 - Bienvenida con elección de idioma e intereses
 - Explorar: búsqueda, recomendados, reto del día
-- Mapa real (OpenStreetMap) con GPS, 26 atractivos con dibujos en su ubicación exacta, filtros por tipo y ficha con foto real
+- Mapa real (OpenStreetMap) con GPS: atractivos de todo el cantón Guayaquil, urbanos y rurales ("Escapadas"), con dibujos en su ubicación exacta, filtros por tipo y ficha con foto real
+- Datos oficiales en vivo del Municipio de Guayaquil (horarios, precios, descripciones) con copia guardada si no hay conexión
 - Recorrido guiado del Malecón 2000 (6 paradas, caminata GPS simulada)
 - Fichas con audioguía (voz del navegador), historia y enlace a Google Maps
 - Favoritos, perfil con nivel, XP y logros
@@ -29,7 +30,6 @@ Abre el link de GitHub Pages en el celular y, desde el menú del navegador, elig
 | Las Peñas | Diegoarielvega | CC BY-SA 4.0 |
 | Parque Seminario | Padaguan | CC BY-SA 3.0 |
 | Malecón del Salado | SantosJD | CC BY-SA 4.0 |
-| Parque Histórico | Freddy eduardo | CC BY-SA 3.0 |
 | Torre Morisca | Arabsalam | CC BY-SA 4.0 |
 | Jardines del Malecón | Freddy eduardo | CC BY-SA 4.0 |
 | La Perla | Sebastian Reategui | CC0 |
@@ -38,4 +38,4 @@ Las fotos fueron redimensionadas. Mundi y el diseño de la app son propios del p
 
 ## Fuentes de datos
 - Ubicaciones: © colaboradores de OpenStreetMap (ODbL). Mapa base: © OpenStreetMap.
-- Referencia de atractivos: material turístico oficial de la M.I. Municipalidad de Guayaquil.
+- Atractivos, horarios y precios: capa pública "Atractivos Turísticos de Guayaquil" de la M.I. Municipalidad de Guayaquil (ArcGIS), consultada en vivo.
