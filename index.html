@@ -524,13 +524,76 @@ button{font-family:inherit;}
             <button role="tab" aria-selected="{{ tHistSel }}" onClick="{{ setTabHist }}" style="{{ tHist }}">{{ tabHistLbl }}</button>
             <button role="tab" aria-selected="{{ tWaySel }}" onClick="{{ setTabWay }}" style="{{ tWay }}">{{ tabWayLbl }}</button>
           </div>
-          <p style="font-weight:600;font-size:14.5px;line-height:1.6;color:#4A5560;margin:15px 2px 0;text-wrap:pretty;">{{ sp.bodyText }}</p>
+          <sc-if value="{{ tDescSel }}">
+            <p style="font-weight:700;font-size:15.5px;line-height:1.6;color:#24303C;margin:16px 2px 0;text-wrap:pretty;">{{ sp.intro }}</p>
+            <sc-for list="{{ sp.secs }}" as="x" hint-placeholder-count="3">
+              <div style="margin-top:16px;">
+                <sc-if value="{{ x.hasT }}"><h3 style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:16.5px;color:#0F57A8;margin:0 2px 6px;">{{ x.t }}</h3></sc-if>
+                <p style="font-weight:600;font-size:14.5px;line-height:1.65;color:#4A5560;margin:0 2px;text-wrap:pretty;">{{ x.p }}</p>
+              </div>
+            </sc-for>
+            <sc-if value="{{ sp.hasDatos }}">
+              <div style="margin-top:20px;background:#F4F8FC;border:2px solid #E3E8EE;border-radius:18px;padding:14px 14px 6px;">
+                <div style="font-family:'Fredoka',sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em;color:#5F6B78;text-transform:uppercase;margin-bottom:8px;">📋 {{ sp.lblFicha }}</div>
+                <sc-for list="{{ sp.datos }}" as="d" hint-placeholder-count="5">
+                  <div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #E3E8EE;">
+                    <span style="font-weight:700;font-size:12.5px;color:#5F6B78;flex:none;max-width:45%;">{{ d.k }}</span>
+                    <span style="font-family:'Fredoka',sans-serif;font-weight:600;font-size:13px;color:#24303C;text-align:right;">{{ d.v }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ sp.hasFuentes }}">
+              <div style="margin-top:16px;">
+                <div style="font-family:'Fredoka',sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em;color:#5F6B78;text-transform:uppercase;margin:0 2px 6px;">📚 {{ sp.lblFuentes }}</div>
+                <sc-for list="{{ sp.fuentes }}" as="f" hint-placeholder-count="2">
+                  <a href="{{ f.u }}" target="_blank" rel="noopener" style="display:block;font-weight:700;font-size:12px;color:#1673D6;line-height:1.4;margin:0 2px 5px;text-decoration:underline;text-underline-offset:2px;">{{ f.t }}</a>
+                </sc-for>
+              </div>
+            </sc-if>
+          </sc-if>
 
-          <div style="display:flex;gap:10px;margin-top:16px;">
-            <image-slot id="{{ sp.img }}-g1" style="flex:1;height:84px;display:block;border-radius:14px;" shape="rounded" radius="14" placeholder="foto"></image-slot>
-            <image-slot id="{{ sp.img }}-g2" style="flex:1;height:84px;display:block;border-radius:14px;" shape="rounded" radius="14" placeholder="foto"></image-slot>
-            <image-slot id="{{ sp.img }}-g3" style="flex:1;height:84px;display:block;border-radius:14px;" shape="rounded" radius="14" placeholder="foto"></image-slot>
-          </div>
+          <sc-if value="{{ tHistSel }}">
+            <sc-if value="{{ sp.hasSabias }}">
+              <div style="display:flex;align-items:center;gap:10px;margin:16px 2px 8px;">
+                <img src="assets/mundi-curioso.png" alt="" style="width:44px;height:44px;object-fit:contain;flex:none;" />
+                <div style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:17px;color:#7E1FD1;">{{ sp.lblSabias }}</div>
+              </div>
+              <sc-for list="{{ sp.sabias }}" as="c" hint-placeholder-count="3">
+                <div style="background:#F5ECFF;border:2px solid #E2CCFF;border-bottom-width:4px;border-radius:16px;padding:12px 14px;margin-top:9px;font-weight:700;font-size:14px;line-height:1.55;color:#3B1A5C;text-wrap:pretty;">✨ {{ c.txt }}</div>
+              </sc-for>
+            </sc-if>
+            <sc-if value="{{ sp.hasObserva }}">
+              <div style="font-family:'Fredoka',sans-serif;font-weight:700;font-size:16px;color:#0F57A8;margin:20px 2px 6px;">👀 {{ sp.lblObserva }}</div>
+              <sc-for list="{{ sp.observa }}" as="o" hint-placeholder-count="2">
+                <div style="display:flex;gap:10px;align-items:flex-start;background:#EAF3FD;border-radius:14px;padding:11px 13px;margin-top:8px;">
+                  <span style="font-size:16px;flex:none;line-height:1.4;">📍</span>
+                  <span style="font-weight:600;font-size:14px;line-height:1.55;color:#24303C;">{{ o.txt }}</span>
+                </div>
+              </sc-for>
+            </sc-if>
+            <sc-if value="{{ sp.noCurio }}">
+              <div style="display:flex;align-items:center;gap:12px;margin-top:16px;background:#F4F8FC;border:2px dashed #D2DAE3;border-radius:16px;padding:14px;">
+                <img src="assets/mundi-pensativo.png" alt="" style="width:52px;height:52px;object-fit:contain;flex:none;" />
+                <span style="font-weight:700;font-size:13.5px;line-height:1.5;color:#4A5560;">{{ sp.curioSoon }}</span>
+              </div>
+            </sc-if>
+          </sc-if>
+
+          <sc-if value="{{ tWaySel }}">
+            <p style="font-weight:600;font-size:14.5px;line-height:1.6;color:#4A5560;margin:15px 2px 0;text-wrap:pretty;">{{ sp.bodyText }}</p>
+          </sc-if>
+
+          <sc-if value="{{ sp.hasGal }}">
+            <div style="display:flex;gap:10px;margin-top:18px;">
+              <sc-for list="{{ sp.gal }}" as="g" hint-placeholder-count="2">
+                <div style="flex:1;min-width:0;">
+                  <img src="{{ g.src }}" alt="" loading="lazy" style="width:100%;height:96px;object-fit:cover;border-radius:14px;display:block;background:#EEF2F6;" />
+                  <div style="font-size:9.5px;font-weight:700;color:#5F6B78;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">📷 {{ g.credit }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
 
           <button onClick="{{ openRoute }}" style="margin-top:18px;width:100%;background:#FFC200;color:#3A2A00;font-family:'Fredoka',sans-serif;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.04em;padding:15px;border-radius:16px;border:none;border-bottom:4px solid #D9A200;cursor:pointer;" style-active="transform:translateY(2px);border-bottom-width:1px">{{ ctaLabel }}</button>
         </div>
@@ -935,14 +998,21 @@ class Component extends DCLogic {
   TERR_LABEL = {'Juan Gomez Rendón':'Progreso','El Morro':'El Morro','Posorja':'Posorja','Puná':'Puná','Tenguel':'Tenguel','Guayaquil Rural':'Vía a la Costa'};
   extra = [];
   offInfo = {};
+  offOid = {};
+  offGal = {};
+  offAtt = {};
+  story = {};
+  OFF_GAL = {'Escultura Columna de los Próceres':'centenario','Monumento Ecuestre de Simón Bolívar':'seminario','Plaza Mirador del Fortín':'fortin','Espacio Urbano Calle Panamá':'panama','Plaza de la Administración':'municipio'};
+  ATT_URL = 'https://services7.arcgis.com/NWWHhu45fOJtCgG3/arcgis/rest/services/Atractivos_Tur%C3%ADsticos_de_Guayaquil_view/FeatureServer/0';
   urbanZone(lat,lng,aga){ if(aga==='CENTRO') return 'Centro'; if(lat>-2.15) return 'Norte'; if(lng<-79.93) return 'Vía a la Costa'; if(lat<-2.205) return 'Sur'; return 'Oeste'; }
   applyOfficial(rows){
-    const extra=[], info={};
+    const extra=[], info={}, oids={}, gal={};
     rows.forEach(r=>{
       if(!r||!r.name||r.lat==null||r.lng==null) return;
       if(r.tipo==='Ferias y Festivales') return;
       const match=this.OFF_MATCH[r.name];
-      if(match){ if(r.info&&!info[match]) info[match]={info:r.info,desc:r.desc}; return; }
+      if(match){ if(!oids[match]) oids[match]=r.oid; if(r.info&&!info[match]) info[match]={info:r.info,desc:r.desc}; return; }
+      const g=this.OFF_GAL[r.name]; if(g){ (gal[g]=gal[g]||[]).push(r.oid); }
       if(this.OFF_SKIP.indexOf(r.name)>=0) return;
       const T=this.OFF_TIPO[r.tipo]||this.OFF_TIPO['Hitos Recreativos'];
       const rural=r.terr&&r.terr!=='Guayaquil Urbano';
@@ -957,9 +1027,10 @@ class Component extends DCLogic {
         desc:{es:d,en:d+(d?' (Official information, in Spanish.)':'')},
         hist:{es:'Pronto Mundi te contará la historia de este lugar.',en:'Mundi will soon tell you the story of this place.'},
         way:{es:(rural?'Está fuera de la ciudad, en '+area+'. Lo mejor es ir en auto o con un tour.':'Está en la zona '+area+' de Guayaquil.')+' Usa el botón de abajo para abrir la ruta en Google Maps.',en:(rural?'It is outside the city, in '+area+'. Best reached by car or on a tour.':'It is in the '+area+' area of Guayaquil.')+' Use the button below to open the route in Google Maps.'} });
+      oids[id]=r.oid;
       if(r.info) info[id]={info:r.info,desc:d};
     });
-    this.extra=extra; this.offInfo=info; this._pinKey='';
+    this.extra=extra; this.offInfo=info; this.offOid=oids; this.offGal=gal; this._pinKey='';
     this.setState({officialN:rows.length});
   }
   loadOfficial(){
@@ -972,6 +1043,21 @@ class Component extends DCLogic {
       this.applyOfficial(rows);
     }).catch(()=>{});
   }
+  loadOffPhotos(){
+    try{ const c=localStorage.getItem('eg-offphotos-v1'); if(c){ this.offAtt=JSON.parse(c)||{}; } }catch(e){}
+    if(typeof fetch!=='function') return;
+    fetch(this.ATT_URL+'/queryAttachments?definitionExpression=1%3D1&f=json').then(r=>r.json()).then(d=>{
+      if(!d||!d.attachmentGroups) return; const m={};
+      d.attachmentGroups.forEach(g=>{ const a=(g.attachmentInfos||[]).find(x=>/image/.test(x.contentType||'')); if(a) m[g.parentObjectId]=a.id; });
+      this.offAtt=m; try{ localStorage.setItem('eg-offphotos-v1',JSON.stringify(m)); }catch(e){}
+      this._pinKey=''; this.setState({offPhotosN:Object.keys(m).length});
+    }).catch(()=>{});
+  }
+  loadStories(){
+    if(typeof fetch!=='function') return;
+    fetch('data/historias.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{ if(d&&typeof d==='object'){ this.story=d; this.setState({storyN:Object.keys(d).length}); } }).catch(()=>{});
+  }
+  offUrl(oid,w){ const a=this.offAtt[oid]; if(!a) return ''; const raw=this.ATT_URL+'/'+oid+'/attachments/'+a; return 'https://wsrv.nl/?url='+encodeURIComponent(raw)+'&w='+(w||800)+'&output=webp&q=78'; }
   allPois(){ return this.POIS.concat(this.extra||[]); }
   PHOTOS = {
     cerro:{src:'photos/cerro.jpg',author:'Freddy eduardo',lic:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Cerro_Santa_Ana_desde_el_Malec%C3%B3n_2000.jpg'},
@@ -984,7 +1070,11 @@ class Component extends DCLogic {
     perla:{src:'photos/perla.jpg',author:'Sebastian Reategui',lic:'CC0',url:'https://commons.wikimedia.org/wiki/File:Noria_en_Malec%C3%B3n_2000,_Guayaquil,_Junio_de_2017.jpg'},
     rotonda:{src:'photos/rotonda.jpg',author:'Freddy eduardo',lic:'CC BY-SA 4.0',url:'https://commons.wikimedia.org/wiki/File:Hemiciclo_de_la_Rotonda_en_Guayaquil.jpg'},
   };
-  photo(id){ const p=this.PHOTOS[id]; return p?p.src:''; }
+  photo(id,w){ const oid=this.offOid&&this.offOid[id]; const o=oid?this.offUrl(oid,w):''; if(o) return o; const p=this.PHOTOS[id]; return p?p.src:''; }
+  photoIsOfficial(id){ const oid=this.offOid&&this.offOid[id]; return !!(oid&&this.offAtt[oid]); }
+  photoCredit(id){ if(this.photoIsOfficial(id)) return 'M.I. Municipalidad de Guayaquil'; const p=this.PHOTOS[id]; return p?(p.author+' · '+p.lic):''; }
+  gallery(id){ const out=[]; if(this.photoIsOfficial(id)&&this.PHOTOS[id]) out.push({src:this.PHOTOS[id].src,credit:this.PHOTOS[id].author+' · '+this.PHOTOS[id].lic});
+    (this.offGal[id]||[]).forEach(oid=>{ const u=this.offUrl(oid,600); if(u) out.push({src:u,credit:'M.I. Municipalidad de Guayaquil'}); }); return out.slice(0,3); }
 
   GENERAL = {
     es:"Bienvenido al Malecón 2000, el gran balcón de Guayaquil sobre el río Guayas. A lo largo de dos kilómetros y medio caminarás entre jardines, monumentos históricos y miradores. Inicia el recorrido y, al acercarte a cada monumento, te contaré su historia.",
@@ -1010,7 +1100,7 @@ class Component extends DCLogic {
   ];
 
   T = {
-    es:{ exploring:'Explorando', mascotTitle:'¡Hola, explorador!', mascotSub:'Gana XP visitando lugares y escuchando sus historias. ¡Yo te acompaño!', search:'Buscar lugares, comida, arte…', feat:'Aventura activa', featSub:'6 monumentos · 2,5 km · audio', start:'Iniciar', reco:'Recomendado para ti', near:'Cerca de ti', mapSearch:'Buscar en el mapa', tapHint:'Toca un dibujo en el mapa', see:'Ver detalles', savedT:'Tus Favoritos', savedS:'Tu itinerario listo para explorar', profileName:'Explorador', langSection:'Idioma', achievements:'Tus logros', interests:'Tus intereses', tabDesc:'Descripción', tabHist:'Historia', tabWay:'Llegar', cta:'¿Cómo llegar? 📍', gpsBadge:'GPS activado', monuments:'Monumentos por desbloquear', generalKicker:'Audioguía general', monKicker:'Audioguía del monumento', lesson:'Parada', nextStop:'Siguiente parada', tabExplore:'Explorar', tabMap:'Mapa', tabSaved:'Favoritos', tabProfile:'Perfil', listenGen:'Conoce el Malecón', listenMon:'Escuchar monumento', listen:'Escuchar audioguía', playing:'Reproduciendo…', paused:'En pausa', simStart:'Simular caminata GPS', simStop:'Detener caminata', simAgain:'Repetir recorrido', gpsReady:'GPS listo', gpsOn:'Siguiendo ruta', gpsDone:'Recorrido completo', here:'¡Aquí estás!', visited:'Visitado', locked:'Bloqueado',
+    es:{ exploring:'Explorando', mascotTitle:'¡Hola, explorador!', mascotSub:'Gana XP visitando lugares y escuchando sus historias. ¡Yo te acompaño!', search:'Buscar lugares, comida, arte…', feat:'Aventura activa', featSub:'6 monumentos · 2,5 km · audio', start:'Iniciar', reco:'Recomendado para ti', near:'Cerca de ti', mapSearch:'Buscar en el mapa', tapHint:'Toca un dibujo en el mapa', see:'Ver detalles', savedT:'Tus Favoritos', savedS:'Tu itinerario listo para explorar', profileName:'Explorador', langSection:'Idioma', achievements:'Tus logros', interests:'Tus intereses', tabDesc:'Historia', tabHist:'Curiosidades', tabWay:'Llegar', cta:'¿Cómo llegar? 📍', gpsBadge:'GPS activado', monuments:'Monumentos por desbloquear', generalKicker:'Audioguía general', monKicker:'Audioguía del monumento', lesson:'Parada', nextStop:'Siguiente parada', tabExplore:'Explorar', tabMap:'Mapa', tabSaved:'Favoritos', tabProfile:'Perfil', listenGen:'Conoce el Malecón', listenMon:'Escuchar monumento', listen:'Escuchar audioguía', playing:'Reproduciendo…', paused:'En pausa', simStart:'Simular caminata GPS', simStop:'Detener caminata', simAgain:'Repetir recorrido', gpsReady:'GPS listo', gpsOn:'Siguiendo ruta', gpsDone:'Recorrido completo', here:'¡Aquí estás!', visited:'Visitado', locked:'Bloqueado',
       wTitle:'¡Hola! Soy Mundi', wSub:'Tu guía para descubrir Guayaquil: rutas con GPS, audioguías en tu idioma y logros por cada lugar que visites.', wInterests:'¿Qué te gusta? (opcional)', wStart:'Empezar a explorar', wFoot:'Demo · Guayaquil, Ecuador',
       daily:'Reto del día', dailyT:'Visita 3 lugares nuevos', results:'Resultados', noResT:'No encontré ese lugar', noResS:'Prueba con “arte”, “iguanas” o “mirador”.', clear:'Borrar búsqueda', close:'Cerrar', back:'Volver', explore:'Explorar lugares',
       savedEmptyT:'Aún no tienes favoritos', savedEmptyS:'Toca el corazón en cualquier lugar para guardarlo en tu itinerario.', save:'Guardar en favoritos', unsave:'Quitar de favoritos',
@@ -1018,7 +1108,7 @@ class Component extends DCLogic {
       newPlace:'Nuevo lugar descubierto', stopUnlocked:'Parada desbloqueada', audioXp:'Audioguía escuchada', tourXp:'¡Ruta completada!', savedXp:'Guardado en favoritos', dailyXp:'¡Reto del día cumplido!',
       routeKicker:'Cómo llegar a', walk:'A pie', car:'En auto', mapsLbl:'Abrir en Google Maps', min:'min', fromYou:'desde tu ubicación', fromMalecon:'desde el Malecón 2000', go:'Ir', locate:'Mi ubicación', gpsSearching:'Buscando tu ubicación…', gpsOff:'Activa la ubicación para ver qué tienes cerca', gpsFar:'Estás lejos de Guayaquil: te muestro el centro', mapAria:'Mapa de atractivos turísticos', nearMalecon:'Cerca del Malecón', zone:'Zona',
       achKicker:'¡Logro desbloqueado!', tourKicker:'¡Recorrido completo!', tourCelebT:'Malecón 2000', tourCelebS:'Visitaste los 6 monumentos. ¡Eres todo un guayaquileño!', continue:'Continuar', tourDoneT:'¡Recorrido completo!', tourDoneS:'Visitaste los 6 monumentos del Malecón', dailyCelebT:'Reto del día', dailyCelebS:'Visitaste 3 lugares nuevos hoy. ¡Sigue así!' },
-    en:{ exploring:'Exploring', mascotTitle:'Hello, explorer!', mascotSub:'Earn XP by visiting places and hearing their stories. I\'ll come along!', search:'Search places, food, art…', feat:'Active adventure', featSub:'6 monuments · 2.5 km · audio', start:'Start', reco:'Recommended for you', near:'Near you', mapSearch:'Search the map', tapHint:'Tap a drawing on the map', see:'See details', savedT:'Your Favorites', savedS:'Your itinerary ready to explore', profileName:'Explorer', langSection:'Language', achievements:'Your achievements', interests:'Your interests', tabDesc:'About', tabHist:'History', tabWay:'Get there', cta:'Get directions 📍', gpsBadge:'GPS on', monuments:'Monuments to unlock', generalKicker:'General audioguide', monKicker:'Monument audioguide', lesson:'Stop', nextStop:'Next stop', tabExplore:'Explore', tabMap:'Map', tabSaved:'Saved', tabProfile:'Profile', listenGen:'About the Malecón', listenMon:'Play monument', listen:'Listen audioguide', playing:'Playing…', paused:'Paused', simStart:'Simulate GPS walk', simStop:'Stop walk', simAgain:'Replay tour', gpsReady:'GPS ready', gpsOn:'Tracking', gpsDone:'Tour complete', here:'You are here!', visited:'Visited', locked:'Locked',
+    en:{ exploring:'Exploring', mascotTitle:'Hello, explorer!', mascotSub:'Earn XP by visiting places and hearing their stories. I\'ll come along!', search:'Search places, food, art…', feat:'Active adventure', featSub:'6 monuments · 2.5 km · audio', start:'Start', reco:'Recommended for you', near:'Near you', mapSearch:'Search the map', tapHint:'Tap a drawing on the map', see:'See details', savedT:'Your Favorites', savedS:'Your itinerary ready to explore', profileName:'Explorer', langSection:'Language', achievements:'Your achievements', interests:'Your interests', tabDesc:'History', tabHist:'Fun facts', tabWay:'Get there', cta:'Get directions 📍', gpsBadge:'GPS on', monuments:'Monuments to unlock', generalKicker:'General audioguide', monKicker:'Monument audioguide', lesson:'Stop', nextStop:'Next stop', tabExplore:'Explore', tabMap:'Map', tabSaved:'Saved', tabProfile:'Profile', listenGen:'About the Malecón', listenMon:'Play monument', listen:'Listen audioguide', playing:'Playing…', paused:'Paused', simStart:'Simulate GPS walk', simStop:'Stop walk', simAgain:'Replay tour', gpsReady:'GPS ready', gpsOn:'Tracking', gpsDone:'Tour complete', here:'You are here!', visited:'Visited', locked:'Locked',
       wTitle:'Hi! I\'m Mundi', wSub:'Your guide to Guayaquil: GPS routes, audioguides in your language and achievements for every place you visit.', wInterests:'What do you like? (optional)', wStart:'Start exploring', wFoot:'Demo · Guayaquil, Ecuador',
       daily:'Daily challenge', dailyT:'Visit 3 new places', results:'Results', noResT:'I couldn\'t find that place', noResS:'Try “art”, “iguanas” or “viewpoint”.', clear:'Clear search', close:'Close', back:'Back', explore:'Explore places',
       savedEmptyT:'No favorites yet', savedEmptyS:'Tap the heart on any place to add it to your itinerary.', save:'Save to favorites', unsave:'Remove from favorites',
@@ -1050,7 +1140,7 @@ class Component extends DCLogic {
 
   _gen=0; _full=''; _base=0; _playedMs=0; _voices=[];
   componentDidMount(){
-    this.loadOfficial();
+    this.loadOfficial(); this.loadOffPhotos(); this.loadStories();
     const sp=window.speechSynthesis;
     if(sp){ this.loadVoices(); try{ sp.onvoiceschanged=()=>this.loadVoices(); }catch(e){} }
     this._ticker=setInterval(()=>{
@@ -1280,8 +1370,17 @@ class Component extends DCLogic {
     const mp=mpP?{name:mpP.name[l],cat:mpP.cat[l],emoji:mpP.emoji,tint:mpP.tint,gloss:this.gloss(mpP.tint),dist:this.distLabel(mpP),tag:mpP.tag[l],cta:mpP.tour?L.start:L.see,photo:this.photo(mpP.id),hasPhoto:!!this.photo(mpP.id),mapsUrl:this.mapsUrl(mpP),onOpen:()=>this.open(mpP.id)}:{emoji:'',tint:'#eee',gloss:this.gloss('#eee'),name:'',cat:'',dist:'',tag:'',cta:'',photo:'',hasPhoto:false,mapsUrl:'#',onOpen:()=>{}};
     const stripSrc=mapMatches.slice().sort(byDist).slice(0,10);
 
-    const bodyText=s.tab==='desc'?(sel.desc?sel.desc[l]:''):s.tab==='hist'?(sel.hist?sel.hist[l]:''):(sel.way?sel.way[l]:'');
-    const sp=Object.assign({ name:sel.name[l],cat:sel.cat[l],emoji:sel.emoji,tag:sel.tag[l],price:sel.price[l],hours:sel.hours[l],dist:this.distLabel(sel),img:sel.img,ph:'foto · '+sel.name[l],gloss:this.gloss(sel.tint),bodyText,photo:this.photo(sel.id),hasCredit:!!this.PHOTOS[sel.id], hasOfficial:!!this.offInfo[sel.id], noOfficial:!this.offInfo[sel.id], official:this.offInfo[sel.id]?this.offInfo[sel.id].info.replace(/\r/g,'').trim():'', officialLbl:es?'Horario y entrada':'Hours & entry', officialSrc:es?'Fuente: M.I. Municipalidad de Guayaquil':'Source: M.I. Municipality of Guayaquil (in Spanish)',credit:this.PHOTOS[sel.id]?(this.PHOTOS[sel.id].author+' · '+this.PHOTOS[sel.id].lic):'',
+    const st=(this.story&&this.story[sel.id])?this.story[sel.id]:null; const stl=st?(st[l]||st.es):null;
+    const placeholderHist=/^(Pronto Mundi|Mundi will soon)/.test(sel.hist?sel.hist[l]:'');
+    const stIntro=stl?stl.intro:(sel.desc?sel.desc[l]:'');
+    const stSecs=stl?stl.historia.map(x=>({t:x.t,p:x.p,hasT:!!x.t})):((sel.hist&&!placeholderHist)?[{t:'',p:sel.hist[l],hasT:false}]:[]);
+    const stDatos=stl&&stl.datos?stl.datos.map(x=>({k:x[0],v:x[1]})):[];
+    const stSab=stl&&stl.sabias?stl.sabias.map(x=>({txt:x})):[];
+    const stObs=stl&&stl.observa?stl.observa.map(x=>({txt:x})):[];
+    const stSrc=st&&st.fuentes?st.fuentes.map(x=>({t:x[0],u:x[1]})):[];
+    const gal=this.gallery(sel.id);
+    const bodyText=sel.way?sel.way[l]:'';
+    const sp=Object.assign({ name:sel.name[l],cat:sel.cat[l],emoji:sel.emoji,tag:sel.tag[l],price:sel.price[l],hours:sel.hours[l],dist:this.distLabel(sel),img:sel.img,ph:'foto · '+sel.name[l],gloss:this.gloss(sel.tint),bodyText,photo:this.photo(sel.id,1000),hasCredit:!!this.photoCredit(sel.id), intro:stIntro, secs:stSecs, hasSecs:stSecs.length>0, datos:stDatos, hasDatos:stDatos.length>0, sabias:stSab, hasSabias:stSab.length>0, observa:stObs, hasObserva:stObs.length>0, noCurio:!stSab.length&&!stObs.length, curioSoon:es?'Mundi está investigando datos curiosos de este lugar. ¡Vuelve pronto!':'Mundi is researching fun facts about this place. Check back soon!', fuentes:stSrc, hasFuentes:stSrc.length>0, gal, hasGal:gal.length>0, lblFicha:es?'Ficha del lugar':'Quick facts', lblSabias:es?'¿Sabías que…?':'Did you know…?', lblObserva:es?'Qué observar al visitar':'What to look for', lblFuentes:es?'Fuentes':'Sources', isOfficialPhoto:this.photoIsOfficial(sel.id), hasOfficial:!!this.offInfo[sel.id], noOfficial:!this.offInfo[sel.id], official:this.offInfo[sel.id]?this.offInfo[sel.id].info.replace(/\r/g,'').trim():'', officialLbl:es?'Horario y entrada':'Hours & entry', officialSrc:es?'Fuente: M.I. Municipalidad de Guayaquil':'Source: M.I. Municipality of Guayaquil (in Spanish)',credit:this.photoCredit(sel.id),
       lblHours:es?'Horario':'Hours',lblPrice:es?'Entrada':'Entry',lblDist:this.hasNearUser()?(es?'Distancia':'Distance'):L.zone }, this.saveInfo(sel.id));
 
     // route sheet
@@ -1318,7 +1417,7 @@ class Component extends DCLogic {
       return { active, showPause:playing, showPlay:!playing, pct:(Math.round(prog*1000)/10)+'%', elapsed:fmt(prog*dur), total:fmt(dur), aria:playing?(es?'Pausar':'Pause'):(es?'Reproducir':'Play'),
         label: active?(s.paused?L.paused:L.playing):idleLbl, onMain: active?this.togglePause:()=>this.speak(text,{type,id}), onBar:this.makeBarDown(active,()=>this.speak(text,{type,id})) }; };
     const pg=mkPlayer('general',undefined,es?this.GENERAL.es:this.GENERAL.en,L.listenGen);
-    const pd=mkPlayer('detail',undefined,(sel.desc?(es?sel.desc.es+' '+sel.hist.es:sel.desc.en+' '+sel.hist.en):''),L.listen);
+    const pd=mkPlayer('detail',undefined,[stIntro].concat(stSecs.map(x=>(x.t?x.t+'. ':'')+x.p)).join(' '),L.listen);
     const ps=mkPlayer('mon',msM?msM.id:'_none_',msM?msM.body[l]:'',L.listenMon);
 
     // gamification
@@ -1383,7 +1482,7 @@ class Component extends DCLogic {
       pg, generalKicker:L.generalKicker, monKicker:L.monKicker, monumentsTitle:L.monuments, monuments,
       monSheetOpen:!!s.monSheet, ms, closeMon:this.closeMon, ps, nextStopLbl:L.nextStop,
       hasToast:!!s.toast, toastXp:s.toast?s.toast.xp:0, toastMsg:s.toast?s.toast.msg:'',
-      creditsLbl:es?'Créditos de fotos':'Photo credits', creditsNote:es?'Fotos de Wikimedia Commons (toca un crédito para ver la licencia). Datos de atractivos, horarios y precios: M.I. Municipalidad de Guayaquil. Mapa: © OpenStreetMap.':'Photos from Wikimedia Commons (tap a credit to see the license). Attraction data, hours and prices: M.I. Municipality of Guayaquil. Map: © OpenStreetMap.',
+      creditsLbl:es?'Créditos de fotos':'Photo credits', creditsNote:es?'Fotos principales, datos de atractivos, horarios y precios: M.I. Municipalidad de Guayaquil. Fotos adicionales de Wikimedia Commons (toca un crédito para ver la licencia). Historias: redacción propia con fuentes citadas en cada lugar. Mapa: © OpenStreetMap.':'Main photos, attraction data, hours and prices: M.I. Municipality of Guayaquil. Extra photos from Wikimedia Commons (tap a credit to see the license). Stories: our own writing, with sources cited for each place. Map: © OpenStreetMap.',
       credits:Object.keys(this.PHOTOS).filter(k=>k!=='malecon').map(k=>{ const ph=this.PHOTOS[k]; const poi=this.allPois().find(p=>p.id===k); const mon=this.MON.find(m=>m.id===k); return {place:poi?poi.name[l]:(mon?mon.name[l]:k),author:ph.author,lic:ph.lic,url:ph.url}; }),
       hasCeleb:!!c0, cb, dismissCeleb:this.dismissCeleb, continueLbl:L.continue,
     };

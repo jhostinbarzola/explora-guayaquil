@@ -1,7 +1,7 @@
 // Explora Guayaquil — service worker
 // Páginas y código: primero la red (siempre la versión más nueva) y, sin señal, la copia guardada.
 // Imágenes: primero la copia guardada, para que abra rápido.
-const CACHE = 'explora-gye-v6';
+const CACHE = 'explora-gye-v7';
 const CORE = ['./', 'index.html', 'support.js', 'image-slot.js', 'manifest.webmanifest', 'icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
